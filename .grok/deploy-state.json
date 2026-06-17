@@ -1,0 +1,601 @@
+{
+  "source_label": "ndestates/orchestrator",
+  "source_commit": "39dc6d6",
+  "last_deploy": "2026-06-17T15:50:49.586600+00:00",
+  "files": {
+    ".grok/agents/branch-context-agent.md": {
+      "template_sha256": "1ce2ca0cadf4ce6d607b633c98a3597b2f64864c686240b445abeb54eeef6437",
+      "deployed_sha256": "1ce2ca0cadf4ce6d607b633c98a3597b2f64864c686240b445abeb54eeef6437",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/bug-hunter-agent.md": {
+      "template_sha256": "e339190ed3127dc0b8be77e6fd47232a0bb375d070422847d758bdb57e92b2fe",
+      "deployed_sha256": "e339190ed3127dc0b8be77e6fd47232a0bb375d070422847d758bdb57e92b2fe",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/cyber-security-essentials.md": {
+      "template_sha256": "afc82406e38f96ecdcd30bf3121198849533a25cca3c8f719bf0e0cab07b5845",
+      "deployed_sha256": "afc82406e38f96ecdcd30bf3121198849533a25cca3c8f719bf0e0cab07b5845",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/documentation-specialist.md": {
+      "template_sha256": "4b14ade26a392672cfb4d2e12a53d3464d0e5f57f6ed7cde06276f55c8385d15",
+      "deployed_sha256": "4b14ade26a392672cfb4d2e12a53d3464d0e5f57f6ed7cde06276f55c8385d15",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/github-expert.md": {
+      "template_sha256": "9637073ea90fab361bd53ad4ac0fbf8cc13654dd44e3c8a4ef3476a3d332f1f2",
+      "deployed_sha256": "9637073ea90fab361bd53ad4ac0fbf8cc13654dd44e3c8a4ef3476a3d332f1f2",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/laravel-expert-agent.md": {
+      "template_sha256": "f74085471d50e3a9862c89458a2ef1132c32f3299c1893bcc3fd0cf45fd62dd1",
+      "deployed_sha256": "f74085471d50e3a9862c89458a2ef1132c32f3299c1893bcc3fd0cf45fd62dd1",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/loop-verifier.md": {
+      "template_sha256": "8249fbcf6ea6e192658fd3cf651c6d413e9d5bfafdc69bc629d5d070315de3a7",
+      "deployed_sha256": "8249fbcf6ea6e192658fd3cf651c6d413e9d5bfafdc69bc629d5d070315de3a7",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/mysql-database-expert.md": {
+      "template_sha256": "18b5b0bf742ab83bb3f4186cafc5595a346ba77016f5ddf0f544a9af032bcc66",
+      "deployed_sha256": "18b5b0bf742ab83bb3f4186cafc5595a346ba77016f5ddf0f544a9af032bcc66",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/orchestrator-deploy.md": {
+      "template_sha256": "f05ae52e19930815cbf3403eaab49bfcd966fa3e3e43d6235e37b71800467cdd",
+      "deployed_sha256": "f05ae52e19930815cbf3403eaab49bfcd966fa3e3e43d6235e37b71800467cdd",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/readme-specialist.md": {
+      "template_sha256": "4d3971e15fa27d71f5943d16c908f69a2a0251b19254560e4ecc1aa658ac2c5b",
+      "deployed_sha256": "4d3971e15fa27d71f5943d16c908f69a2a0251b19254560e4ecc1aa658ac2c5b",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/schema-audit-agent.md": {
+      "template_sha256": "6b181922092bdbd68b24a81d7e44d6942f6db8773452a8713b71a81cc4cc251c",
+      "deployed_sha256": "6b181922092bdbd68b24a81d7e44d6942f6db8773452a8713b71a81cc4cc251c",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/security-audit-agent.md": {
+      "template_sha256": "ca32d334e9a43ccaa525f35921a755d0e545eaf574183b8d506bef6d0871a064",
+      "deployed_sha256": "ca32d334e9a43ccaa525f35921a755d0e545eaf574183b8d506bef6d0871a064",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/test-safety-agent.md": {
+      "template_sha256": "958c087232da12242e0fa9995c7643f005620f9959b9f83c49a1b4f19317ff7b",
+      "deployed_sha256": "958c087232da12242e0fa9995c7643f005620f9959b9f83c49a1b4f19317ff7b",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/test-specialist-agent.md": {
+      "template_sha256": "6fa714736acf717d33f1acd2c9daa72bf92f820df2596833a2ce61ab893761ef",
+      "deployed_sha256": "6fa714736acf717d33f1acd2c9daa72bf92f820df2596833a2ce61ab893761ef",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/agents/todo-specialist-agent.md": {
+      "template_sha256": "a159b5542d45e937b9dda68ff0bb1fff01166e23e4058010f2528d8f5a5f33b9",
+      "deployed_sha256": "a159b5542d45e937b9dda68ff0bb1fff01166e23e4058010f2528d8f5a5f33b9",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/memories/INDEX.md": {
+      "template_sha256": "a3392bfd09662bd59c2c9797d4f6df957cf5749b4bcdfc83accae984b89daf73",
+      "deployed_sha256": "a3392bfd09662bd59c2c9797d4f6df957cf5749b4bcdfc83accae984b89daf73",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/memories/README.md": {
+      "template_sha256": "c191b81d117a2b961f1a6bd2f287d07936a2d89a50eaa72c03b396e04c2b8e51",
+      "deployed_sha256": "c191b81d117a2b961f1a6bd2f287d07936a2d89a50eaa72c03b396e04c2b8e51",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/amazon-ses-setup.md": {
+      "template_sha256": "0f95c414b50ecc3a3958aab33b4b17febabd55dc10a1287f42439a02c7066c89",
+      "deployed_sha256": "0f95c414b50ecc3a3958aab33b4b17febabd55dc10a1287f42439a02c7066c89",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/aws-route53-dns-setup.md": {
+      "template_sha256": "a469fc64384c8aff27b72aab3b823d6f7360499786309beea7d50c4022f3956b",
+      "deployed_sha256": "a469fc64384c8aff27b72aab3b823d6f7360499786309beea7d50c4022f3956b",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/daily-standup-with-cache.md": {
+      "template_sha256": "cbe1430bd66c82bc1971f350e36a3ef8406b73faae15692eb8ab6a31b6ce6a50",
+      "deployed_sha256": "cbe1430bd66c82bc1971f350e36a3ef8406b73faae15692eb8ab6a31b6ce6a50",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/filament-panel-review.md": {
+      "template_sha256": "b3b0c7d8d6498f5918cfed05a17122c09d2028ec158c3f6ea402a699787d64c3",
+      "deployed_sha256": "b3b0c7d8d6498f5918cfed05a17122c09d2028ec158c3f6ea402a699787d64c3",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/load-project-cache-first.md": {
+      "template_sha256": "203bf64be987ee8908ad80c4a2a933731c245972e604a6321370f1c37c167278",
+      "deployed_sha256": "203bf64be987ee8908ad80c4a2a933731c245972e604a6321370f1c37c167278",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/model-schema-check.md": {
+      "template_sha256": "39aceba8694ed7301bb137e8a679dcc5157641020d838d8869fe5b839d10b8c5",
+      "deployed_sha256": "39aceba8694ed7301bb137e8a679dcc5157641020d838d8869fe5b839d10b8c5",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/paypal-integration.md": {
+      "template_sha256": "26002b6f29a7da24a993e2e4c7938c92b30e9b66f7f977107e0b4061248ed9c5",
+      "deployed_sha256": "26002b6f29a7da24a993e2e4c7938c92b30e9b66f7f977107e0b4061248ed9c5",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/prompts/read-codebase.md": {
+      "template_sha256": "5bb9a3f06f666403df9ae1935ad21fc91fa9175d0be360c6c74e8c026386ed10",
+      "deployed_sha256": "5bb9a3f06f666403df9ae1935ad21fc91fa9175d0be360c6c74e8c026386ed10",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/README.md": {
+      "template_sha256": "6003bd081e9ef8d9ecab77542a1aeb856a1fcc6e3ae567d9f4bba86dafbe8cf3",
+      "deployed_sha256": "6003bd081e9ef8d9ecab77542a1aeb856a1fcc6e3ae567d9f4bba86dafbe8cf3",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/ai-engineering-maturity/SKILL.md": {
+      "template_sha256": "406d4ae7407baeed58aa9a1e5995b88b8c2a1b079b1b90fc606e453c6b78fb8e",
+      "deployed_sha256": "406d4ae7407baeed58aa9a1e5995b88b8c2a1b079b1b90fc606e453c6b78fb8e",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/amazon-ses-email/SKILL.md": {
+      "template_sha256": "478764a2ab263274f4d766f50b1b5c5380819ef43baf1842c9e5ebc3fa4b965f",
+      "deployed_sha256": "478764a2ab263274f4d766f50b1b5c5380819ef43baf1842c9e5ebc3fa4b965f",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/aws-route53-dns/SKILL.md": {
+      "template_sha256": "95bcc9fc5e2e1852c985c21eb54b8ea333ddbdd522177b26b44c85bc43b276df",
+      "deployed_sha256": "95bcc9fc5e2e1852c985c21eb54b8ea333ddbdd522177b26b44c85bc43b276df",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/branch-context-agent/SKILL.md": {
+      "template_sha256": "f9c9dcceeba2852004252835dece169c56a5274564adfbb88825de15c5042c06",
+      "deployed_sha256": "f9c9dcceeba2852004252835dece169c56a5274564adfbb88825de15c5042c06",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/SKILL.md": {
+      "template_sha256": "de5a2ace7e7d0743b7f1e135894048fb69116ae3204707d8ea2c999baccc0826",
+      "deployed_sha256": "de5a2ace7e7d0743b7f1e135894048fb69116ae3204707d8ea2c999baccc0826",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/references/bug-taxonomy.md": {
+      "template_sha256": "eff839c46b9d53a99aa3b047060e1c6279a2ae749149df7c04688f53ac5a1d22",
+      "deployed_sha256": "eff839c46b9d53a99aa3b047060e1c6279a2ae749149df7c04688f53ac5a1d22",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/references/report-template.md": {
+      "template_sha256": "d5c125f3bbcd6d6be4fca95abf61d566ed05c99f1d8d7f8a99e03cdb53cdc5d0",
+      "deployed_sha256": "d5c125f3bbcd6d6be4fca95abf61d566ed05c99f1d8d7f8a99e03cdb53cdc5d0",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/references/rollback.md": {
+      "template_sha256": "4fdcd367b82033f99266d94031428fa9699e2a280bf0a3403cee1b0561289260",
+      "deployed_sha256": "4fdcd367b82033f99266d94031428fa9699e2a280bf0a3403cee1b0561289260",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py": {
+      "template_sha256": "de2725cbc0dd414a0dcd19dfc8263a8cbc525fb4b143fee84e35d2e2ce8dadab",
+      "deployed_sha256": "de2725cbc0dd414a0dcd19dfc8263a8cbc525fb4b143fee84e35d2e2ce8dadab",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/bug-hunter-agent/scripts/bug-hunter-scan.sh": {
+      "template_sha256": "5a3db4ef3beebac73f4b527936d1e7661a8139f6e36172f618d60a9bf297ed65",
+      "deployed_sha256": "5a3db4ef3beebac73f4b527936d1e7661a8139f6e36172f618d60a9bf297ed65",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/cache-efficient/SKILL.md": {
+      "template_sha256": "102f10d7cefe34a6dade96ba2bdc36efe5797b4a4a9ccc3257ef136573c56811",
+      "deployed_sha256": "102f10d7cefe34a6dade96ba2bdc36efe5797b4a4a9ccc3257ef136573c56811",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/chain/SKILL.md": {
+      "template_sha256": "c8be74cc6f679642479e4eb5688cb2f707ee945219c6cc6645877e8560eb704c",
+      "deployed_sha256": "c8be74cc6f679642479e4eb5688cb2f707ee945219c6cc6645877e8560eb704c",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/copilot-instructions/SKILL.md": {
+      "template_sha256": "eec0f9e73c0f4f103758f2c0dbc92637abcb7ee0c17bc5126c2c31dff450699b",
+      "deployed_sha256": "eec0f9e73c0f4f103758f2c0dbc92637abcb7ee0c17bc5126c2c31dff450699b",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/cyber-security-essentials/SKILL.md": {
+      "template_sha256": "dc66cd8c99cef667187eebe9cb481fb2a21cd13b37f41de47eb76794f07727df",
+      "deployed_sha256": "dc66cd8c99cef667187eebe9cb481fb2a21cd13b37f41de47eb76794f07727df",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/cyber-security-essentials/references/report-template.md": {
+      "template_sha256": "f59544e06b15acdbd249652cf1a61274e8f985bef23dc1e953463c9377934c9e",
+      "deployed_sha256": "f59544e06b15acdbd249652cf1a61274e8f985bef23dc1e953463c9377934c9e",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/cyber-security-essentials/references/uk-cyber-essentials.md": {
+      "template_sha256": "def23bf1d09b6b39537696dc9e2a18e30a85408b70cdf65727202b3415e05596",
+      "deployed_sha256": "def23bf1d09b6b39537696dc9e2a18e30a85408b70cdf65727202b3415e05596",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/cyber-security-essentials/scripts/cyber-essentials-scan.sh": {
+      "template_sha256": "57529e1707e5fcb19d3eff7bd4e644dbcfc3a0cb954c3ce66b861808f5095a59",
+      "deployed_sha256": "57529e1707e5fcb19d3eff7bd4e644dbcfc3a0cb954c3ce66b861808f5095a59",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/daily-standup-with-cache/SKILL.md": {
+      "template_sha256": "f29919ff15ccda5644ebdd4cb223f4e3c915e09f5232ed7d050476f995629bec",
+      "deployed_sha256": "f29919ff15ccda5644ebdd4cb223f4e3c915e09f5232ed7d050476f995629bec",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/daily-standup/SKILL.md": {
+      "template_sha256": "ed23209fbeb8b1ffa426da4f8b8bd0d0e86a31a5fe4257a3fb4f04c00a3216ca",
+      "deployed_sha256": "ed23209fbeb8b1ffa426da4f8b8bd0d0e86a31a5fe4257a3fb4f04c00a3216ca",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/ddev-cleanup/SKILL.md": {
+      "template_sha256": "4fcff0174b34a1b05f5e901976da2fc7027e69bfe636074086e42198318be417",
+      "deployed_sha256": "4fcff0174b34a1b05f5e901976da2fc7027e69bfe636074086e42198318be417",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/ddev-local-runtime/SKILL.md": {
+      "template_sha256": "b2c555e5a4473392f83882c03302da9f5155311a5e9cbce9a70d19a512ce2552",
+      "deployed_sha256": "b2c555e5a4473392f83882c03302da9f5155311a5e9cbce9a70d19a512ce2552",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/digitalocean-app-platform-docr-deploy/SKILL.md": {
+      "template_sha256": "791f9f114448ec0e973986e9e4ae2384e4b708adf5f4fa190f51527688d24a0b",
+      "deployed_sha256": "791f9f114448ec0e973986e9e4ae2384e4b708adf5f4fa190f51527688d24a0b",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/documentation-specialist/SKILL.md": {
+      "template_sha256": "ddc168eaae052ebf2beb46f4180cb4e95e5d7d8cacca4044faa701b4d41b7a77",
+      "deployed_sha256": "ddc168eaae052ebf2beb46f4180cb4e95e5d7d8cacca4044faa701b4d41b7a77",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/documentation-specialist/references/doc-site-blueprint.md": {
+      "template_sha256": "ae07b827e7373a7e67b87a60661dee328d19435502678dde80b51ce1d10d24ff",
+      "deployed_sha256": "ae07b827e7373a7e67b87a60661dee328d19435502678dde80b51ce1d10d24ff",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/eval/maintenance-task/SKILL.md": {
+      "template_sha256": "7db1c33e4800dc2d8beef07cb6b4311e4aff1762be1ecece333ce4c3ef5857bf",
+      "deployed_sha256": "7db1c33e4800dc2d8beef07cb6b4311e4aff1762be1ecece333ce4c3ef5857bf",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/filament-panel-review/SKILL.md": {
+      "template_sha256": "7c1a8095930fb3b1d7587c123dd8412bc0e52df669ec04b62349ea17986b8936",
+      "deployed_sha256": "7c1a8095930fb3b1d7587c123dd8412bc0e52df669ec04b62349ea17986b8936",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/git-workflow-guardrails/SKILL.md": {
+      "template_sha256": "56e06b8e0710e3015b289cab08993e00f396c69643c2a1c5260ff46657839f83",
+      "deployed_sha256": "56e06b8e0710e3015b289cab08993e00f396c69643c2a1c5260ff46657839f83",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/github-expert/SKILL.md": {
+      "template_sha256": "66385ca104370ed8ae046655c8f534916b614db04e3488b5bf2b7a9726bfdc1e",
+      "deployed_sha256": "66385ca104370ed8ae046655c8f534916b614db04e3488b5bf2b7a9726bfdc1e",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/laravel-expert-agent/SKILL.md": {
+      "template_sha256": "ebfe79049289e40714711ffd0faf29f3a34bea06f3d8c05914380682e99d0db9",
+      "deployed_sha256": "ebfe79049289e40714711ffd0faf29f3a34bea06f3d8c05914380682e99d0db9",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/load-project-cache-first/SKILL.md": {
+      "template_sha256": "ffe527b68a8b6a5f04e201cb3b0540f09c9a763207009b702f173b5aeef42c38",
+      "deployed_sha256": "ffe527b68a8b6a5f04e201cb3b0540f09c9a763207009b702f173b5aeef42c38",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/loop-engineering/SKILL.md": {
+      "template_sha256": "bb8f0891249b1faac98647605c4a83751e2299c97f19e1e631a5feb0861c199c",
+      "deployed_sha256": "bb8f0891249b1faac98647605c4a83751e2299c97f19e1e631a5feb0861c199c",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/loop-triage/SKILL.md": {
+      "template_sha256": "3c1f7e9d0f80e59ff7e0eb0f4dc1f143f50b355cdc17eee5b019da2db4a5b689",
+      "deployed_sha256": "3c1f7e9d0f80e59ff7e0eb0f4dc1f143f50b355cdc17eee5b019da2db4a5b689",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/loop-verifier/SKILL.md": {
+      "template_sha256": "6e693afb356c3c25f90c07ad22cdf6726dc1da8ac85e68a921326a55dc6d7527",
+      "deployed_sha256": "6e693afb356c3c25f90c07ad22cdf6726dc1da8ac85e68a921326a55dc6d7527",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/model-schema-check/SKILL.md": {
+      "template_sha256": "d19aa6dc60c2d8e647388bdd575c0b4c16603ef859981b028332bebc2b61ffa8",
+      "deployed_sha256": "d19aa6dc60c2d8e647388bdd575c0b4c16603ef859981b028332bebc2b61ffa8",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/mysql-database-expert/SKILL.md": {
+      "template_sha256": "a1484eeeed802250e42a34d7d2608569971c52e554e27ec92e2a28acc1d174d1",
+      "deployed_sha256": "a1484eeeed802250e42a34d7d2608569971c52e554e27ec92e2a28acc1d174d1",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/orchestrator-deploy/SKILL.md": {
+      "template_sha256": "96757a25198dfb76944743ee52ea41e3c100f9604ce8eb5beadd6f1f042cd6a4",
+      "deployed_sha256": "96757a25198dfb76944743ee52ea41e3c100f9604ce8eb5beadd6f1f042cd6a4",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/paypal-billing-integration/SKILL.md": {
+      "template_sha256": "12df85bd531b20d138ac3e10a0cc7157f0ca4e7c0ef60bff1eb055b1b88919b8",
+      "deployed_sha256": "12df85bd531b20d138ac3e10a0cc7157f0ca4e7c0ef60bff1eb055b1b88919b8",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/prod-db-maintenance/SKILL.md": {
+      "template_sha256": "45eb9c5cb87bcd0f67e682ebe7331539a41941953683729926f04b9d6b921be4",
+      "deployed_sha256": "45eb9c5cb87bcd0f67e682ebe7331539a41941953683729926f04b9d6b921be4",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/SKILL.md": {
+      "template_sha256": "c8f623c167a0861984754c2472eefe5eebed356b4dc5a15352bb35f8a4f8e481",
+      "deployed_sha256": "c8f623c167a0861984754c2472eefe5eebed356b4dc5a15352bb35f8a4f8e481",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/references/alignment-report-template.md": {
+      "template_sha256": "51bc45a17f4617efcafac40a003267c8896324ff925aa4f8781c67c336c4c908",
+      "deployed_sha256": "51bc45a17f4617efcafac40a003267c8896324ff925aa4f8781c67c336c4c908",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/references/drift-analysis-prompt.md": {
+      "template_sha256": "3be85498f2dc691fe5857ea6d836127ff9d901090a05ccbba2c2c9541767a1fb",
+      "deployed_sha256": "3be85498f2dc691fe5857ea6d836127ff9d901090a05ccbba2c2c9541767a1fb",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/scripts/db_ops.sh": {
+      "template_sha256": "468b55b65f17f1d7a3e9857acc55010984c98cf3b41aa66c6a8face5e90b21c8",
+      "deployed_sha256": "468b55b65f17f1d7a3e9857acc55010984c98cf3b41aa66c6a8face5e90b21c8",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/scripts/drift-check.sh": {
+      "template_sha256": "9b4a66407af6a2476fcad7dbe62eee3a9ecf3f7e49c7778984cf9ac1d38ec3b2",
+      "deployed_sha256": "9b4a66407af6a2476fcad7dbe62eee3a9ecf3f7e49c7778984cf9ac1d38ec3b2",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/project-drift-guardian/scripts/init_db.sql": {
+      "template_sha256": "6be25c1568990ab9243a825be4cf1320138ccadb67f8ed81eea0c8d2d8957781",
+      "deployed_sha256": "6be25c1568990ab9243a825be4cf1320138ccadb67f8ed81eea0c8d2d8957781",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/read-codebase/SKILL.md": {
+      "template_sha256": "3fb8048f5159c1942b278763809cffebffe43cb316dae1c4177f376714cf6ffe",
+      "deployed_sha256": "3fb8048f5159c1942b278763809cffebffe43cb316dae1c4177f376714cf6ffe",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/readme-specialist/SKILL.md": {
+      "template_sha256": "83d7537171853c3e3b246589e155fa0fde0b5fa36de173badd00efc4555bc94a",
+      "deployed_sha256": "83d7537171853c3e3b246589e155fa0fde0b5fa36de173badd00efc4555bc94a",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/schema-audit-agent/SKILL.md": {
+      "template_sha256": "7072521ba2317dc0893cde8969e43ef56243452fbe251099849cb132392696a8",
+      "deployed_sha256": "7072521ba2317dc0893cde8969e43ef56243452fbe251099849cb132392696a8",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/script-not-shell/SKILL.md": {
+      "template_sha256": "cab4af2e5ee02be5901556ee079ada0ab8328da36f257e4cb6924a820e79c065",
+      "deployed_sha256": "cab4af2e5ee02be5901556ee079ada0ab8328da36f257e4cb6924a820e79c065",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/security-audit-agent/SKILL.md": {
+      "template_sha256": "b2bb2df9fc36360b8433e207ec8a98a2fc5beee94f67fa1a8cc0ac10e7b556b4",
+      "deployed_sha256": "b2bb2df9fc36360b8433e207ec8a98a2fc5beee94f67fa1a8cc0ac10e7b556b4",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/test-safety-agent/SKILL.md": {
+      "template_sha256": "5fa59d6c65cfe5954fbe610ad65849b234cc7aa578145855352b03523b91b49c",
+      "deployed_sha256": "5fa59d6c65cfe5954fbe610ad65849b234cc7aa578145855352b03523b91b49c",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/test-specialist-agent/SKILL.md": {
+      "template_sha256": "1cf7a2561417704416c7c0466f9aa2367349c2a4250a65d04a3bdd452dac6b2e",
+      "deployed_sha256": "1cf7a2561417704416c7c0466f9aa2367349c2a4250a65d04a3bdd452dac6b2e",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/todo-specialist-agent/SKILL.md": {
+      "template_sha256": "ffc70b5d3a9e529cdb29ccb6b340bfd7ad717eb6ee48e6e4987aa3fd375f5035",
+      "deployed_sha256": "ffc70b5d3a9e529cdb29ccb6b340bfd7ad717eb6ee48e6e4987aa3fd375f5035",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/SKILL.md": {
+      "template_sha256": "50607ed9167d98d96fd366c72eb5580c0c80a802ec8b34eeed4a0c391c2929f1",
+      "deployed_sha256": "50607ed9167d98d96fd366c72eb5580c0c80a802ec8b34eeed4a0c391c2929f1",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/references/pricing.json": {
+      "template_sha256": "c501c163850089c53ad39ca0deb6fe44e3bd23420003a03c62ad7b6d4cb39971",
+      "deployed_sha256": "c501c163850089c53ad39ca0deb6fe44e3bd23420003a03c62ad7b6d4cb39971",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/references/xai-prompt-caching.md": {
+      "template_sha256": "16f168947b72f0bea4245d30f7592a10476498038231bdec2558124a4b0e49e3",
+      "deployed_sha256": "16f168947b72f0bea4245d30f7592a10476498038231bdec2558124a4b0e49e3",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/scripts/analyze_token_usage.py": {
+      "template_sha256": "cd42a4036602fbbfad5e69a65181d1361a1bb055ed399b78f14e078b193e82cd",
+      "deployed_sha256": "cd42a4036602fbbfad5e69a65181d1361a1bb055ed399b78f14e078b193e82cd",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/scripts/token_lib.py": {
+      "template_sha256": "db8d88cb3e40cebea662cd381a7c8e14e883848c4b8f44ae6132e57349f8149d",
+      "deployed_sha256": "db8d88cb3e40cebea662cd381a7c8e14e883848c4b8f44ae6132e57349f8149d",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/token-usage-meter/scripts/token_monitor.py": {
+      "template_sha256": "aa2fc823e754f606834be1dbb5dd8f7675f7d41680280dad09483b7e04d5beb5",
+      "deployed_sha256": "aa2fc823e754f606834be1dbb5dd8f7675f7d41680280dad09483b7e04d5beb5",
+      "customized": false,
+      "last_action": "new"
+    },
+    ".grok/skills/web-build-design/SKILL.md": {
+      "template_sha256": "2efd730770b5911f20aaf067805afbd3d634237705da5ecbb8ce5d2462359b53",
+      "deployed_sha256": "2efd730770b5911f20aaf067805afbd3d634237705da5ecbb8ce5d2462359b53",
+      "customized": false,
+      "last_action": "new"
+    },
+    "CHAIN.md": {
+      "template_sha256": "de44c31c6238b22f38adc2554b94ce68941118fe72d269d8c9704dc071f8b1dc",
+      "deployed_sha256": "de44c31c6238b22f38adc2554b94ce68941118fe72d269d8c9704dc071f8b1dc",
+      "customized": false,
+      "last_action": "new"
+    },
+    "LOOP.md": {
+      "template_sha256": "474db3a970fd9a7468e46a181665ab468fcb13387117ac352deb2f0d06935af7",
+      "deployed_sha256": "474db3a970fd9a7468e46a181665ab468fcb13387117ac352deb2f0d06935af7",
+      "customized": false,
+      "last_action": "new"
+    },
+    "chains/registry.yaml": {
+      "template_sha256": "8ccedf57fc90f09999ed3932ffe4303a276f77235400e578fc1fc21df9a746b4",
+      "deployed_sha256": "8ccedf57fc90f09999ed3932ffe4303a276f77235400e578fc1fc21df9a746b4",
+      "customized": false,
+      "last_action": "new"
+    },
+    "loop-budget.md": {
+      "template_sha256": "168d30eb847ef0e34f14be04f8689ac9e9d82c37e4137e43d9274b95a6425893",
+      "deployed_sha256": "168d30eb847ef0e34f14be04f8689ac9e9d82c37e4137e43d9274b95a6425893",
+      "customized": false,
+      "last_action": "new"
+    },
+    "patterns/README.md": {
+      "template_sha256": "19228a2ed6b09ec4526e65d4c69643612495a28cd88232aae7ef4537aaeb6048",
+      "deployed_sha256": "19228a2ed6b09ec4526e65d4c69643612495a28cd88232aae7ef4537aaeb6048",
+      "customized": false,
+      "last_action": "new"
+    },
+    "patterns/daily-triage.md": {
+      "template_sha256": "3cd4b1a9531aae46d9c23e0fe584d9d7ffb23a6d310df7d39feb232ffc0f7026",
+      "deployed_sha256": "3cd4b1a9531aae46d9c23e0fe584d9d7ffb23a6d310df7d39feb232ffc0f7026",
+      "customized": false,
+      "last_action": "new"
+    },
+    "patterns/registry.yaml": {
+      "template_sha256": "c1274bc96c28353af4cc3ae09ec9731412ec1f5411ea374cfff759c78d56bf3a",
+      "deployed_sha256": "c1274bc96c28353af4cc3ae09ec9731412ec1f5411ea374cfff759c78d56bf3a",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/chain-audit.sh": {
+      "template_sha256": "d2a14168f65a7fad9d4bce4f86d545942355c17666c9d9f2c3b280e3a4df230a",
+      "deployed_sha256": "d2a14168f65a7fad9d4bce4f86d545942355c17666c9d9f2c3b280e3a4df230a",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/check_name_alignment.py": {
+      "template_sha256": "957a3389d6ecc7f52eea73fb0692d1b9e25e6f2bde49839a11f914e4524740bb",
+      "deployed_sha256": "957a3389d6ecc7f52eea73fb0692d1b9e25e6f2bde49839a11f914e4524740bb",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/deploy-bundle.yaml": {
+      "template_sha256": "8cab9c9b0b503cbeba2020f9f30c35f1721a60c25d7e021d94642cfc1c48014b",
+      "deployed_sha256": "8cab9c9b0b503cbeba2020f9f30c35f1721a60c25d7e021d94642cfc1c48014b",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/deploy_grok_to_project.py": {
+      "template_sha256": "1b32100cf085ac778b109a34ef7bdfedaf2651f916484c23e1df940fe436e063",
+      "deployed_sha256": "1b32100cf085ac778b109a34ef7bdfedaf2651f916484c23e1df940fe436e063",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/loop-audit.sh": {
+      "template_sha256": "42d8a3542fec7fc29f708b3a31046cb2243d6e400500f187bb4312b924e92a7f",
+      "deployed_sha256": "42d8a3542fec7fc29f708b3a31046cb2243d6e400500f187bb4312b924e92a7f",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/loop-daily-triage-host.sh": {
+      "template_sha256": "bb5d4b61237f0969e8c52e35354980f963a526fb6f96c4ed1dbc4126030dc556",
+      "deployed_sha256": "bb5d4b61237f0969e8c52e35354980f963a526fb6f96c4ed1dbc4126030dc556",
+      "customized": false,
+      "last_action": "new"
+    },
+    "scripts/sync_grok_to_github_claude.py": {
+      "template_sha256": "75664d17110a865e23ddceb096b33cd4792b2d1ac6d99737e2b9d4d3d3156f43",
+      "deployed_sha256": "75664d17110a865e23ddceb096b33cd4792b2d1ac6d99737e2b9d4d3d3156f43",
+      "customized": false,
+      "last_action": "new"
+    }
+  }
+}

@@ -1,0 +1,1555 @@
+# Single machine-readable catalog: skills (inventory) + chains (composition).
+# Source of truth for /chain and skill discovery. Skill *content* lives in .grok/skills/.
+# Run: bash scripts/chain-audit.sh && python3 scripts/check_name_alignment.py
+
+version: 2
+
+skills:
+  - id: script-not-shell
+    slash: /script-not-shell
+    path: .grok/skills/script-not-shell/SKILL.md
+    tier: orchestrator
+    description: Write script files instead of inline shell; avoids heredoc/escaping failures
+
+  - id: chain
+    slash: /chain
+    path: .grok/skills/chain/SKILL.md
+    tier: orchestrator
+    description: On-demand skill/prompt chains from this registry
+
+  - id: cache-efficient
+    slash: /cache-efficient
+    path: .grok/skills/cache-efficient/SKILL.md
+    tier: orchestrator
+    description: Lean cache-first responses; default token mode
+
+  - id: token-usage-meter
+    slash: /token-usage-meter
+    path: .grok/skills/token-usage-meter/SKILL.md
+    tier: orchestrator
+    description: Always-on token monitor with USD cost analysis, session log, and cache miss warnings
+
+  - id: load-project-cache-first
+    slash: /load-project-cache-first
+    path: .grok/skills/load-project-cache-first/SKILL.md
+    tier: orchestrator
+    description: Master cache loader (docs/codebase + TODO + memories)
+
+  - id: daily-standup-with-cache
+    slash: /daily-standup-with-cache
+    path: .grok/skills/daily-standup-with-cache/SKILL.md
+    tier: orchestrator
+    description: Daily session briefing from cache + TODO
+
+  - id: daily-standup
+    slash: /daily-standup
+    path: .grok/skills/daily-standup/SKILL.md
+    tier: orchestrator
+    description: Alias for daily-standup-with-cache; fetch + latest remote branch before cache + TODO briefing
+
+  - id: loop-triage
+    slash: /loop-triage
+    path: .grok/skills/loop-triage/SKILL.md
+    tier: orchestrator
+    description: L1 loop triage (cache-first, report-only)
+
+  - id: loop-verifier
+    slash: /loop-verifier
+    path: .grok/skills/loop-verifier/SKILL.md
+    tier: orchestrator
+    description: Independent loop artifact verifier
+
+  - id: loop-engineering
+    slash: /loop-engineering
+    path: .grok/skills/loop-engineering/SKILL.md
+    tier: orchestrator
+    description: Loop maturity, patterns, loop-audit.sh
+
+  - id: ddev-cleanup
+    slash: /ddev-cleanup
+    path: .grok/skills/ddev-cleanup/SKILL.md
+    tier: orchestrator
+    description: End-of-day cleanup, TODO, commit, branch reposition
+
+  - id: git-workflow-guardrails
+    slash: /git-workflow-guardrails
+    path: .grok/skills/git-workflow-guardrails/SKILL.md
+    tier: shared
+    description: Safe commit, push, PR, tag with guardrails
+
+  - id: read-codebase
+    slash: /read-codebase
+    path: .grok/skills/read-codebase/SKILL.md
+    tier: shared
+    description: Full codebase scan + cache refresh (rare)
+
+  - id: ai-engineering-maturity
+    slash: /ai-engineering-maturity
+    path: .grok/skills/ai-engineering-maturity/SKILL.md
+    tier: shared
+    description: 8 stages AI engineering maturity framework
+
+  - id: github-expert
+    slash: /github-expert
+    path: .grok/skills/github-expert/SKILL.md
+    tier: shared
+    description: GitHub Actions, workflows, PRs
+
+  - id: branch-context-agent
+    slash: /branch-context-agent
+    path: .grok/skills/branch-context-agent/SKILL.md
+    tier: shared
+    description: Branch scope vs TODO alignment
+
+  - id: todo-specialist-agent
+    slash: /todo-specialist-agent
+    path: .grok/skills/todo-specialist-agent/SKILL.md
+    tier: shared
+    description: TODO file maintenance
+
+  - id: readme-specialist
+    slash: /readme-specialist
+    path: .grok/skills/readme-specialist/SKILL.md
+    tier: shared
+    description: README and docs polish
+
+  - id: documentation-specialist
+    slash: /documentation-specialist
+    path: .grok/skills/documentation-specialist/SKILL.md
+    tier: orchestrator
+    description: GitHub Docs-style doc site + cache; chains; no secrets/trade secrets/coding tips
+
+  - id: orchestrator-deploy
+    slash: /orchestrator-deploy
+    path: .grok/skills/orchestrator-deploy/SKILL.md
+    tier: orchestrator
+    description: Deploy .grok + root chains to target; overwrite/skip/merge on conflict
+
+  - id: bug-hunter-agent
+    slash: /bug-hunter-agent
+    path: .grok/skills/bug-hunter-agent/SKILL.md
+    tier: shared
+    description: Comprehensive bug and weakness hunter; fix or suggest patches with tests
+
+  - id: security-audit-agent
+    slash: /security-audit-agent
+    path: .grok/skills/security-audit-agent/SKILL.md
+    tier: app
+    description: Security, auth, permissions audit
+
+  - id: cyber-security-essentials
+    slash: /cyber-security-essentials
+    path: .grok/skills/cyber-security-essentials/SKILL.md
+    tier: shared
+    description: UK NCSC Cyber Essentials assessor for code, config, and CI
+
+  - id: schema-audit-agent
+    slash: /schema-audit-agent
+    path: .grok/skills/schema-audit-agent/SKILL.md
+    tier: app
+    description: Read-only schema/migration audit
+
+  - id: test-safety-agent
+    slash: /test-safety-agent
+    path: .grok/skills/test-safety-agent/SKILL.md
+    tier: app
+    description: Test DB safety gate
+
+  - id: test-specialist-agent
+    slash: /test-specialist-agent
+    path: .grok/skills/test-specialist-agent/SKILL.md
+    tier: app
+    description: Write and improve tests
+
+  - id: model-schema-check
+    slash: /model-schema-check
+    path: .grok/skills/model-schema-check/SKILL.md
+    tier: app
+    description: Model vs DB schema drift check
+
+  - id: laravel-expert-agent
+    slash: /laravel-expert-agent
+    path: .grok/skills/laravel-expert-agent/SKILL.md
+    tier: app
+    description: Laravel + Filament expert
+
+  - id: mysql-database-expert
+    slash: /mysql-database-expert
+    path: .grok/skills/mysql-database-expert/SKILL.md
+    tier: app
+    description: MySQL schema and query expert
+
+  - id: filament-panel-review
+    slash: /filament-panel-review
+    path: .grok/skills/filament-panel-review/SKILL.md
+    tier: app
+    description: Filament panel audit
+
+  - id: project-drift-guardian
+    slash: /project-drift-guardian
+    path: .grok/skills/project-drift-guardian/SKILL.md
+    tier: app
+    description: Pre/post deploy drift guardian
+
+  - id: digitalocean-app-platform-docr-deploy
+    slash: /digitalocean-app-platform-docr-deploy
+    path: .grok/skills/digitalocean-app-platform-docr-deploy/SKILL.md
+    tier: app
+    description: DigitalOcean deploy skill
+
+  - id: amazon-ses-email
+    slash: /amazon-ses-email
+    path: .grok/skills/amazon-ses-email/SKILL.md
+    tier: app
+    description: Amazon SES email setup
+
+  - id: aws-route53-dns
+    slash: /aws-route53-dns
+    path: .grok/skills/aws-route53-dns/SKILL.md
+    tier: app
+    description: Route 53 DNS for SES/domains
+
+  - id: paypal-billing-integration
+    slash: /paypal-billing-integration
+    path: .grok/skills/paypal-billing-integration/SKILL.md
+    tier: app
+    description: PayPal billing integration
+
+  - id: web-build-design
+    slash: /web-build-design
+    path: .grok/skills/web-build-design/SKILL.md
+    tier: app
+    description: SaaS marketing and design
+
+  - id: ddev-local-runtime
+    slash: /ddev-local-runtime
+    path: .grok/skills/ddev-local-runtime/SKILL.md
+    tier: app
+    description: Enforce DDEV for local commands
+
+  - id: prod-db-maintenance
+    slash: /prod-db-maintenance
+    path: .grok/skills/prod-db-maintenance/SKILL.md
+    tier: app
+    description: Production DB maintenance slot
+
+  - id: eval-maintenance-task
+    slash: /eval-maintenance-task
+    path: .grok/skills/eval/maintenance-task/SKILL.md
+    tier: app
+    description: Post-maintenance eval reports
+
+chains:
+  - id: session-start
+    name: Session Start
+    description: Cache load → standup (always offer latest remote branch) → lean working mode
+    intents:
+      - session start
+      - session-start
+      - start session
+      - daily
+      - standup
+      - morning
+      - what should I work on
+    token_tier: low
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/README.md
+      - docs/codebase/CONCERNS.md
+      - TODO/
+      - .grok/memories/INDEX.md
+    max_cache_files: 3
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        skill_args: max 2 cache files after spine; grep-before-read; no source until confirmed
+        required: true
+        handoff: cache_loaded
+      - id: standup
+        type: skill
+        invoke: daily-standup-with-cache
+        skill_args: remote branch resume mandatory — always find latest origin branch worked on and offer switch
+        required: true
+        handoff: priorities
+      - id: meter
+        type: skill
+        invoke: token-usage-meter
+        skill_args: session-start sync — run token_monitor.py --sync --project . and include one-line meter in briefing
+        required: false
+        handoff: token_summary
+      - id: tone
+        type: skill
+        invoke: cache-efficient
+        required: false
+        handoff: working_mode
+
+  - id: token-monitor
+    name: Token Monitor
+    description: Sync Grok session context size, log trends, warn on bloat and cache misses
+    intents:
+      - token usage
+      - token meter
+      - token monitor
+      - cache efficiency
+      - monitor tokens
+      - how many tokens
+    token_tier: low
+    max_steps: 1
+    cache_files_required:
+      - reports/tokens/latest-summary.json
+    max_cache_files: 2
+    steps:
+      - id: meter
+        type: skill
+        invoke: token-usage-meter
+        skill_args: full sync + report — token_monitor.py --sync and --report; surface warnings
+        required: true
+        handoff: token_report
+
+  - id: loop-daily
+    name: Loop Daily Triage
+    description: L1 triage report then verifier gate
+    intents:
+      - loop triage
+      - daily triage
+      - loop report
+      - STATE.md
+    token_tier: low
+    max_steps: 2
+    cache_files_required:
+      - LOOP.md
+      - STATE.md
+      - loop-budget.md
+      - docs/codebase/CONCERNS.md
+      - TODO/
+    max_cache_files: 5
+    steps:
+      - id: triage
+        type: skill
+        invoke: loop-triage
+        required: true
+        handoff: report_path
+      - id: verify
+        type: skill
+        invoke: loop-verifier
+        required: true
+        handoff: verifier_result
+
+  - id: delivery
+    name: Safe Delivery
+    description: Branch alignment → git guardrails → tests when code changed
+    intents:
+      - commit
+      - push
+      - PR
+      - deliver
+      - merge
+      - release
+    token_tier: medium
+    max_steps: 4
+    cache_files_required:
+      - TODO/
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+    max_cache_files: 4
+    steps:
+      - id: branch
+        type: skill
+        invoke: branch-context-agent
+        required: true
+        handoff: branch_scope
+      - id: git
+        type: skill
+        invoke: git-workflow-guardrails
+        required: true
+        handoff: delivery_gate
+      - id: test-safety
+        type: skill
+        invoke: test-safety-agent
+        required: false
+        when: code_changed
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: false
+        when: code_changed
+        handoff: test_plan
+
+  - id: promote-master
+    name: Promote Master
+    description: Audit develop → sync master conflicts → merge develop to master via PR
+    origin: custom
+    registered: 2026-06-17
+    intents:
+      - promote master
+      - develop to master
+      - merge develop into master
+      - master promotion
+      - promote to production
+      - merge develop
+    token_tier: medium
+    max_steps: 4
+    cache_files_required:
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - TODO/
+    max_cache_files: 4
+    promotion_policy:
+      source_branch: develop
+      target_branch: master
+      require_pr: true
+      pre_merge_sync: merge_master_into_develop
+      conflict_resolution: prefer_source
+      restore_branch: true
+      audit_scripts:
+        - bash scripts/chain-audit.sh
+        - python3 scripts/check_name_alignment.py
+        - bash scripts/loop-audit.sh
+    steps:
+      - id: branch
+        type: skill
+        invoke: branch-context-agent
+        required: true
+        handoff: develop_scope
+      - id: gates
+        type: skill
+        invoke: git-workflow-guardrails
+        skill_args: run audit gates on develop before promotion
+        required: true
+        handoff: gates_pass
+      - id: github
+        type: skill
+        invoke: github-expert
+        skill_args: sync master into develop if PR blocked; open or update promotion PR
+        required: true
+        handoff: pr_ready
+      - id: promote
+        type: skill
+        invoke: git-workflow-guardrails
+        skill_args: merge develop into master via PR; restore workspace branch
+        required: true
+        handoff: master_merged
+
+  - id: migration-safe
+    name: Migration Safe
+    description: Schema check → audit → test safety before migration work
+    intents:
+      - migration
+      - schema
+      - database change
+      - alter table
+      - model drift
+    token_tier: medium
+    max_steps: 4
+    cache_files_required:
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+    max_cache_files: 3
+    steps:
+      - id: check
+        type: prompt
+        invoke: model-schema-check
+        required: true
+        handoff: drift_summary
+      - id: audit
+        type: skill
+        invoke: schema-audit-agent
+        required: true
+        handoff: audit_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        handoff: test_db_ok
+      - id: mysql
+        type: skill
+        invoke: mysql-database-expert
+        required: false
+        handoff: migration_plan
+
+  - id: security-review
+    name: Security Review
+    description: Security audit with test DB safety gate
+    intents:
+      - security
+      - auth
+      - permissions
+      - consent
+      - secrets
+      - CDD
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+    max_cache_files: 3
+    steps:
+      - id: audit
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: false
+        when: tests_requested
+        handoff: test_db_ok
+
+  - id: cyber-essentials-review
+    name: Cyber Essentials Review
+    description: UK NCSC Cyber Essentials code/config assess → deep security audit
+    intents:
+      - cyber essentials
+      - cyber essentials review
+      - UK CE
+      - NCSC compliance
+      - certification readiness
+      - supplier cyber assurance
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+    max_cache_files: 4
+    steps:
+      - id: ce
+        type: skill
+        invoke: cyber-security-essentials
+        required: true
+        handoff: ce_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+
+  - id: cyber-essentials-hunt
+    name: Cyber Essentials Bug Hunt
+    description: CE assess → bug hunt → security audit for code compliance gaps
+    intents:
+      - cyber essentials bugs
+      - CE bug hunt
+      - compliance bugs
+      - CE weaknesses
+      - hunt CE gaps
+    token_tier: high
+    max_steps: 4
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - TODO/
+    max_cache_files: 5
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: ce
+        type: skill
+        invoke: cyber-security-essentials
+        required: true
+        handoff: ce_report
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: scan
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+
+  - id: cyber-essentials-pre-deploy
+    name: Cyber Essentials Pre-Deploy
+    description: Drift gate → CE assess → pre-deploy bug hunt → security audit
+    intents:
+      - CE pre-deploy
+      - cyber essentials deploy
+      - CE ship check
+      - certification before release
+    token_tier: high
+    max_steps: 5
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - STATE.md
+      - TODO/
+    max_cache_files: 4
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: ce
+        type: skill
+        invoke: cyber-security-essentials
+        skill_args: pre-deploy
+        required: true
+        handoff: ce_report
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: pre-deploy
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        handoff: test_db_ok
+
+  - id: cyber-essentials-maturity
+    name: Cyber Essentials Maturity
+    description: CE assess → AI engineering maturity → security audit for SDLC posture
+    intents:
+      - cyber maturity
+      - CE and AI maturity
+      - engineering cyber compliance
+      - SDLC cyber essentials
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+    max_cache_files: 3
+    steps:
+      - id: ce
+        type: skill
+        invoke: cyber-security-essentials
+        required: true
+        handoff: ce_report
+      - id: maturity
+        type: skill
+        invoke: ai-engineering-maturity
+        required: true
+        handoff: maturity_summary
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+
+  - id: deploy-check
+    name: Deploy Check
+    description: Drift scan → deploy skill → post-maintenance eval
+    intents:
+      - deploy
+      - production
+      - digitalocean
+      - CI
+      - release to prod
+    token_tier: high
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/INTEGRATIONS.md
+      - STATE.md
+    max_cache_files: 4
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: deploy
+        type: skill
+        invoke: digitalocean-app-platform-docr-deploy
+        required: true
+        handoff: deploy_plan
+      - id: eval
+        type: skill
+        invoke: eval/maintenance-task
+        required: false
+        handoff: eval_report
+
+  - id: ses-email-setup
+    name: SES Email Setup
+    description: Route 53 DNS records then Amazon SES configuration
+    intents:
+      - ses
+      - email setup
+      - DKIM
+      - SPF
+      - DMARC
+      - inbound email
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/INTEGRATIONS.md
+    max_cache_files: 2
+    steps:
+      - id: dns
+        type: skill
+        invoke: aws-route53-dns
+        required: true
+        handoff: dns_records
+      - id: ses
+        type: skill
+        invoke: amazon-ses-email
+        required: true
+        handoff: ses_status
+
+  - id: repo-health
+    name: Repo Health Check
+    description: GitHub audit → git workflow verification → drift and sync gates
+    origin: custom
+    registered: 2026-06-16
+    intents:
+      - repo health
+      - all in order
+      - pull branches
+      - sync branches
+      - fetch all branches
+      - github audit
+      - drift check
+      - make sure all in order
+      - branch hygiene
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/INTEGRATIONS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - STATE.md
+    max_cache_files: 4
+    steps:
+      - id: github
+        type: skill
+        invoke: github-expert
+        required: true
+        handoff: repo_findings
+      - id: git
+        type: skill
+        invoke: git-workflow-guardrails
+        required: true
+        handoff: branch_gate
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+
+  - id: eod-shutdown
+    name: End of Day Shutdown
+    description: Close TODO → update README → repo status, commit on feature branch, reposition off master
+    origin: custom
+    registered: 2026-06-16
+    intents:
+      - end of day
+      - shutdown
+      - ddev cleanup
+      - stop work
+      - daily cleanup
+      - mark work done
+      - close todo
+      - eod
+    token_tier: low
+    max_steps: 4
+    cache_files_required:
+      - TODO/
+      - STATE.md
+      - docs/codebase/README.md
+    max_cache_files: 4
+    steps:
+      - id: todo
+        type: skill
+        invoke: todo-specialist-agent
+        required: true
+        handoff: todo_closed
+      - id: readme
+        type: skill
+        invoke: readme-specialist
+        required: true
+        handoff: readme_updated
+      - id: tokens
+        type: skill
+        invoke: token-usage-meter
+        skill_args: eod sync + report — token_monitor.py --sync and --report; note in shutdown summary
+        required: false
+        handoff: token_report
+      - id: cleanup
+        type: skill
+        invoke: ddev-cleanup
+        required: true
+        handoff: pushed
+
+  - id: documentation-full
+    name: Full Documentation
+    description: Cache load → codebase scan (optional) → README → GitHub Docs-style site + cache
+    intents:
+      - full documentation
+      - document project
+      - write docs
+      - onboarding docs
+      - documentation specialist
+      - api docs
+      - architecture docs
+    token_tier: high
+    max_steps: 4
+    cache_files_required:
+      - docs/codebase/README.md
+      - docs/codebase/.codebase-scan.txt
+      - TODO/
+      - chains/registry.yaml
+    max_cache_files: 5
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: scan
+        type: skill
+        invoke: read-codebase
+        required: false
+        handoff: cache_refreshed
+      - id: readme
+        type: skill
+        invoke: readme-specialist
+        required: true
+        handoff: readme_updated
+      - id: docs
+        type: skill
+        invoke: documentation-specialist
+        required: true
+        handoff: documentation_complete
+
+  - id: documentation-refresh
+    name: Documentation Refresh
+    description: Cache load → README polish → doc set update (no full scan)
+    intents:
+      - refresh docs
+      - update documentation
+      - doc refresh
+      - sync docs to cache
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/README.md
+      - TODO/
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: readme
+        type: skill
+        invoke: readme-specialist
+        required: true
+        handoff: readme_updated
+      - id: docs
+        type: skill
+        invoke: documentation-specialist
+        required: true
+        handoff: documentation_complete
+
+  - id: template-deploy
+    name: Template Deploy
+    description: Cache load then deploy .grok + root chains to target project
+    intents:
+      - deploy template
+      - deploy grok
+      - deploy to project
+      - push orchestrator to
+      - template deploy
+      - update fork from orchestrator
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/README.md
+      - scripts/deploy-bundle.yaml
+      - CHAIN.md
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: deploy
+        type: skill
+        invoke: orchestrator-deploy
+        required: true
+        handoff: deploy_report
+
+  - id: complex-task
+    name: Complex Task Orchestration
+    description: Cache load then orchestrator decomposition for multi-domain work
+    intents:
+      - orchestrate
+      - multi-step
+      - complex
+      - several agents
+      - implement feature
+    token_tier: high
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/README.md
+      - TODO/
+      - .grok/memories/INDEX.md
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: plan
+        type: prompt
+        invoke: orchestrator-v2
+        required: true
+        handoff: execution_plan
+
+  - id: loop-engineering-audit
+    name: Loop Engineering Audit
+    description: Cache load → loop maturity and readiness assessment
+    intents:
+      - loop engineering
+      - loop maturity
+      - loop audit
+      - loop readiness
+      - loop patterns
+    token_tier: low
+    max_steps: 2
+    cache_files_required:
+      - LOOP.md
+      - STATE.md
+      - loop-budget.md
+      - patterns/registry.yaml
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: audit
+        type: skill
+        invoke: loop-engineering
+        required: true
+        handoff: loop_maturity
+
+  - id: pre-flight
+    name: Pre-Flight Check
+    description: Branch scope → drift scan → test DB safety before starting work
+    intents:
+      - pre flight
+      - before starting
+      - start feature
+      - scope check
+      - am I on track
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - TODO/
+      - STATE.md
+      - docs/codebase/CONCERNS.md
+    max_cache_files: 4
+    steps:
+      - id: branch
+        type: skill
+        invoke: branch-context-agent
+        required: true
+        handoff: branch_scope
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: false
+        when: tests_planned
+        handoff: test_db_ok
+
+  - id: laravel-feature
+    name: Laravel Feature
+    description: Branch alignment → Laravel expert → test safety and tests when code changes
+    intents:
+      - laravel
+      - filament
+      - eloquent
+      - livewire
+      - artisan
+      - implement laravel
+    token_tier: medium
+    max_steps: 5
+    cache_files_required:
+      - TODO/
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: branch
+        type: skill
+        invoke: branch-context-agent
+        required: true
+        handoff: branch_scope
+      - id: laravel
+        type: skill
+        invoke: laravel-expert-agent
+        required: true
+        handoff: implementation_plan
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: false
+        when: code_changed
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: false
+        when: code_changed
+        handoff: test_plan
+
+  - id: filament-review
+    name: Filament Panel Review
+    description: Cache load → panel audit → security follow-up
+    intents:
+      - filament review
+      - panel review
+      - filament panel
+      - admin panel audit
+      - resource review
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/README.md
+      - docs/codebase/CONVENTIONS.md
+    max_cache_files: 3
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: panels
+        type: skill
+        invoke: filament-panel-review
+        required: true
+        handoff: panel_findings
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: false
+        when: auth_or_permissions_touched
+        handoff: security_findings
+
+  - id: paypal-setup
+    name: PayPal Billing Setup
+    description: Drift gate → PayPal integration configuration
+    intents:
+      - paypal
+      - billing setup
+      - checkout
+      - webhook
+      - invoice
+      - subscription billing
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/INTEGRATIONS.md
+      - docs/codebase/CONCERNS.md
+    max_cache_files: 3
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: paypal
+        type: skill
+        invoke: paypal-billing-integration
+        required: true
+        handoff: billing_status
+
+  - id: prod-db-ops
+    name: Production DB Operations
+    description: Drift gate → prod DB maintenance → post-maintenance eval
+    intents:
+      - production database
+      - prod db
+      - db import
+      - database maintenance
+      - clean prod
+      - listings refresh
+    token_tier: high
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/INTEGRATIONS.md
+      - STATE.md
+    max_cache_files: 3
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: maintain
+        type: skill
+        invoke: prod-db-maintenance
+        required: true
+        handoff: maintenance_result
+      - id: eval
+        type: skill
+        invoke: eval/maintenance-task
+        required: true
+        handoff: eval_report
+
+  - id: cache-rebuild
+    name: Cache Rebuild
+    description: Cache load → full codebase scan and cache write
+    intents:
+      - refresh cache
+      - rebuild cache
+      - stale cache
+      - read codebase
+      - codebase scan
+      - update cache
+    token_tier: high
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/README.md
+      - .grok/memories/INDEX.md
+    max_cache_files: 3
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: scan
+        type: skill
+        invoke: read-codebase
+        required: true
+        handoff: cache_refreshed
+
+  - id: ai-maturity
+    name: AI Engineering Maturity
+    description: Cache load → 8-stage maturity assessment
+    intents:
+      - ai maturity
+      - engineering maturity
+      - adoption stage
+      - ai engineering
+      - maturity assessment
+    token_tier: low
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/README.md
+      - CHAIN.md
+      - LOOP.md
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: assess
+        type: skill
+        invoke: ai-engineering-maturity
+        required: true
+        handoff: maturity_report
+
+  - id: web-design
+    name: Web Build and Design
+    description: Cache load → marketing/design work → README polish
+    intents:
+      - marketing page
+      - landing page
+      - pricing page
+      - web design
+      - saas landing
+      - public site
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/README.md
+      - TODO/
+    max_cache_files: 3
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: design
+        type: skill
+        invoke: web-build-design
+        required: true
+        handoff: design_plan
+      - id: readme
+        type: skill
+        invoke: readme-specialist
+        required: false
+        handoff: readme_updated
+
+  - id: beta-ready
+    name: Beta Ready Checklist
+    description: Cache load → beta checklist → drift gate
+    intents:
+      - beta ready
+      - beta checklist
+      - ready for beta
+      - pre-beta
+      - launch readiness
+    token_tier: medium
+    max_steps: 3
+    cache_files_required:
+      - docs/codebase/README.md
+      - docs/codebase/CONCERNS.md
+      - STATE.md
+    max_cache_files: 4
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: checklist
+        type: prompt
+        invoke: beta-ready-checklist
+        required: true
+        handoff: checklist_result
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+
+  - id: bug-hunt
+    name: Bug Hunt
+    description: Cache load → bug scan (report-only). For fixes use bug-hunt-fix or pass "fix" in args
+    default_mode: scan
+    intents:
+      - find bugs
+      - hunt bugs
+      - bug hunt
+      - what could break
+      - code review bugs
+      - weakness scan
+      - defect hunt
+    token_tier: medium
+    max_steps: 2
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - TODO/
+    max_cache_files: 5
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: scan
+        required: true
+        handoff: bug_report
+
+  - id: bug-hunt-fix
+    name: Bug Hunt and Fix
+    description: Cache load → hunt → apply safe fixes → test safety → verify tests
+    default_mode: fix
+    intents:
+      - fix bugs
+      - bug hunt fix
+      - hunt and fix
+      - repair bugs
+      - patch defects
+      - fix issues found
+    token_tier: high
+    max_steps: 4
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - TODO/
+    max_cache_files: 5
+    fix_policy:
+      auto_fix: low,medium
+      suggest_only: critical,high
+      require_approval_for: auth,payment,crypto,permissions
+      rollback:
+        required: true
+        script: .grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py
+        backup_dir: reports/bugs/backups
+        exempt: critical_security
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: fix
+        required: true
+        handoff: bug_report
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        when: fixes_applied
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: false
+        when: fixes_applied
+        handoff: test_plan
+
+  - id: bug-hunt-deep
+    name: Bug Hunt Deep
+    description: Bug hunt (report) → security → schema → test safety → test gaps. Fix variant bug-hunt-fix-deep
+    default_mode: deep
+    intents:
+      - deep bug hunt
+      - comprehensive bug review
+      - full defect scan
+      - bugs and security
+      - hunt all issues
+    token_tier: high
+    max_steps: 6
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - docs/codebase/ARCHITECTURE.md
+      - TODO/
+    max_cache_files: 5
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: deep
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+      - id: schema
+        type: skill
+        invoke: schema-audit-agent
+        required: false
+        when: database_project
+        handoff: schema_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: false
+        when: tests_requested
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: false
+        when: test_gaps_found
+        handoff: test_plan
+
+  - id: bug-hunt-fix-deep
+    name: Bug Hunt Fix Deep
+    description: Deep hunt with fixes → security suggest → test safety → tests for regressions
+    default_mode: fix
+    intents:
+      - deep fix bugs
+      - fix all bugs
+      - comprehensive fix
+      - hunt fix and test
+    token_tier: high
+    max_steps: 6
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/TESTING.md
+      - docs/codebase/ARCHITECTURE.md
+      - TODO/
+    max_cache_files: 5
+    fix_policy:
+      auto_fix: low,medium
+      suggest_only: critical,high
+      require_approval_for: auth,payment,crypto,permissions
+      rollback:
+        required: true
+        script: .grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py
+        backup_dir: reports/bugs/backups
+        exempt: critical_security
+    steps:
+      - id: load
+        type: prompt
+        invoke: load-project-cache-first
+        required: true
+        handoff: cache_loaded
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: deep fix
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        when: fixes_applied
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: true
+        when: fixes_applied
+        handoff: test_plan
+      - id: schema
+        type: skill
+        invoke: schema-audit-agent
+        required: false
+        when: database_project
+        handoff: schema_findings
+
+  - id: bug-hunt-pre-deploy
+    name: Bug Hunt Pre-Deploy
+    description: Drift gate → bug hunt (report) → security → test safety. Fix variant append "fix" to args
+    default_mode: pre-deploy
+    intents:
+      - pre-deploy bugs
+      - release bug check
+      - ship readiness bugs
+      - deploy bug scan
+      - bugs before deploy
+    token_tier: high
+    max_steps: 5
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - STATE.md
+      - TODO/
+    max_cache_files: 4
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: pre-deploy
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        handoff: test_db_ok
+      - id: schema
+        type: prompt
+        invoke: model-schema-check
+        required: false
+        when: database_project
+        handoff: drift_summary
+
+  - id: bug-hunt-pre-deploy-fix
+    name: Bug Hunt Pre-Deploy Fix
+    description: Drift → hunt with safe fixes → security → test safety → schema check
+    default_mode: pre-deploy
+    intents:
+      - pre-deploy fix
+      - fix before deploy
+      - ship with fixes
+      - release bug fixes
+    token_tier: high
+    max_steps: 6
+    cache_files_required:
+      - docs/codebase/CONCERNS.md
+      - docs/codebase/CONVENTIONS.md
+      - STATE.md
+      - TODO/
+    max_cache_files: 4
+    fix_policy:
+      auto_fix: low,medium
+      suggest_only: critical,high
+      require_approval_for: auth,payment,crypto,permissions
+      rollback:
+        required: true
+        script: .grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py
+        backup_dir: reports/bugs/backups
+        exempt: critical_security
+    steps:
+      - id: drift
+        type: skill
+        invoke: project-drift-guardian
+        required: true
+        handoff: drift_ok
+      - id: hunt
+        type: skill
+        invoke: bug-hunter-agent
+        skill_args: pre-deploy fix
+        required: true
+        handoff: bug_report
+      - id: security
+        type: skill
+        invoke: security-audit-agent
+        required: true
+        handoff: security_findings
+      - id: safety
+        type: skill
+        invoke: test-safety-agent
+        required: true
+        when: fixes_applied
+        handoff: test_db_ok
+      - id: tests
+        type: skill
+        invoke: test-specialist-agent
+        required: false
+        when: fixes_applied
+        handoff: test_plan
+      - id: schema
+        type: prompt
+        invoke: model-schema-check
+        required: false
+        when: database_project
+        handoff: drift_summary

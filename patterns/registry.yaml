@@ -1,0 +1,39 @@
+# Machine-readable loop catalog. Cache is king: every loop lists required cache files.
+
+version: 1
+
+loops:
+  - id: daily-triage
+    name: Daily Triage
+    pattern: patterns/daily-triage.md
+    cadence: "0 9 * * 1-5"
+    level: L1
+    token_tier: low
+    maker_skill: loop-triage
+    verifier_skill: loop-verifier
+    cache_files_required:
+      - LOOP.md
+      - STATE.md
+      - docs/codebase/README.md
+      - docs/codebase/CONCERNS.md
+      - TODO/
+    max_cache_files: 3
+    max_source_files: 0
+    workflow: .github/workflows/loop-daily-triage.yml
+    reports_dir: reports/loops
+
+  - id: branch-promotion-watch
+    name: Branch Promotion Watch
+    pattern: null
+    cadence: on_push
+    level: L1
+    token_tier: low
+    maker_skill: github-expert
+    verifier_skill: null
+    cache_files_required:
+      - STATE.md
+      - docs/codebase/CONVENTIONS.md
+    max_cache_files: 2
+    max_source_files: 0
+    workflow: .github/workflows/branch-promotion-prs.yml
+    reports_dir: null

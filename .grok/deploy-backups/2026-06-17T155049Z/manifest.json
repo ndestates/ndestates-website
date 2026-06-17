@@ -1,0 +1,509 @@
+{
+  "backup_id": "2026-06-17T155049Z",
+  "timestamp": "2026-06-17T15:50:49.586682+00:00",
+  "source": "/home/nickd/projects/orchestrator",
+  "source_commit": "39dc6d6",
+  "selections": [
+    "grok",
+    "chains",
+    "loops",
+    "scripts"
+  ],
+  "files": {
+    ".grok/agents/branch-context-agent.md": {
+      "rel": ".grok/agents/branch-context-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/bug-hunter-agent.md": {
+      "rel": ".grok/agents/bug-hunter-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/cyber-security-essentials.md": {
+      "rel": ".grok/agents/cyber-security-essentials.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/documentation-specialist.md": {
+      "rel": ".grok/agents/documentation-specialist.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/github-expert.md": {
+      "rel": ".grok/agents/github-expert.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/laravel-expert-agent.md": {
+      "rel": ".grok/agents/laravel-expert-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/loop-verifier.md": {
+      "rel": ".grok/agents/loop-verifier.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/mysql-database-expert.md": {
+      "rel": ".grok/agents/mysql-database-expert.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/orchestrator-deploy.md": {
+      "rel": ".grok/agents/orchestrator-deploy.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/readme-specialist.md": {
+      "rel": ".grok/agents/readme-specialist.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/schema-audit-agent.md": {
+      "rel": ".grok/agents/schema-audit-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/security-audit-agent.md": {
+      "rel": ".grok/agents/security-audit-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/test-safety-agent.md": {
+      "rel": ".grok/agents/test-safety-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/test-specialist-agent.md": {
+      "rel": ".grok/agents/test-specialist-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/agents/todo-specialist-agent.md": {
+      "rel": ".grok/agents/todo-specialist-agent.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/memories/INDEX.md": {
+      "rel": ".grok/memories/INDEX.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/memories/README.md": {
+      "rel": ".grok/memories/README.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/amazon-ses-setup.md": {
+      "rel": ".grok/prompts/amazon-ses-setup.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/aws-route53-dns-setup.md": {
+      "rel": ".grok/prompts/aws-route53-dns-setup.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/daily-standup-with-cache.md": {
+      "rel": ".grok/prompts/daily-standup-with-cache.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/filament-panel-review.md": {
+      "rel": ".grok/prompts/filament-panel-review.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/load-project-cache-first.md": {
+      "rel": ".grok/prompts/load-project-cache-first.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/model-schema-check.md": {
+      "rel": ".grok/prompts/model-schema-check.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/paypal-integration.md": {
+      "rel": ".grok/prompts/paypal-integration.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/prompts/read-codebase.md": {
+      "rel": ".grok/prompts/read-codebase.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/README.md": {
+      "rel": ".grok/skills/README.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/ai-engineering-maturity/SKILL.md": {
+      "rel": ".grok/skills/ai-engineering-maturity/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/amazon-ses-email/SKILL.md": {
+      "rel": ".grok/skills/amazon-ses-email/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/aws-route53-dns/SKILL.md": {
+      "rel": ".grok/skills/aws-route53-dns/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/branch-context-agent/SKILL.md": {
+      "rel": ".grok/skills/branch-context-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/SKILL.md": {
+      "rel": ".grok/skills/bug-hunter-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/references/bug-taxonomy.md": {
+      "rel": ".grok/skills/bug-hunter-agent/references/bug-taxonomy.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/references/report-template.md": {
+      "rel": ".grok/skills/bug-hunter-agent/references/report-template.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/references/rollback.md": {
+      "rel": ".grok/skills/bug-hunter-agent/references/rollback.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py": {
+      "rel": ".grok/skills/bug-hunter-agent/scripts/bug-hunt-backup.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/bug-hunter-agent/scripts/bug-hunter-scan.sh": {
+      "rel": ".grok/skills/bug-hunter-agent/scripts/bug-hunter-scan.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/cache-efficient/SKILL.md": {
+      "rel": ".grok/skills/cache-efficient/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/chain/SKILL.md": {
+      "rel": ".grok/skills/chain/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/copilot-instructions/SKILL.md": {
+      "rel": ".grok/skills/copilot-instructions/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/cyber-security-essentials/SKILL.md": {
+      "rel": ".grok/skills/cyber-security-essentials/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/cyber-security-essentials/references/report-template.md": {
+      "rel": ".grok/skills/cyber-security-essentials/references/report-template.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/cyber-security-essentials/references/uk-cyber-essentials.md": {
+      "rel": ".grok/skills/cyber-security-essentials/references/uk-cyber-essentials.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/cyber-security-essentials/scripts/cyber-essentials-scan.sh": {
+      "rel": ".grok/skills/cyber-security-essentials/scripts/cyber-essentials-scan.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/daily-standup-with-cache/SKILL.md": {
+      "rel": ".grok/skills/daily-standup-with-cache/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/daily-standup/SKILL.md": {
+      "rel": ".grok/skills/daily-standup/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/ddev-cleanup/SKILL.md": {
+      "rel": ".grok/skills/ddev-cleanup/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/ddev-local-runtime/SKILL.md": {
+      "rel": ".grok/skills/ddev-local-runtime/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/digitalocean-app-platform-docr-deploy/SKILL.md": {
+      "rel": ".grok/skills/digitalocean-app-platform-docr-deploy/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/documentation-specialist/SKILL.md": {
+      "rel": ".grok/skills/documentation-specialist/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/documentation-specialist/references/doc-site-blueprint.md": {
+      "rel": ".grok/skills/documentation-specialist/references/doc-site-blueprint.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/eval/maintenance-task/SKILL.md": {
+      "rel": ".grok/skills/eval/maintenance-task/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/filament-panel-review/SKILL.md": {
+      "rel": ".grok/skills/filament-panel-review/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/git-workflow-guardrails/SKILL.md": {
+      "rel": ".grok/skills/git-workflow-guardrails/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/github-expert/SKILL.md": {
+      "rel": ".grok/skills/github-expert/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/laravel-expert-agent/SKILL.md": {
+      "rel": ".grok/skills/laravel-expert-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/load-project-cache-first/SKILL.md": {
+      "rel": ".grok/skills/load-project-cache-first/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/loop-engineering/SKILL.md": {
+      "rel": ".grok/skills/loop-engineering/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/loop-triage/SKILL.md": {
+      "rel": ".grok/skills/loop-triage/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/loop-verifier/SKILL.md": {
+      "rel": ".grok/skills/loop-verifier/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/model-schema-check/SKILL.md": {
+      "rel": ".grok/skills/model-schema-check/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/mysql-database-expert/SKILL.md": {
+      "rel": ".grok/skills/mysql-database-expert/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/orchestrator-deploy/SKILL.md": {
+      "rel": ".grok/skills/orchestrator-deploy/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/paypal-billing-integration/SKILL.md": {
+      "rel": ".grok/skills/paypal-billing-integration/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/prod-db-maintenance/SKILL.md": {
+      "rel": ".grok/skills/prod-db-maintenance/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/SKILL.md": {
+      "rel": ".grok/skills/project-drift-guardian/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/references/alignment-report-template.md": {
+      "rel": ".grok/skills/project-drift-guardian/references/alignment-report-template.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/references/drift-analysis-prompt.md": {
+      "rel": ".grok/skills/project-drift-guardian/references/drift-analysis-prompt.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/scripts/db_ops.sh": {
+      "rel": ".grok/skills/project-drift-guardian/scripts/db_ops.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/scripts/drift-check.sh": {
+      "rel": ".grok/skills/project-drift-guardian/scripts/drift-check.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/project-drift-guardian/scripts/init_db.sql": {
+      "rel": ".grok/skills/project-drift-guardian/scripts/init_db.sql",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/read-codebase/SKILL.md": {
+      "rel": ".grok/skills/read-codebase/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/readme-specialist/SKILL.md": {
+      "rel": ".grok/skills/readme-specialist/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/schema-audit-agent/SKILL.md": {
+      "rel": ".grok/skills/schema-audit-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/script-not-shell/SKILL.md": {
+      "rel": ".grok/skills/script-not-shell/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/security-audit-agent/SKILL.md": {
+      "rel": ".grok/skills/security-audit-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/test-safety-agent/SKILL.md": {
+      "rel": ".grok/skills/test-safety-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/test-specialist-agent/SKILL.md": {
+      "rel": ".grok/skills/test-specialist-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/todo-specialist-agent/SKILL.md": {
+      "rel": ".grok/skills/todo-specialist-agent/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/SKILL.md": {
+      "rel": ".grok/skills/token-usage-meter/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/references/pricing.json": {
+      "rel": ".grok/skills/token-usage-meter/references/pricing.json",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/references/xai-prompt-caching.md": {
+      "rel": ".grok/skills/token-usage-meter/references/xai-prompt-caching.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/scripts/analyze_token_usage.py": {
+      "rel": ".grok/skills/token-usage-meter/scripts/analyze_token_usage.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/scripts/token_lib.py": {
+      "rel": ".grok/skills/token-usage-meter/scripts/token_lib.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/token-usage-meter/scripts/token_monitor.py": {
+      "rel": ".grok/skills/token-usage-meter/scripts/token_monitor.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    ".grok/skills/web-build-design/SKILL.md": {
+      "rel": ".grok/skills/web-build-design/SKILL.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "CHAIN.md": {
+      "rel": "CHAIN.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "LOOP.md": {
+      "rel": "LOOP.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "chains/registry.yaml": {
+      "rel": "chains/registry.yaml",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "loop-budget.md": {
+      "rel": "loop-budget.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "patterns/README.md": {
+      "rel": "patterns/README.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "patterns/daily-triage.md": {
+      "rel": "patterns/daily-triage.md",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "patterns/registry.yaml": {
+      "rel": "patterns/registry.yaml",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/chain-audit.sh": {
+      "rel": "scripts/chain-audit.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/check_name_alignment.py": {
+      "rel": "scripts/check_name_alignment.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/deploy-bundle.yaml": {
+      "rel": "scripts/deploy-bundle.yaml",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/deploy_grok_to_project.py": {
+      "rel": "scripts/deploy_grok_to_project.py",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/loop-audit.sh": {
+      "rel": "scripts/loop-audit.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/loop-daily-triage-host.sh": {
+      "rel": "scripts/loop-daily-triage-host.sh",
+      "type": "missing",
+      "created_during_deploy": true
+    },
+    "scripts/sync_grok_to_github_claude.py": {
+      "rel": "scripts/sync_grok_to_github_claude.py",
+      "type": "missing",
+      "created_during_deploy": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+# Files and trees deployed from orchestrator template to target projects.
+# Used by scripts/deploy_grok_to_project.py
+
+version: 2
+
+source_label: ndestates/orchestrator
+
+# Default when --selections is omitted
+default_selections:
+  - grok
+  - chains
+  - loops
+  - scripts
+
+# Named selections — pass --selections grok,claude,copilot or --selections all
+selections:
+  grok:
+    description: Grok skills, prompts, agents, and registry
+    directories:
+      - .grok/skills
+      - .grok/prompts
+      - .grok/agents
+    files:
+      - .grok/memories/INDEX.md
+      - .grok/memories/README.md
+
+  chains:
+    description: Root chain registry and CHAIN.md
+    files:
+      - CHAIN.md
+      - chains/registry.yaml
+
+  loops:
+    description: Loop engineering spine (LOOP.md, patterns, budget)
+    directories:
+      - patterns
+    files:
+      - LOOP.md
+      - loop-budget.md
+
+  scripts:
+    description: Sync, audit, and deploy tooling
+    files:
+      - scripts/sync_grok_to_github_claude.py
+      - scripts/check_name_alignment.py
+      - scripts/chain-audit.sh
+      - scripts/loop-audit.sh
+      - scripts/deploy_grok_to_project.py
+      - scripts/deploy-bundle.yaml
+      - scripts/loop-daily-triage-host.sh
+
+  claude:
+    description: Claude Code commands and agents (run sync on source first)
+    directories:
+      - .claude/commands
+      - .claude/agents
+    files:
+      - CLAUDE.md
+      - .claude/README.md
+
+  copilot:
+    description: GitHub Copilot skills mirror (.copilot/skills)
+    directories:
+      - .copilot/skills
+
+  github:
+    description: GitHub Copilot agents, prompts, and skills (.github/)
+    directories:
+      - .github/skills
+      - .github/agents
+      - .github/prompts
+    files:
+      - .github/copilot-instructions.md
+      - .github/skills/README.md
+      - .github/prompts/README.md
+      - .github/AGENTS.md
+
+# Never auto-copy (project-local state)
+never_deploy:
+  - STATE.md
+  - loop-run-log.md
+  - TODO
+  - docs/codebase
+  - .github/project-manifest.yaml
+  - .claude/project-manifest.yaml
+  - .grok/deploy-state.json
+  - .grok/deploy-reports
+  - .grok/deploy-backups
+  - .copilot/memories
+
+# Scaffold only when missing (never conflict-prompt)
+scaffold_if_missing:
+  - reports/loops/.gitkeep
+  - reports/chains/.gitkeep
+  - reports/tokens/.gitkeep
+  - reports/bugs/.gitkeep
+  - reports/bugs/backups/.gitkeep

@@ -1,0 +1,75 @@
+# Project Manifest v1
+# Purpose: make prompts/agents portable across repositories and reduce token cost.
+# This is the Claude Code copy of .github/project-manifest.yaml — keep them in sync.
+
+project:
+  name: "ND Estates Website"
+  description: "Go + Piko/Politepages marketing website for ND Estates (property listings, feeds, Mailchimp)"
+  default_branch: "master"
+
+stack:
+  framework: "go"
+  language: "go"
+  uses_database: true
+  database_engine: "sqlite"
+
+runtime:
+  environment_manager: "docker"
+  start_command: "air"
+  test_command: "go test ./..."
+
+paths:
+  todo_dir: "TODO"
+  docs_index: "docs/codebase/README.md"
+  docs_dir: "docs/codebase"
+  implementation_summary: "IMPLEMENTATION_SUMMARY.md"
+  branch_analysis: "BRANCH_ANALYSIS.md"
+  audit_trail: "DOCUMENT_AUDIT_TRAIL.md"
+  loop_registry: "LOOP.md"
+  loop_state: "STATE.md"
+  loop_run_log: "loop-run-log.md"
+  loop_budget: "loop-budget.md"
+  loop_reports_dir: "reports/loops"
+  chain_registry: "CHAIN.md"
+  chains_dir: "chains"
+  chain_reports_dir: "reports/chains"
+  token_reports_dir: "reports/tokens"
+
+token_policy:
+  mode: "lean"
+  max_cache_files_default: 2
+  allow_full_codebase_scan_by_default: false
+  include_large_file_summaries_only: true
+  grep_before_read: true
+  no_source_until_confirmed: true
+  report_tokens_estimate: true
+  cache_stale_days: 14
+  session_refresh_context_tokens: 100000
+
+loop_policy:
+  cache_first_mandatory: true
+  default_level: "L1"
+  allow_l2: false
+  allow_l3: false
+  require_verifier_for_l2_plus: true
+  max_cache_files_per_loop: 2
+
+chain_policy:
+  cache_first_mandatory: true
+  shared_cache_across_steps: true
+  max_steps_default: 6
+  max_cache_files_per_chain: 5
+  handoff_mode: "minimal"
+  auto_match_from_intent: true
+  max_handoff_tokens: 80
+  allow_opt_out: true
+  require_confirm_before_run: true
+  register_custom_chains: true
+  custom_chain_requires_audit: true
+
+agent_policy:
+  require_manifest_first: true
+  require_cache_citation: true
+  default_execute_steps_after_plan: 2
+  require_approval_for_medium_risk: true
+  require_approval_for_high_risk: true

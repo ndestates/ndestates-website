@@ -1,0 +1,23 @@
+{
+  "dry_run": false,
+  "source": "/home/nickd/projects/orchestrator",
+  "target": "/home/nickd/projects/ndestates-website",
+  "selections": [
+    "grok",
+    "chains",
+    "loops",
+    "scripts"
+  ],
+  "backup_id": "2026-06-17T155049Z",
+  "stats": {
+    "new": 99,
+    "updated": 0,
+    "unchanged": 0,
+    "conflict": 0,
+    "skipped": 0,
+    "overwritten": 0,
+    "merged": 0
+  },
+  "source_commit": "39dc6d6",
+  "timestamp": "2026-06-17T155049Z"
+}
