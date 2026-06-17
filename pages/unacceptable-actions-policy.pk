@@ -1,0 +1,105 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="legal-page">
+      <section class="container-md">
+        <h1 class="page-title">Unacceptable Actions Policy</h1>
+
+        <h2 class="page-heading">Overview</h2>
+        <p>We believe that our customers have a right to be heard, understood and respected. In general, we do this through open communication and being contactable at reasonable times to both owners and the committees.</p>
+        <p>Occasionally, certain actions by people using our services can make it very difficult for us to deal with their enquiry or concern.</p>
+        <p>In a small number of cases, the actions of some individuals become unacceptable because they involve abuse of our staff or our processes. When this happens we have to take appropriate steps. We have to consider whether the action impacts our ability to do our work and to provide a service to others.</p>
+        <p>People may act out of character in times of trouble or distress relating to their property and home. We do not view an action as unacceptable, just because a person is forceful or determined. However, we do consider actions that result in unreasonable demands on our staff to be unacceptable. It is these actions that we aim to manage under this policy.</p>
+        <p>There is, however, a range of actions we consider to be unacceptable. These are:</p>
+        <ul>
+          <li>Aggressive or abusive behaviour</li>
+          <li>Unreasonable demands</li>
+          <li>Unreasonable levels of contact</li>
+        </ul>
+
+        <h2 class="page-heading">Aggressive or abusive behaviour</h2>
+        <p>We understand that people can become angry when they feel that matters about which they feel strongly are not being dealt with as they wish. If that anger escalates into aggression towards our staff, we consider that unacceptable.</p>
+        <p>Any aggression or abuse directed towards our staff will not be tolerated.</p>
+        <p>Aggressive or abusive behaviour includes language (whether verbal or written) that may cause staff to feel afraid, threatened or abused and may include threats, personal verbal abuse, derogatory remarks and rudeness. This can include communication made through third-party social media platforms concerning our business and our staff.</p>
+        <p>We also consider inflammatory statements, remarks of a racial or discriminatory nature and unsubstantiated allegations, to be abusive behaviour.</p>
+
+        <h2 class="page-heading">Unreasonable demands</h2>
+        <p>A demand becomes unacceptable when it starts to (or when complying with the demand would) impact excessively on the work of our staff. Or when dealing with the matter takes up an excessive amount of staff time and in so doing, disadvantages other customers or our other service users.</p>
+        <p>For example:</p>
+        <ul>
+          <li>Repeatedly demanding responses within an unreasonable timescale.</li>
+          <li>Demanding responses from different members of staff on the same subject.</li>
+          <li>Insisting on seeing or speaking to a particular member of staff when that is not possible.</li>
+          <li>Repeatedly changing the substance of an enquiry or complaint or raising unrelated concerns.</li>
+          <li>Repeatedly posing a question time and again, when a response has already been given, because the individual may not like the answer they have received.</li>
+        </ul>
+
+        <h2 class="page-heading">Unreasonable levels of contact</h2>
+        <p>Sometimes the volume and duration of contact made to our staff by an individual causes problems.</p>
+        <p>This can occur over a short period, for example, when a large number of calls or emails are received from the same person in one day. When we are dealing with a complaint or enquiry, this may occur when a person repeatedly makes long telephone calls to us or inundates us with emails or copies of information that have been already sent or that are irrelevant to the substance of the complaint or enquiry.</p>
+        <p>We consider that the level of contact has become unacceptable when the amount of time spent talking to an individual on the telephone or responding to, reviewing and filing emails or written correspondence, impacts our ability to deal with the matter, or on our responsibility for carrying out tasks relating to other members of the public.</p>
+
+        <h2 class="page-heading">How we manage aggressive or abusive behaviour</h2>
+        <p>When we receive a complaint or enquiry, we will assess the nature of the complaint or enquiry and the level of contact made by the individual. We will consider whether the complaint or enquiry is one that we can deal with and whether the level of contact is acceptable.</p>
+        <p>If we consider that the complaint or enquiry is one that we can deal with and that the level of contact is acceptable, we will deal with the matter in the normal way.</p>
+        <p>The threat or use of physical violence, verbal abuse or harassment towards our staff is likely to result in a termination of all direct contact with the customer or service user. Such incidents may be reported to the police. This will always be the case if physical violence is used or threatened.</p>
+        <p>Where correspondence (either letter, fax or electronic) that is abusive to staff or contains allegations that lack substantive evidence is received, we will inform the sender that we consider their language offensive, unnecessary and unhelpful and ask them to stop using such language. We will ask that the sender edit their correspondence to remove any offensive text and resend it, otherwise it will not be responded to.</p>
+        <p>Staff will be instructed to end telephone calls if they consider the caller aggressive, abusive, rude or offensive. Our staff have the right to make this decision, to tell the caller that their behaviour is unacceptable and to end the call if the behaviour then persists.</p>
+        <p>In extreme situations, we will tell the person in writing that we will not permit any personal contact with them. This means that we will limit contact with them to either written communication or through a third party.</p>
+
+        <h2 class="page-heading">How do we deal with other categories of unreasonable behaviour?</h2>
+        <p>Where a customer or contact repeatedly phones, visits our offices, raises the same issue repeatedly, or sends us large numbers of documents about which the relevance is not clear, we may decide to:</p>
+        <ul>
+          <li>Limit contact to telephone calls from the person at set times on set days.</li>
+          <li>Restrict contact with a nominated member of staff who will deal with future calls or correspondence.</li>
+          <li>See the person by appointment only.</li><li>Restrict contact to written correspondence only.</li>
+          <li>Refuse to deal with further correspondence and return any documents or, in extreme cases.</li>
+          <li>Advise the person that further irrelevant documentation will be destroyed.</li>
+          <li>Take any other action that we consider appropriate to the circumstances.</li>
+        </ul>
+        <p>Where we consider continued correspondence on a wide range of issues to be excessive, we may tell the person that only a certain number of issues will be considered in a given period and ask them to limit or focus their requests accordingly.</p>
+        <p>Where someone repeatedly demands a response on an issue on which they have already been given a clear answer by the Company or a member of its staff, we may refuse to respond to further enquiries from the person.</p>
+        <p>We will always tell the person in writing what action we are taking and why.</p>
+
+        <h2 class="page-heading">The process we follow to make decisions about unreasonable behaviour</h2>
+        <p>Any member of staff who directly experiences aggressive or abusive behaviour from a member of the public or customer has the authority to deal immediately with that behaviour in a manner they consider appropriate to the situation and which is in line with this policy.</p>
+        <p>With the exception of such immediate decisions taken at the time of an incident, decisions to restrict contact with the Company are only taken after careful consideration of the circumstances by a senior member of staff. Where possible, we will give the individual the opportunity to change their behaviour before such a decision is taken.</p>
+
+        <h2 class="page-heading">How do we let people know we have made this decision?</h2>
+        <p>When a member of staff makes an immediate decision in response to aggressive or abusive behaviour, the individual concerned will be advised at the time of the incident.</p>
+        <p>When a decision has been made by senior management, the individual will always be told in writing why a decision has been made to restrict future contact, the restricted contact arrangements and the length of time that these restrictions will be in place. They will also be told the process for appealing the decision. This ensures that the individual concerned has a full record of the decision and the reasons behind it.</p>
+        <p>The process for appealing a decision to restrict contact</p>
+        <p>Where a member of the public has been informed that contact is to be restricted, they will be advised of the right of appeal. Any appeal must be made in writing and submitted to the Director of the Company where the unacceptable action occurred and must be made within 10 working days of the date of the notification to restrict the contact letter. A written letter of appeal should clearly set out why the appellant feels the decision to restrict contact is unreasonable. Only in exceptional circumstances will an appeal made out with this timescale be considered. The appeal will be considered by a director from another service. Any reversal or amendment of the restriction arrangements will be at the discretion of the Director considering the appeal.</p>
+        <p>The appellant will be notified in writing of the outcome of the appeal within 10 working days of receipt of the letter of appeal. The Director's decision is final.</p>
+        <p>A decision to restrict contact as described above may be reconsidered if the complainant or enquirer demonstrates a more acceptable approach.</p>
+        <p>We will review the status of all restricted contact arrangements on a regular basis and correspond with the service(s) concerned with regard to these reviews.</p>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Unacceptable Actions Policy")
+    description := "ND Estates policy on unacceptable customer actions and behaviour."
+    canonicalURL := seo.BuildCanonicalURL("/unacceptable-actions-policy")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      Language:     "en",
+    }, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/legal-pages.css');
+</style>

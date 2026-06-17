@@ -1,0 +1,142 @@
+<template>
+  <div class="disclaimers-container">
+    <article class="accordion-item">
+      <div class="header" p-on:click="toggleAccordion($event)">
+        <p class="acc-title">Anti-money laundering</p>
+        <span class="toggle-icon">
+          <piko:svg class="plus" src="@/lib/icons/medium/plus.svg"></piko:svg>
+          <piko:svg class="minus" src="@/lib/icons/medium/minus.svg"></piko:svg>
+        </span>
+      </div>
+      <div class="acc-content">
+        <div class="container prose" p-html="domain.MarkdownToHTML(props.SiteText.AntiMoneyLaundering.String())"></div>
+      </div>
+    </article>
+
+    <article class="accordion-item">
+      <div class="header" p-on:click="toggleAccordion($event)">
+        <p class="acc-title">Jersey housing qualifications</p>
+        <span class="toggle-icon">
+          <piko:svg class="plus" src="@/lib/icons/medium/plus.svg"></piko:svg>
+          <piko:svg class="minus" src="@/lib/icons/medium/minus.svg"></piko:svg>
+        </span>
+      </div>
+      <div class="acc-content">
+        <div class="container prose" p-html="domain.MarkdownToHTML(props.SiteText.JerseyHousingQualifications.String())"></div>
+      </div>
+    </article>
+
+    <article class="accordion-item">
+      <div class="header" p-on:click="toggleAccordion($event)">
+        <p class="acc-title">Disclaimer</p>
+        <span class="toggle-icon">
+          <piko:svg class="plus" src="@/lib/icons/medium/plus.svg"></piko:svg>
+          <piko:svg class="minus" src="@/lib/icons/medium/minus.svg"></piko:svg>
+        </span>
+      </div>
+      <div class="acc-content">
+        <div class="container prose" p-html="domain.MarkdownToHTML(props.SiteText.Disclaimer.String())"></div>
+      </div>
+    </article>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/domain"
+  )
+
+  type Props struct {
+    SiteText dto.SiteText `prop:"site_text"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<script lang="js">
+function toggleAccordion(e) {
+    const closestAccordionItem = e.currentTarget.closest('.accordion-item');
+    closestAccordionItem.classList.toggle('open');
+}
+</script>
+
+<style>
+.disclaimers-container {
+    margin-top: 50px;
+    .accordion-item {
+        border-bottom: 1px solid var(--g-color-gray-4);
+        &.open {
+            .plus {
+                display: none;
+            }
+            .minus {
+                display: flex;
+            }
+            .acc-content {
+                grid-template-rows: 1fr;
+                .container {
+                    visibility: visible;
+                }
+            }
+        }
+        .plus {
+            display: flex;
+        }
+        .minus {
+            display: none;
+        }
+        .header {
+            padding: 15px 10px 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: var(--g-color-gray-1);
+            cursor: pointer;
+            .acc-title {
+                font-weight: 500;
+                line-height: 1.3;
+            }
+            .toggle-icon {
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+        }
+        .acc-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            font-size: .875rem;
+            padding-right: 20px;
+            transition: grid-template-rows var(--g-transition-base);
+            .container {
+                min-height: 0;
+                transition: visibility .3s;
+                visibility: hidden;
+                overflow: auto;
+                p {
+                    line-height: 1.5;
+                    margin-bottom: 1em;
+                    &:last-child {
+                        margin-bottom: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .disclaimers-container {
+        margin-top: 30px;
+    }
+}
+</style>

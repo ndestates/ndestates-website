@@ -1,0 +1,17 @@
+.piko
+.out
+bin
+tmp
+.gitignore
+*.air.toml
+dist
+*.txt
+Dockerfile
+README.md
+
+
+politepages-piko/.piko
+politepages-piko/.import
+politepages-piko/.git
+piko/plugins
+piko/.git

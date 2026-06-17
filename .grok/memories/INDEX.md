@@ -1,6 +1,6 @@
 # Memory index (read this first — do not load all memories)
 
-**Orchestrator template** (`ndestates/orchestrator`): manifest-first, cache-first prompt/agent system. Grok source in `.grok/`; synced to `.github/` (Copilot) and `.claude/` (Claude Code). Loops + chains for token-efficient composition.
+**ND Estates Website** (`ndestates-website`): Go + Piko/Politepages marketing site. Also carries orchestrator template skills in `.grok/`.
 
 **Goal:** Pick ≤3 files below. Pair with `docs/codebase/README.md` + latest `TODO/*.md`.
 
@@ -8,11 +8,11 @@
 
 | File | When |
 |------|------|
-| `docs/codebase/README.md` | Every session (refreshed 2026-06-16) |
+| `docs/codebase/README.md` | Every session (refreshed 2026-06-17) |
 | `docs/codebase/.codebase-scan.txt` | Freshness / last scan |
 | `docs/codebase/CONCERNS.md` | Open risks (numbered) |
-| Latest `TODO/*_TODO.md` | Current scope (`2026-06-16_TODO.md`) |
-| `repo/orchestrator-template-cache.md` | Template architecture, commands, branch flow |
+| Latest `TODO/TODO-*.md` | Current scope (`TODO-2026-06-17.md`) |
+| `repo/ndestates-website-codebase-cache.md` | Go site quick ref, commands, risks |
 
 ## Grok topic files (tier 2)
 
@@ -27,8 +27,9 @@
 
 | File | Load if task involves… |
 |------|------------------------|
-| `orchestrator-template-cache.md` | General template work, standup, sync, workflows |
-| `ndestates-io-codebase-cache.md` | [Legacy] Only when forked skills target ndestates-io app repos |
+| `ndestates-website-codebase-cache.md` | **This repo** — Go/Piko site architecture, commands |
+| `orchestrator-template-cache.md` | [If present] Orchestrator template work |
+| `ndestates-io-codebase-cache.md` | [Legacy] Laravel ndestates-io app repos only |
 
 ## Session memories (`session/`)
 

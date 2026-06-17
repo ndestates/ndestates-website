@@ -1,0 +1,103 @@
+<template>
+<!--  TODO non-urgent: navigation on keypress -->
+  <div class="modal-wrapper" id="floorPlanModal" p-ref="floorPlanModal">
+    <div class="overlay" p-on:click="closeFloorPlanModal()"></div>
+    <button class="close-btn" p-on:click="closeFloorPlanModal()"><piko:svg src="@/lib/icons/thick/x.svg"></piko:svg></button>
+    <img p-if="props.FloorPlan != nil" class="floor-plan-img" :src="props.FloorPlan.URL" :srcset="BuildFloorPlanSrcset(props.FloorPlan)" sizes="100vw" loading="lazy" />
+    <piko:img p-else class="floor-plan-img" src="@/lib/img/placeholders/floor-plan.jpg"></piko:img>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "strings"
+    "piko.sh/piko"
+    "github.com/politepixels/politepages-piko/piko_provider/pp"
+  )
+
+  type Props struct {
+    FloorPlan *pp.Image `prop:"floorplan"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+
+  func BuildFloorPlanSrcset(img *pp.Image) string {
+    var parts []string
+
+    if v, ok := img.Variants["w800"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 800w", v.URL))
+    }
+    if v, ok := img.Variants["w1600"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 1600w", v.URL))
+    }
+
+    return strings.Join(parts, ", ")
+  }
+</script>
+
+<script lang="js">
+function closeFloorPlanModal() {
+    pk.refs.floorPlanModal.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+}
+</script>
+
+<style>
+.modal-wrapper {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+    &.open {
+        visibility: visible;
+        opacity: 1;
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, .8);
+    }
+    .close-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        display: flex;
+        color: white;
+        background-color: rgba(0, 0, 0, .5);
+        border-radius: var(--g-radius-sm);
+        border: none;
+        padding: 5px;
+        cursor: pointer;
+        z-index: 2;
+        transition: background-color var(--g-transition-base);
+        &:hover {
+            background-color: rgba(0, 0, 0, .7);
+        }
+        svg {
+            width: 30px;
+            height: 30px;
+        }
+    }
+    .floor-plan-img {
+        max-width: 100%;
+        max-height: 100%;
+        z-index: 1;
+    }
+}
+</style>

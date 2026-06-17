@@ -1,0 +1,61 @@
+<template>
+  <piko:partial is="layout" server.page_title="for sale">
+    <piko:partial is="property_browser" server.transaction_type="sale"></piko:partial>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "strconv"
+    "piko.sh/piko"
+    ""
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    property_browser "nd-estates-website/partials/property_browser.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    // Get page number for title suffix
+    queryParams := r.URL().Query()
+    pageNum := 1
+    if val := queryParams.Get("page"); val != "" {
+      if intVal, err := strconv.Atoi(val); err == nil && intVal > 0 {
+        pageNum = intVal
+      }
+    }
+
+    // Get total count for meta description
+    ctx := r.Context()
+    result := database.GetPropertiesPaginatedWithContext(ctx, "sale", queryParams, pageNum, 10)
+
+    title := seo.BuildTitle("Properties for Sale in Jersey")
+    if pageNum > 1 {
+      title = fmt.Sprintf("%s - Page %d", title, pageNum)
+    }
+
+    description := fmt.Sprintf("Browse %d properties for sale in Jersey. Find your perfect home with ND Estates - sales, lettings and property management specialists.", result.TotalItems)
+    canonicalURL := seo.BuildCanonicalURL("/properties/for-sale")
+    if pageNum > 1 {
+      canonicalURL = fmt.Sprintf("%s?page=%d", canonicalURL, pageNum)
+    }
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Properties for Sale in Jersey"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>

@@ -1,0 +1,174 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="legal-page">
+      <section class="container-md">
+        <h1 class="page-title">Privacy Policy</h1>
+        
+        <h2 class="page-heading">Who are we?</h2>
+        <p>ND Holdings Limited t/a ND Estates, Nick Dodsley Estates and ND Luxury Living is based in St Helier, Jersey and deals on the Sales, Lettings and Management of Real Estate in the Island of Jersey. ND Holdings Limited registered office is situated at First Floor, Tower House, Bellozanne Road, St Helier, and operates its head office from 8b Spectrum, Gloucester Street, St Helier, Jersey, JE2 3DB.</p>
+        <p><b>Who owns this website?</b><br />ND Holdings Limited owns this website.</p>
+
+        <h2 class="page-heading">Types of personal data we collect</h2>
+        <ul>
+          <li>Contact details</li>
+          <li>Website visitor’s computer details</li>
+          <li>Correspondence</li>
+          <li>Financial details and formal identification</li>
+        </ul>
+
+        <h2 class="page-heading">How we handle personal data</h2>
+        <ul>
+          <li>We only process your data in the way you would reasonably expect us to.</li>
+          <li>We use your data to provide our services to you, respond to your enquiries, manage our relationship with you, meet our legal obligations, and improve our website.</li>
+          <li>We keep the information we hold about you to a minimum.</li>
+          <li>Some data you give us may be kept indefinitely.</li>
+          <li>So long as we don’t need your data to meet regulatory requirements, you can be forgotten upon request.</li>
+          <li>Our website does include elements that track visitor activities so that we can improve it.</li>
+        </ul>
+
+        <h2 class="page-heading">Data sharing</h2>
+        <ul>
+          <li>Your personal data is not given to advertisers.</li>
+          <li>Your personal data is never sold.</li>
+          <li>Data is given to law enforcement only when the legal process is followed.</li>
+          <li>Affiliates, subsidiaries, and contractors are bound by the same privacy practices.</li>
+          <li>Legal offices, surveyors and transacting parties when you have entered into a sale or purchase of a property.</li>
+          <li>Landlords and Tenants, when you have entered into negotiations for letting a property</li>
+          <li>Credit reference agencies, employers and personal referees when seeking a tenancy for a property</li>
+          <li> if you have an offer accepted on that property, then we will share your information with the Vendors, the Vendors' lawyers, your lawyers and any professional advisers, eg surveyors or mortgage brokers that you, the Buyer, may be using.</li>
+        </ul>
+      </section>
+
+      <section class="container-lg">
+        <h2 class="page-heading">Justification for processing your data</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Types of personal data</th>
+                <th>How and why we process that data</th>
+                <th>Legal basis</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>
+                  <ul>
+                    <li>Name</li>
+                    <li>Telephone</li>
+                    <li>E-mail address</li>
+                    <li>Postal address</li>
+                    <li>Records and contents of any email, written or telephone communications</li>
+                    <li>Records and contents of any form submission from our website</li>
+                    <li>Attachments or copy documents</li>
+                  </ul>
+                </td>
+                <td>
+                  <p><strong>How</strong></p>
+                  <p>You may provide information about yourself by completing forms on our website or completing paper forms; You may initiate dialogue with us by telephone, email, messaging or otherwise; When you call our office, we may collect Calling Line Identification CLI) information or ask you for a telephone number to call you back on.</p>
+                  <p><strong>Why</strong></p>
+                  <p>To correspond with you; To perform our obligations arising from any contracts between you and us and to provide you with any information, products and services that you have requested from us including but not limited to helping you to sell your property, or to find a property to purchase; valuing your property; and letting services; To notify you about changes to our products or services; To register attendees of property viewings in case of damage or theft of property.</p>
+                </td>
+                <td>Contracted services,<br />Our legitimate interests</td>
+              </tr>
+              <tr>
+                <td>Property preferences</td>
+                <td>
+                  <p><strong>How</strong></p>
+                  <p>You may provide information about yourself by completing forms.</p>
+                  <p><strong>Why</strong></p>
+                  <p>You don't have to register to access our website, but we are in a better position to recommend specific properties or services that may be of potential interest to registered users. If you do not register, the personal data we collect from you will be limited to the specific enquiry you have made, and we will use that data for no other purpose.</p>
+                </td>
+                <td>Our legitimate interests</td>
+              </tr>
+              <tr>
+                <td>
+                  <ul>
+                    <li>Passport, identity card, or driving licence</li>
+                    <li>Utility bill</li>
+                    <li>Registration Cards</li>
+                    <li>Financial details including your financial history and sources of wealth</li>
+                  </ul>
+                </td>
+                <td>
+                  <p><strong>How</strong></p>
+                  <p>We require you to submit information to meet our regulatory requirements; We may ask to take copies of your ID documents and provide proof of address.</p>
+                  <p><strong>Why</strong></p>
+                  <p>Verification of identity; Verification of Jersey Residential Status; Assessing tenancy applications, credit checks, collection, and dispute resolution activities; To detect and prevent fraud, unauthorised transactions, tax evasion and money laundering; Preventing unauthorised individuals from accessing, modifying or otherwise interfering with the integrity of the personal data we hold; Managing risk exposure and liabilities.</p>
+                </td>
+                <td>Our legitimate interests,<br />Our legal obligations</td>
+              </tr>
+              <tr>
+                <td>CV and employment history, employee appraisal notes and absence reporting forms</td>
+                <td>
+                  <p><strong>How</strong></p>
+                  <p>You may choose to send us your CV, or as an employee you may be obliged to provide us with personal data that is relevant to your specific employment contract or our general obligations as an employer</p>
+                  <p><strong>Why</strong></p>
+                  <p>Evaluating and processing job applications; Contacting you regarding potential employment opportunities; Complying with employment law</p>
+                </td>
+                <td>Our legitimate interests,<br />Employment contract</td>
+              </tr>
+              <tr>
+                <td>
+                  <ul>
+                    <li>IP address</li>
+                    <li>Browser type</li>
+                    <li>Operating system</li>
+                    <li>Session cookies</li>
+                    <li>Persistent cookies</li>
+                    <li>Third Party cookies</li>
+                  </ul>
+                </td>
+                <td>
+                  <p><strong>How</strong></p>
+                  <p>When you visit our website, we automatically collect information about your device, including your IP address and how you engaged with our website during that session. We use Google Analytics and Heap Analytics to provide anonymous insight about our website visitors. An explanation of how and why we use Cookies is detailed below.</p>
+                  <p><strong>Why</strong></p>
+                  <p>To improve our website.<br />To monitor the performance of our website.</p>
+                </td>
+                <td>Our legitimate interests</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="container-md">
+        <h2 class="page-heading">Retention periods</h2>
+        <p>We will keep your personal data for the duration of the period you are a customer of ND Holdings Limited. We shall retain your data only for as long as necessary in accordance with applicable laws.</p>
+        <p>On the closure of your account, we may keep your data for up to 10 years after you have cancelled your services with us. We may not be able to delete all of your data before this time due to our legal, regulatory, and/or accountancy obligations. We may also keep it for research or statistical purposes. We assure you that your personal data shall only be used for the purposes stated herein.</p>
+
+        <h2 class="page-heading">Security</h2>
+        <p>We encrypt your data when it is in transit to ensure that it cannot be read by anyone else. We use technologies like HTTPS for this website and Transport Layer Security for email.</p>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Privacy Policy")
+    description := "ND Estates privacy policy. Learn how we collect, use and protect your personal data."
+    canonicalURL := seo.BuildCanonicalURL("/privacy-policy")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      Language:     "en",
+    }, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/legal-pages.css');
+</style>

@@ -1,0 +1,556 @@
+<template>
+  <div class="gallery-wrapper" p-ref="galleryWrapper">
+    <!-- Left navigation zone - spans entire gallery -->
+    <div class="nav-zone prev" p-if="len(props.Property.Images) > 1" p-on:click="prevImage()">
+      <span class="gallery-nav"><piko:svg src="@/lib/icons/thick/chevron-left.svg"></piko:svg></span>
+    </div>
+    <div class="main-photo">
+      <div class="top-badges">
+        <piko:partial
+          :server.badge_colour="domain.GetListingStatusColour(props.Property.PropertyStatus.String())"
+          :server.badge_text="domain.GetListingStatus(props.Property.PropertyStatus.String())"
+          is="status_badge"
+          size="lg"
+        ></piko:partial>
+        <piko:partial
+          badge_colour="tertiary"
+          badge_text="Open viewing"
+          icon_url="@/lib/icons/medium/home-search.svg"
+          is="status_badge"
+          p-if="props.Property.HasUpcomingOpenViewing()"
+          size="lg"
+        ></piko:partial>
+      </div>
+      <img
+        :alt="props.Property.Images[0].Alt"
+        :src="props.Property.Images[0].URL"
+        :srcset="BuildHeroSrcset(props.Property.Images[0])"
+        class="main-img"
+        height="450"
+        p-if="len(props.Property.Images) > 0"
+        p-on:click="openLightboxAtMain()"
+        p-ref="mainImg"
+        sizes="(max-width: 768px) calc(100vw - 10px), (max-width: 1220px) 56vw, 660px"
+        width="653"
+       />
+      <piko:img class="main-img" height="450" p-else src="@/lib/img/houses.png" width="653"></piko:img>
+      <div class="fullscreen-prompt" p-on:click="openLightboxAtMain()">
+        <piko:svg src="@/lib/icons/medium/maximize.svg"></piko:svg>
+        Full screen
+      </div>
+    </div>
+    <!-- Desktop thumbnails (with rotation, excludes first image) -->
+    <div class="gallery-thumbs desktop-thumbs" p-ref="desktopThumbs">
+      <img
+        p-for="(index, img) in state.ThumbnailImages"
+        p-key="img.URL"
+        p-on:click="openLightboxFromDesktop(index)"
+        :src="img.URL"
+        :srcset="BuildThumbSrcset(img)"
+        :alt="img.Alt"
+        class="photo-item"
+        height="223"
+        loading="lazy"
+        sizes="260px"
+        width="259"
+       />
+    </div>
+    <!-- Mobile thumbnails (with selection, includes all images) -->
+    <div class="gallery-thumbs mobile-thumbs" p-ref="mobileThumbs">
+      <div
+        class="thumb-wrapper"
+        p-for="(index, img) in props.Property.Images"
+        p-key="img.URL"
+        p-on:click="selectThumbnail(index)"
+      >
+        <img
+          :alt="img.Alt"
+          :src="img.URL"
+          :srcset="BuildThumbSrcset(img)"
+          class="photo-item"
+          height="223"
+          loading="lazy"
+          sizes="140px"
+          width="259"
+         />
+      </div>
+    </div>
+    <!-- Right navigation zone - spans entire gallery -->
+    <div class="nav-zone next" p-if="len(props.Property.Images) > 1" p-on:click="nextImage()">
+      <span class="gallery-nav"><piko:svg src="@/lib/icons/thick/chevron-right.svg"></piko:svg></span>
+    </div>
+    <!-- Image counter (bottom right of gallery) -->
+    <div class="image-counter" p-if="len(props.Property.Images) > 1" p-ref="imageCounter">
+      <piko:svg src="@/lib/icons/medium/wallpaper.svg"></piko:svg>
+      <span class="counter-text">1/{{ len(props.Property.Images) }}</span>
+    </div>
+    <!-- Hidden element to pass image data to JavaScript -->
+    <div :data-images="state.ImagesJSON" p-ref="imageData" style="display:none;"></div>
+    <piko:partial :server.images="props.Property.Images" is="listing_lightbox"></piko:partial>
+  </div>
+</template>
+
+<script type="application/x-go">
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"github.com/politepixels/politepages-piko/piko_provider/pp"
+	"nd-estates-website/internal/domain"
+	"nd-estates-website/internal/dto"
+	listing_lightbox "nd-estates-website/partials/modals/listing_lightbox.pk"
+	status_badge "nd-estates-website/partials/status_badge.pk"
+	"piko.sh/piko"
+	"strings"
+)
+
+type Props struct {
+	Property dto.PropertyData `prop:"property"`
+}
+
+type ImageData struct {
+	URL         string `json:"url"`
+	HeroSrcset  string `json:"heroSrcset"`
+	ThumbSrcset string `json:"thumbSrcset"`
+}
+
+type Response struct {
+	ThumbnailImages []pp.Image // For desktop (excludes first image)
+	ImagesJSON      string
+}
+
+func Render(r *piko.RequestData, props Props) (Response, piko.Metadata, error) {
+	// Desktop thumbnails exclude the first image (shown in main slot)
+	var thumbnails []pp.Image
+	if len(props.Property.Images) > 1 {
+		thumbnails = props.Property.Images[1:]
+	}
+
+	// Build image data for JavaScript
+	var imageDataList []ImageData
+	for _, img := range props.Property.Images {
+		imageDataList = append(imageDataList, ImageData{
+			URL:         img.URL,
+			HeroSrcset:  BuildHeroSrcset(img),
+			ThumbSrcset: BuildThumbSrcset(img),
+		})
+	}
+	imagesJSON, _ := json.Marshal(imageDataList)
+
+	return Response{
+		ThumbnailImages: thumbnails,
+		ImagesJSON:      string(imagesJSON),
+	}, piko.Metadata{}, nil
+}
+
+// BuildHeroSrcset generates srcset for the main gallery image.
+// Uses simplified widths: 800 for 1x, 1200/1920 for retina.
+func BuildHeroSrcset(img pp.Image) string {
+	var parts []string
+
+	if v, ok := img.Variants["w800"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 800w", v.URL))
+	}
+	if v, ok := img.Variants["w1200"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 1200w", v.URL))
+	}
+	if v, ok := img.Variants["w1920"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 1920w", v.URL))
+	}
+
+	return strings.Join(parts, ", ")
+}
+
+// BuildThumbSrcset generates srcset for gallery thumbnail images.
+// Uses simplified widths: 400 for 1x, 800 for retina.
+func BuildThumbSrcset(img pp.Image) string {
+	var parts []string
+
+	if v, ok := img.Variants["w400"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 400w", v.URL))
+	}
+	if v, ok := img.Variants["w800"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 800w", v.URL))
+	}
+
+	return strings.Join(parts, ", ")
+}
+</script>
+
+<script lang="ts">
+// Parse image data from Go
+let images: {url: string, heroSrcset: string, thumbSrcset: string}[] = [];
+let currentIndex = 0; // Which image is currently in the main slot (shared by desktop & mobile)
+let totalImages = 0;
+
+function isLightboxOpen(): boolean {
+  const lightbox = document.getElementById('listingLightboxModal');
+  return lightbox?.classList.contains('open') ?? false;
+}
+
+function isMobile(): boolean {
+  return window.matchMedia('(max-width: 1180px)').matches;
+}
+
+pk.onConnected(() => {
+  const dataEl = pk.refs.imageData as HTMLElement | undefined;
+  if (!dataEl) return;
+
+  const jsonStr = dataEl.getAttribute('data-images');
+  if (jsonStr) {
+    try {
+      images = JSON.parse(jsonStr);
+      totalImages = images.length;
+    } catch (e) {
+      console.error('[listing_photo_gallery] Failed to parse images JSON:', e);
+    }
+  }
+
+  // Update UI state on load
+  updateMobileThumbnailActiveState();
+
+  // Keyboard navigation for gallery (when lightbox is NOT open)
+  function handleKeydown(e: KeyboardEvent): void {
+    if (isLightboxOpen()) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevImage();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextImage();
+    }
+  }
+
+  document.addEventListener('keydown', handleKeydown);
+  pk.onCleanup(() => document.removeEventListener('keydown', handleKeydown));
+});
+
+// Get image at index safely
+function getImage(index: number): {url: string, heroSrcset: string, thumbSrcset: string} | null {
+  if (index < 0 || index >= images.length) return null;
+  return images[index];
+}
+
+// Update the main image to show currentIndex
+function updateMainImage(): void {
+  const img = getImage(currentIndex);
+  if (!img) return;
+
+  const mainImg = pk.refs.mainImg as HTMLImageElement | undefined;
+  if (mainImg) {
+    mainImg.src = img.url;
+    mainImg.srcset = img.heroSrcset;
+  }
+}
+
+// Desktop: update thumbnails to show images after currentIndex (rotating)
+function updateDesktopThumbnails(): void {
+  if (totalImages === 0) return;
+
+  const thumbs = pk.refs.desktopThumbs?.querySelectorAll('.photo-item');
+  if (!thumbs) return;
+
+  thumbs.forEach((thumb, i) => {
+    // Thumbnail i shows image at (currentIndex + 1 + i) % totalImages
+    const imgIdx = (currentIndex + 1 + i) % totalImages;
+    const img = getImage(imgIdx);
+    if (img) {
+      (thumb as HTMLImageElement).src = img.url;
+      (thumb as HTMLImageElement).srcset = img.thumbSrcset;
+    }
+  });
+
+  // Update counter
+  const counterEl = pk.refs.imageCounter as HTMLElement | undefined;
+  if (counterEl) {
+    const counterText = counterEl.querySelector('.counter-text');
+    if (counterText) {
+      counterText.textContent = `${currentIndex + 1}/${totalImages}`;
+    }
+  }
+}
+
+// Mobile: highlight the active thumbnail wrapper
+function updateMobileThumbnailActiveState(): void {
+  const wrappers = pk.refs.mobileThumbs?.querySelectorAll('.thumb-wrapper');
+  if (!wrappers) return;
+  wrappers.forEach((wrapper, i) => {
+    wrapper.classList.toggle('active', i === currentIndex);
+  });
+}
+
+// Set the current image and update all UI
+function setCurrentImage(index: number): void {
+  if (totalImages === 0 || index < 0 || index >= totalImages) return;
+
+  currentIndex = index;
+  updateMainImage();
+  updateDesktopThumbnails();
+  updateMobileThumbnailActiveState();
+}
+
+// --- Exported functions ---
+export function prevImage(): void {
+  if (totalImages <= 1) return;
+  const newIndex = (currentIndex - 1 + totalImages) % totalImages;
+  setCurrentImage(newIndex);
+}
+
+export function nextImage(): void {
+  if (totalImages <= 1) return;
+  const newIndex = (currentIndex + 1) % totalImages;
+  setCurrentImage(newIndex);
+}
+
+// Desktop: click thumbnail opens lightbox at that image's index
+export function openLightboxFromDesktop(thumbIndex: number): void {
+  if (totalImages === 0) return;
+  // Thumbnail thumbIndex shows image at (currentIndex + 1 + thumbIndex) % totalImages
+  const actualIndex = (currentIndex + 1 + thumbIndex) % totalImages;
+  openLightbox(actualIndex);
+}
+
+// Mobile: click thumbnail selects it for main image
+export function selectThumbnail(index: number): void {
+  setCurrentImage(index);
+}
+
+// Main image / fullscreen click - opens lightbox at current image
+export function openLightboxAtMain(): void {
+  openLightbox(currentIndex);
+}
+
+export function openLightbox(index: number = 0): void {
+  const lightboxElem = document.getElementById('listingLightboxModal');
+  const allSlides = document.querySelectorAll('.img-wrapper');
+  const counterElem = document.getElementById('lightboxCounter');
+
+  if (!lightboxElem || allSlides.length === 0 || !counterElem) return;
+
+  // Clear any previously active slides
+  allSlides.forEach(slide => slide.classList.remove('active'));
+
+  // Activate the target slide
+  const slideToActivate = allSlides[index];
+  if (slideToActivate) {
+    lightboxElem.classList.add('open');
+    slideToActivate.classList.add('active');
+    counterElem.textContent = `${index + 1}/${allSlides.length}`;
+    document.body.classList.add('no-scroll');
+  }
+}
+</script>
+
+<style>
+.gallery-wrapper {
+  position: relative;
+  border-radius: var(--g-radius-lg);
+  overflow: hidden;
+  display: flex;
+  gap: 5px;
+  height: 450px;
+  .main-img,
+  .photo-item {
+    width: 100%;
+    background-color: var(--g-color-sec-blue-6);
+    object-fit: cover;
+    overflow: hidden;
+    transition: filter var(--g-transition-base);
+    &:hover {
+      filter: brightness(110%);
+      cursor: zoom-in;
+    }
+  }
+  .main-photo {
+    position: relative;
+    flex: 5;
+    display: grid;
+    img.main-img {
+      height: 100%;
+    }
+    .top-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      display: flex;
+      gap: 5px;
+    }
+    .fullscreen-prompt {
+      display: none;
+    }
+  }
+  .gallery-thumbs {
+    flex: 4;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    .photo-item {
+      &:nth-child(n+5) {
+        display: none;
+      }
+    }
+    &.mobile-thumbs {
+      display: none;
+    }
+  }
+}
+.nav-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  &:hover {
+    .gallery-nav {
+      transform: scale(1.1);
+    }
+  }
+  &.prev {
+    left: 0;
+    justify-content: flex-start;
+    padding-left: 8px;
+    background:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.35),
+        transparent);
+  }
+  &.next {
+    right: 0;
+    justify-content: flex-end;
+    padding-right: 8px;
+    background:
+      linear-gradient(
+        to left,
+        rgba(0, 0, 0, 0.35),
+        transparent);
+  }
+  .gallery-nav {
+    color: white;
+    display: flex;
+    font-weight: 300;
+    transition: transform var(--g-transition-base);
+    user-select: none;
+    svg {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+    }
+  }
+}
+.image-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 10px;
+  border-radius: var(--g-radius-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 1180px) {
+  .gallery-wrapper {
+    --negative-margin: -20px;
+    height: unset;
+    border-radius: unset;
+    flex-direction: column;
+    margin: 0 var(--negative-margin);
+    .main-photo {
+      margin: 0 5px;
+      flex: unset;
+      aspect-ratio: 16/9;
+      max-height: 500px;
+      width: calc(100% - 10px);
+      border-radius: var(--g-radius-md) var(--g-radius-sm) var(--g-radius-sm) var(--g-radius-sm);
+      overflow: hidden;
+      .top-badges {
+        top: 5px;
+        left: 5px;
+      }
+      .fullscreen-prompt {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        color: white;
+        font-size: .875rem;
+        background-color: rgba(0, 0, 0, .7);
+        border-top-left-radius: var(--g-radius-xs);
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+    .gallery-thumbs {
+      &.desktop-thumbs {
+        display: none;
+      }
+      &.mobile-thumbs {
+        flex: unset;
+        padding: 0 5px;
+        overflow-y: auto;
+        display: flex;
+        height: 100px;
+        .thumb-wrapper {
+          position: relative;
+          width: 140px;
+          flex-shrink: 0;
+          border-radius: var(--g-radius-sm);
+          overflow: hidden;
+          cursor: pointer;
+          .photo-item {
+            width: 100%;
+            height: 100%;
+            display: block;
+          }
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: transparent;
+            transition: background-color 0.2s;
+            pointer-events: none;
+          }
+          &.active {
+            &::after {
+              border-radius: var(--g-radius-sm);
+              outline: 3px solid var(--g-color-prim-blue-3);
+              outline-offset: -3px;
+              background-color: color-mix(in srgb,var(--g-color-prim-blue-5) 60%,transparent);
+            }
+          }
+        }
+      }
+    }
+  }
+  .nav-zone,
+  .image-counter {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .gallery-wrapper {
+    --negative-margin: -15px;
+  }
+}
+</style>

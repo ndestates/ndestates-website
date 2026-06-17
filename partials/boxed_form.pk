@@ -1,0 +1,83 @@
+<template>
+  <!-- Boxed form is a styling wrapper - the form tag should be in the parent component -->
+  <div class="boxed-form">
+    <header p-if="props.FormTitle != '' || props.FormIntroText != ''" class="form-header">
+      <h2 class="form-title">{{ props.FormTitle }}</h2>
+      <p class="form-intro">{{ props.FormIntroText }}</p>
+    </header>
+
+    <piko:slot></piko:slot>
+
+    <button type="submit" class="btn primary">
+      <piko:svg
+        p-if="props.SubmitButtonIconUrl != ''"
+        :src="props.SubmitButtonIconUrl"
+      ></piko:svg>
+      {{ props.SubmitButtonText }}
+    </button>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    FormTitle string `prop:"form_title"`
+    FormIntroText string `prop:"form_intro_text"`
+    SubmitButtonText string `prop:"submit_button_text" default:"Submit"`
+    SubmitButtonIconUrl string `prop:"submit_button_icon_url"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.boxed-form {
+    border-radius: var(--g-radius-lg);
+    border: 1px solid var(--g-color-gray-5);
+    background-color: var(--g-color-gray-6);
+    padding: 15px;
+    .form-header {
+        margin-bottom: 30px;
+        text-align: center;
+        .form-title {
+            margin-top: 20px;
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+        .form-intro {
+            margin-top: 10px;
+            color: var(--g-color-gray-3);
+            line-height: 1.5;
+        }
+    }
+    button[type="submit"] {
+        margin: 50px auto 0;
+        padding: 4px 50px;
+        min-height: 40px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .boxed-form {
+        padding: 15px 10px;
+        .form-header {
+            margin-bottom: 20px;
+            .form-title {
+                margin-top: 10px;
+                font-size: 1.5rem;
+            }
+            .form-intro {
+                margin-top: 10px;
+                font-size: .875rem;
+            }
+        }
+    }
+}
+</style>

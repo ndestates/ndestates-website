@@ -1,0 +1,372 @@
+<template>
+  <form class="filters-form" p-on:submit="handleFilterSubmit($event)" pk-no-track>
+    <div class="filters-header">
+      <piko:svg class="filter-icon" src="@/lib/icons/thin/filters.svg"></piko:svg>
+      <span class="label">Filters</span>
+      <piko:svg p-on:click="closeFilters()" class="filters-close" src="@/lib/icons/medium/x.svg"></piko:svg>
+    </div>
+
+    <div class="form-body">
+      <div class="input-group persistent">
+        <div class="input-container toggle">
+          <piko:partial is="text_toggle" :server.active_option="props.TransactionType"></piko:partial>
+        </div>
+        <div class="input-container parish">
+          <label for="parish">Parish</label>
+          <select name="parish" id="parish">
+            <option value="">All Parishes</option>
+            <option value="st-helier" :selected="props.Parish == 'st-helier'">St Helier</option>
+            <option value="st-saviour" :selected="props.Parish == 'st-saviour'">St Saviour</option>
+            <option value="st-brelade" :selected="props.Parish == 'st-brelade'">St Brelade</option>
+            <option value="st-clement" :selected="props.Parish == 'st-clement'">St Clement</option>
+            <option value="st-peter" :selected="props.Parish == 'st-peter'">St Peter</option>
+            <option value="st-mary" :selected="props.Parish == 'st-mary'">St Mary</option>
+            <option value="st-john" :selected="props.Parish == 'st-john'">St John</option>
+            <option value="st-ouen" :selected="props.Parish == 'st-ouen'">St Ouen</option>
+            <option value="st-lawrence" :selected="props.Parish == 'st-lawrence'">St Lawrence</option>
+            <option value="st-martin" :selected="props.Parish == 'st-martin'">St Martin</option>
+            <option value="trinity" :selected="props.Parish == 'trinity'">Trinity</option>
+            <option value="grouville" :selected="props.Parish == 'grouville'">Grouville</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="filters-section">
+        <p class="filters-section-title">Availability</p>
+        <fieldset class="availability-group">
+          <label class="checkbox-container" for="available">
+            <input type="checkbox" name="availability" id="available" value="available" :checked="len(props.Availability) == 0 || slices.Contains(props.Availability, 'available')">
+            <span class="checkmark"></span>Available
+          </label>
+          <label class="checkbox-container" for="underOffer">
+            <input type="checkbox" name="availability" id="underOffer" value="under-offer" :checked="slices.Contains(props.Availability, 'under-offer')">
+            <span class="checkmark"></span>Under offer
+          </label>
+        </fieldset>
+      </section>
+
+      <section class="filters-section">
+        <p class="filters-section-title">Price range</p>
+        <piko:partial is="price_range_selector" :server.exclude_title="true" :server.selected_min="props.PriceMin" :server.selected_max="props.PriceMax" :server.transaction_type="props.TransactionType"></piko:partial>
+      </section>
+
+      <section class="filters-section">
+        <p class="filters-section-title">Rooms</p>
+        <div class="rooms-group">
+          <div class="input-container">
+            <label for="bedrooms"><piko:svg src="@/lib/icons/thin/bed.svg"></piko:svg>Bed</label>
+            <piko:partial is="number_input" :min_value="0" :max_value="100" :server.default_value="props.Bedrooms > 0 ? props.Bedrooms : 1" input_id="bedrooms" input_name="bedrooms"></piko:partial>
+          </div>
+          <div class="input-container">
+            <label for="bathrooms"><piko:svg src="@/lib/icons/thin/bath.svg"></piko:svg>Bath</label>
+            <piko:partial is="number_input" :min_value="0" :max_value="100" :server.default_value="props.Bathrooms > 0 ? props.Bathrooms : 1" input_id="bathrooms" input_name="bathrooms"></piko:partial>
+          </div>
+          <div class="input-container">
+            <label for="parking"><piko:svg src="@/lib/icons/thin/car.svg"></piko:svg>Parking</label>
+            <piko:partial is="number_input" :min_value="0" :max_value="100" :server.default_value="props.Parking" input_id="parking" input_name="parking"></piko:partial>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters-section">
+        <p class="filters-section-title">Extra features</p>
+        <fieldset class="features-group">
+          <label class="checkbox-container">
+            <input type="checkbox" name="features" value="balcony" id="balcony" :checked="slices.Contains(props.Features, 'balcony')">
+            <span class="checkmark"></span>Balcony
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" name="features" value="garden" id="garden" :checked="slices.Contains(props.Features, 'garden')">
+            <span class="checkmark"></span>Garden
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" name="features" value="detached" id="detached" :checked="slices.Contains(props.Features, 'detached')">
+            <span class="checkmark"></span>Detached
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" name="features" value="close-to-beach" id="closeToBeach" :checked="slices.Contains(props.Features, 'close-to-beach')">
+            <span class="checkmark"></span>Close to beach
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" name="features" value="new-development" id="newDev" :checked="slices.Contains(props.Features, 'new-development')">
+            <span class="checkmark"></span>New development
+          </label>
+        </fieldset>
+      </section>
+    </div>
+
+    <div class="apply-button">
+      <button type="submit" class="btn primary sm">Apply filters</button>
+    </div>
+  </form>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+	"slices"
+    text_toggle "nd-estates-website/partials/text_toggle.pk"
+    number_input "nd-estates-website/partials/forms/number_input.pk"
+    price_range_selector "nd-estates-website/partials/forms/price_range_selector.pk"
+  )
+
+  type Props struct {
+    Parish          string   `prop:"parish"`
+    PriceMin        string   `prop:"price_min"`
+    PriceMax        string   `prop:"price_max"`
+    Bedrooms        int      `prop:"bedrooms"`
+    Bathrooms       int      `prop:"bathrooms"`
+    Parking         int      `prop:"parking"`
+    Availability    []string `prop:"availability"`
+    Features        []string `prop:"features"`
+    TransactionType string   `prop:"transaction_type"` // "sale" or "rent"
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<script type="application/javascript">
+function closeFilters() {
+    document.getElementById('filterContainer').classList.remove('open');
+    document.body.classList.remove('no-scroll');
+}
+
+function handleFilterSubmit(event) {
+    event.preventDefault();
+
+    // Get form data using Piko's formData() helper
+    const form = event.target;
+    const formDataObj = new FormData(form);
+
+    // Build query params object
+    const params = {};
+
+    // Handle single-value fields
+    const parish = formDataObj.get('parish');
+    if (parish) params.parish = parish;
+
+    const priceMin = formDataObj.get('price_min');
+    if (priceMin) params.price_min = priceMin;
+
+    const priceMax = formDataObj.get('price_max');
+    if (priceMax) params.price_max = priceMax;
+
+    const bedrooms = formDataObj.get('bedrooms');
+    if (bedrooms && bedrooms !== '0') params.bedrooms = bedrooms;
+
+    const bathrooms = formDataObj.get('bathrooms');
+    if (bathrooms && bathrooms !== '0') params.bathrooms = bathrooms;
+
+    const parking = formDataObj.get('parking');
+    if (parking && parking !== '0') params.parking = parking;
+
+    // Handle multi-value fields (checkboxes)
+    const availability = formDataObj.getAll('availability');
+    if (availability.length > 0) params.availability = availability.join(',');
+
+    const features = formDataObj.getAll('features');
+    if (features.length > 0) params.features = features.join(',');
+
+    // Always reset to page 1 when filters change
+    params.page = '1';
+
+    // Build URL with query params
+    const currentPath = window.location.pathname;
+    const queryString = new URLSearchParams(params).toString();
+    const url = queryString ? `${currentPath}?${queryString}` : currentPath;
+
+    // Close mobile filter drawer
+    closeFilters();
+
+    // Navigate using soft navigation
+    piko.nav.navigateTo(url);
+}
+
+function toggleTransactionType(targetType) {
+    // Get current form data
+    const form = document.querySelector('.filters-form');
+    const formDataObj = new FormData(form);
+
+    // Build query params preserving current filters (except price - different ranges for sale/rent)
+    const params = {};
+
+    const parish = formDataObj.get('parish');
+    if (parish) params.parish = parish;
+
+    // Don't preserve price filters - sale and rent have different price ranges
+
+    const bedrooms = formDataObj.get('bedrooms');
+    if (bedrooms && bedrooms !== '0') params.bedrooms = bedrooms;
+
+    const bathrooms = formDataObj.get('bathrooms');
+    if (bathrooms && bathrooms !== '0') params.bathrooms = bathrooms;
+
+    const parking = formDataObj.get('parking');
+    if (parking && parking !== '0') params.parking = parking;
+
+    const availability = formDataObj.getAll('availability');
+    if (availability.length > 0) params.availability = availability.join(',');
+
+    const features = formDataObj.getAll('features');
+    if (features.length > 0) params.features = features.join(',');
+
+    // Determine target path
+    const targetPath = targetType === 'sale' ? '/properties/for-sale' : '/properties/for-rent';
+
+    // Build URL with filters
+    const queryString = new URLSearchParams(params).toString();
+    const url = queryString ? `${targetPath}?${queryString}` : targetPath;
+
+    // Close mobile filter drawer
+    closeFilters();
+
+    // Navigate using soft navigation
+    piko.nav.navigateTo(url);
+}
+
+// Helper function to check if array contains value (for template bindings)
+function arrayContains(arr, value) {
+    if (!arr || arr.length === 0) return false;
+    return arr.includes(value);
+}
+
+// Listen for toggle-transaction-type events from text_toggle partial
+pk.onConnected(() => {
+    const handleToggle = (e: Event) => {
+        const detail = (e as CustomEvent).detail;
+        if (detail?.type) {
+            toggleTransactionType(detail.type);
+        }
+    };
+    document.addEventListener('toggle-transaction-type', handleToggle);
+    pk.onCleanup(() => {
+        document.removeEventListener('toggle-transaction-type', handleToggle);
+        document.body.classList.remove('no-scroll');
+    });
+});
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.filters-form {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+    .filters-header {
+        flex-basis: 50px;
+        flex-shrink: 0;
+        background-color: var(--g-color-gray-6);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--g-color-gray-2);
+        padding: 10px 0;
+        border-bottom: 1px solid var(--g-color-gray-4);
+        .filter-icon {
+            width: 24px;
+            height: 24px;
+        }
+        .label {
+            flex-grow: 1;
+            font-size: .875rem;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: .05rem;
+            font-weight: 500;
+        }
+        .filters-close {
+            display: none;
+        }
+    }
+    .apply-button {
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        .btn {
+            font-size: .875rem;
+            padding: 2px 16px;
+        }
+    }
+    .form-body {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 15px 0 20px;
+        .toggle {
+            flex: unset;
+        }
+        .filters-section {
+            margin-top: 20px;
+            border-top: 1px solid var(--g-color-gray-5);
+            .filters-section-title {
+                margin: 10px 0;
+                color: var(--g-color-gray-3);
+                font-size: .875rem;
+                font-weight: 500;
+                line-height: 1.3;
+            }
+        }
+        .availability-group, .features-group, .rooms-group {
+            display: flex;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .availability-group, .features-group {
+            gap: 15px 30px;
+        }
+        .rooms-group {
+            flex-direction: column;
+            gap: 5px;
+            .input-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                label {
+                    font-size: 1rem;
+                    color: var(--g-color-gray-1);
+                    font-weight: 400;
+                    svg {
+                        color: var(--g-color-gray-2);
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+                input {
+                    width: 100px;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .filters-form {
+        .filters-header {
+            flex-basis: unset;
+            .filters-close {
+                display: block;
+                width: 24px;
+                height: 24px;
+            }
+        }
+        .apply-button {
+            position: unset;
+            padding: 10px 0;
+            border-top: 1px solid var(--g-color-gray-4);
+            background-color: var(--g-color-gray-6);
+            z-index: 1;
+            .btn {
+                padding: 6px 40px;
+                margin: 0 auto;
+            }
+        }
+    }
+}
+</style>

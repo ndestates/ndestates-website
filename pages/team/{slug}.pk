@@ -1,0 +1,184 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-md">
+      <header class="team-member-header">
+        <piko:a href="/about-us">
+          <button class="btn prim-transparent">
+            <piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+            Our team
+          </button>
+        </piko:a>
+
+        <div class="team-member-info">
+          <piko:img
+            :src="state.Member.ImageUrl()"
+            :srcset="BuildTeamMemberSrcset(state.Member.Image)"
+            width="250"
+            height="250"
+            :alt="state.Member.FullName()"
+          ></piko:img>
+          <div class="credentials">
+            <h1 class="name">{{ state.Member.FullName() }}</h1>
+            <p class="title">{{ state.Member.JobTitleString() }}</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="bio-text text-section">
+        <div class="prose" p-html="domain.MarkdownToHTML(state.Member.Bio.String())"></div>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "strings"
+	"context"
+    "piko.sh/piko"
+    "github.com/politepixels/politepages-piko/piko_provider/pp"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/domain"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+  )
+
+  type Response struct {
+    Member dto.TeamMember
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    slug := r.PathParam("slug")
+    ctx := r.Context()
+    member, err := findTeamMemberBySlug(ctx, slug)
+    if err != nil {
+      return Response{}, piko.Metadata{}, err
+    }
+
+    // Build SEO metadata from team member data
+    title := seo.BuildTitle(member.FullName() + " - " + member.JobTitleString())
+
+    // Get bio excerpt for description
+    description := ""
+    bioStrings := member.BioStrings()
+    if len(bioStrings) > 0 {
+      description = seo.TruncateDescription(fmt.Sprintf("Meet %s, %s at ND Estates. %s", member.FullName(), member.JobTitleString(), bioStrings[0]), 155)
+    }
+
+    canonicalURL := seo.BuildCanonicalURL("/team/" + slug)
+    ogImage := seo.BuildOGImageURL(member.ImageUrl())
+
+    return Response{Member: member}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: member.FullName()},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: ogImage},
+        {Property: "og:type", Content: "profile"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+
+  func findTeamMemberBySlug(ctx context.Context, slug string) (dto.TeamMember, error) {
+    for _, m := range database.GetTeamMembersWithContext(ctx) {
+      if m.MatchesSlug(slug) {
+        return m, nil
+      }
+    }
+    return dto.TeamMember{}, fmt.Errorf("team member not found: %s", slug)
+  }
+
+  // BuildTeamMemberSrcset generates srcset for team member profile photos.
+  func BuildTeamMemberSrcset(img pp.Image) string {
+    var parts []string
+
+    if v, ok := img.Variants["w100"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 100w", v.URL))
+    }
+    if v, ok := img.Variants["w200"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 200w", v.URL))
+    }
+    if v, ok := img.Variants["w400"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 400w", v.URL))
+    }
+
+    return strings.Join(parts, ", ")
+  }
+</script>
+
+<style>
+.team-member-header {
+    margin-bottom: 30px;
+    a {
+        display: inline-block;
+    }
+    .team-member-info {
+        margin-top: 20px;
+        display: flex;
+        align-items: flex-end;
+        gap: 30px;
+        img {
+            display: block;
+            border-radius: var(--g-radius-lg);
+            border: 1px solid var(--g-color-sec-blue-3);
+            overflow: hidden;
+            flex-basis: 250px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+        .credentials {
+            padding: 10px 0;
+            .name {
+                font-size: 2rem;
+                font-weight: 600;
+                line-height: 1.2;
+                margin-bottom: 10px;
+            }
+            .title {
+                font-size: 1.25rem;
+                font-weight: 500;
+                color: var(--g-color-gray-3);
+                line-height: 1.2;
+            }
+        }
+    }
+}
+.bio-text {
+    font-size: 1.125rem;
+}
+
+@media screen and (max-width: 768px) {
+    .team-member-header {
+        margin-top: 20px;
+        .team-member-info {
+            gap: 15px;
+            img {
+                flex-basis: 150px;
+                flex-shrink: 0;
+            }
+            .credentials {
+                padding: 0;
+                .name {
+                    font-size: 1.5rem;
+                    margin-bottom: 5px;
+                }
+                .title {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+    .bio-text {
+        font-size: 1rem;
+    }
+}
+</style>

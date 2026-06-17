@@ -1,0 +1,68 @@
+<template>
+  <div class="text-toggle">
+    <button type="button" class="option" p-class="props.ActiveOption == 'sale' ? 'active' : ''" p-on:click="handleToggleClick($event, 'sale')">Sale</button>
+    <button type="button" class="option" p-class="props.ActiveOption == 'rent' ? 'active' : ''" p-on:click="handleToggleClick($event, 'rent')">Rent</button>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    ActiveOption string `prop:"active_option" default:"sale"` // "sale" or "rent"
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<script lang="ts">
+export function handleToggleClick(event: Event, type: string): void {
+    const target = event.target as HTMLElement;
+    const toggle = target.closest('.text-toggle');
+    if (!toggle) return;
+    const buttons = toggle.querySelectorAll('.option');
+
+    // Update active state
+    buttons.forEach(btn => btn.classList.remove('active'));
+    target.classList.add('active');
+
+    // Emit event so parent partials (e.g. property_filters) can react
+    document.dispatchEvent(new CustomEvent('toggle-transaction-type', { detail: { type } }));
+}
+</script>
+
+<style>
+.text-toggle {
+    border-radius: var(--g-radius-max);
+    border: 1px solid var(--g-color-gray-4);
+    display: flex;
+    gap: 2px;
+    background-color: white;
+    padding: 2px;
+    .option {
+        border: none;
+        background-color: transparent;
+        border-radius: var(--g-radius-max);
+        padding: 6px 15px;
+        font-size: .875rem;
+        line-height: 1.6;
+        color: var(--g-color-gray-3);
+        transition: color var(--g-transition-base), background-color var(--g-transition-base);
+        cursor: pointer;
+        &:hover {
+            color: var(--g-color-gray-2);
+            background-color: var(--g-color-gray-6);
+        }
+        &.active {
+            color: var(--g-color-prim-blue-2);
+            background-color: var(--g-color-prim-blue-6);
+        }
+    }
+}
+</style>

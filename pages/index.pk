@@ -1,0 +1,290 @@
+<template>
+  <piko:partial is="layout" :server.page_title="state.Title">
+    <piko:partial is="homepage_hero"></piko:partial>
+
+    <section class="for-sale-section">
+      <piko:partial
+        is="property_suggestions"
+        :server.featured_properties="state.FeaturedForSale"
+      ></piko:partial>
+    </section>
+
+    <section class="bg-gray-6 for-rent-section">
+      <piko:partial
+        is="property_suggestions"
+        server.transaction_type="rent"
+        server.section_heading="Currently for rent"
+        server.gradient_colour="--g-color-gray-6"
+        :server.featured_properties="state.FeaturedForRent"
+      ></piko:partial>
+    </section>
+
+    <section class="company-intro-section">
+      <div class="container-lg">
+        <div class="flex-wrapper">
+          <div class="text-section">
+            <h2 class="section-title">{{ state.SiteText.HomepageIntroHeading.String() }}</h2>
+            <div class="prose" p-html="domain.MarkdownToHTML(state.SiteText.HomepageIntroBody.String())"></div>
+            <div class="ctas">
+              <piko:a href="tel:+441534629009">
+                <span class="btn primary">
+                  <piko:svg src="@/lib/icons/medium/phone.svg"></piko:svg>
+                  Give us a call
+                </span>
+              </piko:a>
+              <a href="https://maps.app.goo.gl/3PhTcmGprCCb6jVe8" target="_blank">
+                <span class="btn quaternary">
+                  <piko:svg src="@/lib/icons/filled/map-pin.svg"></piko:svg>
+                  Visit our head office
+                </span>
+              </a>
+            </div>
+          </div>
+          <piko:img class="intro-headshot" src="@/lib/img/company-intro-headshot.jpg" alt="Nick Dodsley, director of ND Estates"></piko:img>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-6 services-section">
+      <div class="container-lg">
+        <h2 class="section-title">Our services</h2>
+        <div class="services-grid">
+          <piko:partial
+            is="service_card"
+            p-for="service in state.Services"
+            p-key="service.SlugString()"
+            :server.service="service"
+          ></piko:partial>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container-md">
+        <div class="contact-col">
+          <h2 class="title">Need further assistance?</h2>
+          <p class="intro">If you have any specific enquiries regarding our offering or a property in particular, we&nbsp;will be happy to help.</p>
+          <piko:a href="/contact">
+            <button class="btn primary">Get in touch with us</button>
+          </piko:a>
+        </div>
+      </div>
+    </section>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "github.com/politepixels/politepages-piko/piko_provider/pp"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/domain"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    homepage_hero "nd-estates-website/partials/sections/homepage_hero.pk"
+    property_suggestions "nd-estates-website/partials/sections/property_suggestions.pk"
+    service_card "nd-estates-website/partials/service_card.pk"
+  )
+
+  type Response struct {
+    Title           string
+    Services        []dto.Service
+    SiteText        dto.SiteText
+    FeaturedForSale []dto.PropertyData
+    FeaturedForRent []dto.PropertyData
+  }
+
+  // extractFeaturedProperties returns the hydrated PropertyData from a slice of refs.
+  func extractFeaturedProperties(refs []pp.Ref[dto.PropertyData]) []dto.PropertyData {
+    var result []dto.PropertyData
+    for _, ref := range refs {
+      if ref.HasItem() && ref.Get().IsVisibleInListings() {
+        result = append(result, ref.Get())
+      }
+    }
+    return result
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    // Only show first 3 services on homepage
+    allServices := database.GetServicesWithContext(ctx)
+    homepageServices := allServices
+    if len(allServices) > 3 {
+      homepageServices = allServices[:3]
+    }
+
+    title := seo.SiteName + " | " + seo.SiteTagline
+    description := "ND Estates is Jersey's trusted estate agent for property sales, lettings and management. With over 40 years of local expertise, we're here to help you buy, sell, or rent."
+
+    siteText := database.GetSiteTextWithContext(ctx)
+
+    featuredForSale := extractFeaturedProperties(siteText.FeaturedForSale)
+    featuredForRent := extractFeaturedProperties(siteText.FeaturedForRent)
+
+    return Response{
+      Title:           title,
+      Services:        homepageServices,
+      SiteText:        siteText,
+      FeaturedForSale: featuredForSale,
+      FeaturedForRent: featuredForRent,
+    }, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: seo.BuildCanonicalURL("/"),
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: title},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: seo.BuildCanonicalURL("/")},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.bg-gray-6 {
+    background-color: var(--g-color-gray-6);
+}
+.services-section, .for-sale-section, .for-rent-section {
+    padding: 60px 0;
+}
+.company-intro-section {
+    padding-top: 60px;
+    .flex-wrapper {
+        display: flex;
+        align-items: flex-end;
+        gap: 0 60px;
+        .text-section {
+            margin-bottom: 40px;
+            .section-title {
+                font-size: 2.25rem;
+                line-height: 1.2;
+                margin: 0 0 20px;
+            }
+            .ctas {
+                margin-top: 30px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+        .intro-headshot {
+            width: 480px;
+        }
+    }
+}
+.services-section {
+    .section-title {
+        font-size: 2.75rem;
+        font-weight: 500 !important;
+        margin-bottom: 30px;
+    }
+    .services-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 10px;
+        justify-content: center;
+        .service-card {
+            flex: 1 1 auto;
+            min-width: 320px;
+        }
+    }
+}
+.contact-col {
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    .title {
+        font-size: 2rem;
+        font-weight: 500 !important;
+        margin-bottom: 10px;
+    }
+    .intro {
+        color: var(--g-color-gray-3);
+        font-size: 1.125rem;
+        max-width: 700px;
+        margin: 0 auto 20px;
+    }
+    a {
+        margin: 0 auto;
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .company-intro-section {
+        .flex-wrapper {
+            .intro-headshot {
+                width: 400px;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .company-intro-section {
+        .flex-wrapper {
+            flex-wrap: wrap;
+            justify-content: center;
+            .text-section {
+                margin-bottom: 0;
+                .ctas {
+                    justify-content: center;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .services-section, .for-sale-section, .for-rent-section {
+        padding: 40px 0;
+    }
+    .company-intro-section {
+        padding-top: 40px;
+        .flex-wrapper {
+            .text-section {
+                .section-title {
+                    font-size: 1.75rem;
+                }
+                .ctas {
+                    .btn {
+                        --padding-x: 15px;
+                        --padding-y: 6px;
+                        font-size: .875rem;
+                        gap: 8px;
+                        svg {
+                            width: 20px;
+                            height: 20px;
+                        }
+                    }
+                }
+            }
+            .intro-headshot {
+                width: 250px;
+            }
+        }
+    }
+    .services-section {
+        .section-title {
+            font-size: 2.25rem;
+        }
+    }
+    .contact-col {
+        padding-top: 30px;
+        .title {
+            font-size: 1.75rem;
+        }
+        .intro {
+            font-size: 1rem;
+        }
+    }
+}
+</style>

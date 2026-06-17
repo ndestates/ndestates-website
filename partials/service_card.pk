@@ -1,0 +1,129 @@
+<template>
+  <piko:a :href="`/services/${props.Service.SlugString()}`" class="wrapper-link">
+    <article class="service-card">
+      <piko:img class="card-img" :src="props.Service.BannerUrl()"></piko:img>
+      <div class="service-info">
+        <h2 class="title">{{ props.Service.TitleString() }}</h2>
+        <div class="intro">{{ props.Service.SummaryString() }}</div>
+          <button class="btn sec-transparent">
+            Learn more
+            <piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+          </button>
+      </div>
+    </article>
+  </piko:a>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/dto"
+  )
+
+  type Props struct {
+    Service dto.Service `prop:"service"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.wrapper-link {
+    flex: 1;
+}
+.service-card {
+    container-type: inline-size;
+    position: relative;
+    border-radius: var(--g-radius-lg);
+    overflow: hidden;
+    background-color: var(--g-color-sec-blue-5);
+    height: 250px;
+    min-width: 300px;
+    &:hover {
+        .service-info {
+            transform: translateY(0);
+        }
+        .card-img {
+            transform: scale(1.05);
+        }
+    }
+    .card-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        transition: transform .3s;
+    }
+    .service-info {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background-image: linear-gradient(to top, rgba(1, 35, 70, .8), rgba(1, 35, 70, .6) 55%, transparent 90%);
+        transform: translateY(60px);
+        transition: transform .3s;
+        .title {
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.75rem;
+            line-height: 1.2;
+            text-shadow: var(--g-shadow-text-on-prim);
+        }
+        .intro {
+            margin-bottom: 20px;
+            color: var(--g-color-gray-6);
+            font-size: 1rem;
+            line-height: 1.6;
+            text-shadow: var(--g-shadow-text-on-prim);
+        }
+        .btn {
+            align-self: flex-start;
+        }
+    }
+}
+
+@container (width < 500px) {
+    .service-card {
+        height: 220px;
+        .service-info {
+            transform: translateY(46px);
+            padding: 15px;
+            .title {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+            .intro {
+                font-size: .875rem;
+                margin-bottom: 15px;
+            }
+            .btn {
+                font-size: .875rem;
+                padding: 4px 20px;
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .service-card {
+        .service-info {
+            transform: unset;
+        }
+    }
+}
+</style>

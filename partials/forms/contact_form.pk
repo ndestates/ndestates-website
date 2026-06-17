@@ -1,0 +1,73 @@
+<template>
+  <div class="contact-form">
+    <div class="form-section">
+      <div class="input-group">
+        <div class="input-container name-title-container">
+          <label for="nameTitle">Title</label>
+          <select name="name_title" id="nameTitle">
+            <option selected value>Mr / Mrs / Ms...</option>
+            <option value="mr">Mr</option>
+            <option value="mrs">Mrs</option>
+            <option value="miss">Miss</option>
+            <option value="ms">Ms</option>
+            <option value="dr">Dr</option>
+            <option value="sir">Sir</option>
+          </select>
+        </div>
+        <div class="input-container">
+          <label for="firstname">First name</label>
+          <input type="text" id="firstname" name="firstname" placeholder="Alex" required>
+        </div>
+        <div class="input-container">
+          <label for="lastname">Last name</label>
+          <input type="text" id="lastname" name="lastname" placeholder="Smith" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-container">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="alex.smith@example.com" required>
+        </div>
+        <div class="input-container">
+          <label for="phone">Phone number</label>
+          <input type="text" id="phone" name="phone" placeholder="07700712345">
+        </div>
+      </div>
+
+      <div class="input-container">
+        <label for="message">Your message</label>
+        <textarea name="message" id="message" required></textarea>
+      </div>
+    </div>
+
+    <piko:partial is="consent_checkboxes"></piko:partial>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    consent_checkboxes "nd-estates-website/partials/forms/consent_checkboxes.pk"
+  )
+
+  type Props struct {
+    DefaultValuationType string `prop:"default_valuation_type"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+
+.name-title-container {
+    max-width: 170px;
+}
+</style>

@@ -1,0 +1,10 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="25" cy="25" r="25" fill="#BEE8F4"/>
+<mask id="mask0_709_2890" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="50">
+<circle cx="25" cy="25" r="25" fill="white"/>
+</mask>
+<g mask="url(#mask0_709_2890)">
+<circle cx="25" cy="56.25" r="25" fill="white"/>
+<circle cx="24.375" cy="18.125" r="9.375" fill="white"/>
+</g>
+</svg>

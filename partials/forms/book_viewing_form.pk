@@ -1,0 +1,134 @@
+<template>
+  <div class="book-viewing-form">
+    <!-- Property Info Section (conditional) -->
+    <div p-if="props.PropertyRef != ''" class="form-section property-info-section">
+      <h3 class="form-heading">Property details</h3>
+      <div class="property-info-display">
+        <span class="property-ref">Ref. {{ props.PropertyRef }}</span>
+        <span p-if="props.PropertyTitle != ''" class="property-title">{{ props.PropertyTitle }}</span>
+      </div>
+      <input type="hidden" name="property_ref" :value="props.PropertyRef">
+      <input type="hidden" name="property_price" :value="props.PropertyPrice">
+    </div>
+
+    <!-- Contact Details Section -->
+    <div class="form-section">
+      <h3 class="form-heading">Your details</h3>
+      <div class="input-group">
+        <div class="input-container name-title-container">
+          <label for="nameTitle">Title</label>
+          <select name="name_title" id="nameTitle">
+            <option selected value>Mr / Mrs / Ms...</option>
+            <option value="mr">Mr</option>
+            <option value="mrs">Mrs</option>
+            <option value="miss">Miss</option>
+            <option value="ms">Ms</option>
+            <option value="dr">Dr</option>
+            <option value="sir">Sir</option>
+          </select>
+        </div>
+        <div class="input-container">
+          <label for="firstname">First name</label>
+          <input type="text" id="firstname" name="firstname" placeholder="Alex" required>
+        </div>
+        <div class="input-container">
+          <label for="lastname">Last name</label>
+          <input type="text" id="lastname" name="lastname" placeholder="Smith" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-container">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="alex.smith@example.com" required>
+        </div>
+        <div class="input-container">
+          <label for="phone">Phone number</label>
+          <input type="text" id="phone" name="phone" placeholder="07700712345">
+        </div>
+      </div>
+    </div>
+
+    <!-- Viewing Preferences Section -->
+    <div class="form-section">
+      <h3 class="form-heading">Viewing preferences</h3>
+      <div class="input-container">
+        <label for="preferredDatetime">Preferred date and time</label>
+        <input type="text" id="preferredDatetime" name="preferred_datetime" placeholder="e.g. Saturday afternoon, weekday evenings after 5pm" required>
+        <p class="input-hint">Let us know your availability and we'll do our best to accommodate</p>
+      </div>
+    </div>
+
+    <!-- Additional Notes Section -->
+    <div class="form-section">
+      <h3 class="form-heading">Additional notes</h3>
+      <div class="input-container">
+        <label for="message">Message (optional)</label>
+        <textarea name="message" id="message" placeholder="Any questions or specific requirements?"></textarea>
+      </div>
+    </div>
+
+    <piko:partial is="consent_checkboxes"></piko:partial>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    consent_checkboxes "nd-estates-website/partials/forms/consent_checkboxes.pk"
+  )
+
+  type Props struct {
+    PropertyRef   string `prop:"property_ref"`
+    PropertyTitle string `prop:"property_title"`
+    PropertyPrice string `prop:"property_price"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.book-viewing-form {
+    .form-section {
+        margin-bottom: 30px;
+    }
+    .property-info-section {
+        .property-info-display {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background-color: var(--g-color-sec-blue-6);
+            padding: 15px;
+            border-radius: var(--g-radius-md);
+            border: 1px solid var(--g-color-prim-blue-5);
+            border-left: 4px solid var(--g-color-prim-blue-2);
+        }
+        .property-ref {
+            font-weight: 600;
+            color: var(--g-color-prim-blue-1);
+            font-size: .875rem;
+        }
+        .property-title {
+            color: var(--g-color-gray-2);
+            font-size: 1rem;
+        }
+    }
+    .input-hint {
+        font-size: .75rem;
+        line-height: 1.3;
+        color: var(--g-color-gray-3);
+        margin-top: 5px;
+    }
+}
+
+.name-title-container {
+    max-width: 170px;
+}
+</style>

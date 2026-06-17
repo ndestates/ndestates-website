@@ -1,0 +1,97 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="Our services"
+        server.img_url="@/lib/img/banners/services.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section intro">
+        <p>We offer a full agency service of sales, lettings and management of the residential property. Please contact us if you would like to discuss our services and fees or read further below and use one of our online forms to contact us or book a valuation.</p>
+        <p>We are members of NAEA & ARLA Propertymark and follow the highest standards and best practices for Estate agencies. We are also members of the Jersey Estate Agents’ Association and our owner Nick Dodsley is the Association President.</p>
+        <p>We are also an accredited member of ARLA Propertymark Inventories and can conduct inventory inspections in accordance with best practice for Inventories.</p>
+        <p>In addition, our separately owned and staffed Block Management Company, ND Property Management Limited, undertakes block management at competitive rates.</p>
+      </section>
+    </div>
+
+    <div class="container-lg">
+
+      <section class="services-grid">
+        <piko:partial
+          is="service_card"
+          p-for="service in state.Services"
+          p-key="service.SlugString()"
+          :server.service="service"
+        ></piko:partial>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    ""
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    service_card "nd-estates-website/partials/service_card.pk"
+  )
+
+  type Response struct {
+    Services []dto.Service
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    title := seo.BuildTitle("Our Services")
+    description := "Explore ND Estates' comprehensive property services including sales, lettings, management and valuations in Jersey."
+    canonicalURL := seo.BuildCanonicalURL("/our-services")
+
+    return Response{Services: database.GetServicesWithContext(ctx)}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Our Services"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.intro {
+    font-size: 1.125rem;
+}
+
+.services-grid {
+    margin: 60px 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        font-size: 1rem;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 40px 0 0;
+    }
+}
+</style>

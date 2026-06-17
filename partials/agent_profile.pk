@@ -1,0 +1,123 @@
+<template>
+  <div class="agent-wrapper">
+    <p class="divider-title">Agent</p>
+    <div class="agent-info" p-if="props.Agent.FirstName.String() != ''">
+      <piko:img class="agent-photo" :src="props.Agent.ImageUrl()" :alt="props.Agent.FullName()"></piko:img>
+      <div class="agent-credentials">
+        <p class="name">{{ props.Agent.FullName() }}</p>
+        <p p-if="props.Agent.JobTitle.String() != ''" class="job-title">{{ props.Agent.JobTitle.String() }}</p>
+        <div class="contact-info">
+          <piko:a p-if="props.Agent.Email.String() != ''" class="email" :href="`mailto:${props.Agent.Email.String()}`">
+            <piko:svg src="@/lib/icons/medium/mail.svg"></piko:svg>{{ props.Agent.Email.String() }}
+          </piko:a>
+          <piko:a p-if="props.Agent.PhoneNumber.String() != ''" class="phone" :href="`tel:${props.Agent.PhoneNumber.String()}`">
+            <piko:svg src="@/lib/icons/medium/phone.svg"></piko:svg>{{ props.Agent.PhoneNumber.String() }}
+          </piko:a>
+        </div>
+      </div>
+    </div>
+    <div class="agent-info" p-else>
+      <piko:img class="agent-photo" src="@/lib/img/team/joyce.jpg" alt="Joyce Dodsley"></piko:img>
+      <div class="agent-credentials">
+        <p class="name">Joyce Dodsley</p>
+        <p class="job-title">Sales & Lettings Agent</p>
+        <div class="contact-info">
+          <piko:a class="email" href="mailto:joyce@ndestates.com">
+            <piko:svg src="@/lib/icons/medium/mail.svg"></piko:svg>joyce@ndestates.com
+          </piko:a>
+          <piko:a class="phone" href="tel:01534730867">
+            <piko:svg src="@/lib/icons/medium/phone.svg"></piko:svg>01534730867
+          </piko:a>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/dto"
+  )
+
+  type Props struct {
+    Agent dto.TeamMember `prop:"agent"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.agent-wrapper {
+    .divider-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        line-height: 1.2;
+        letter-spacing: .05em;
+        color: var(--g-color-gray-3);
+        &::before, &::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--g-color-gray-5);
+        }
+    }
+    .agent-info {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        .agent-photo {
+            width: 110px;
+            height: 110px;
+            overflow: hidden;
+            border-radius: var(--g-radius-sm);
+        }
+        .agent-credentials {
+            .name {
+                color: var(--g-color-gray-1);
+                font-size: 1.125rem;
+                font-weight: 700;
+                margin-bottom: 5px;
+                line-height: 1.2;
+            }
+            .job-title {
+                color: var(--g-color-gray-3);
+                font-weight: 500;
+                font-size: .875rem;
+                line-height: 1.2;
+            }
+            .contact-info {
+                margin-top: 10px;
+                a {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    color: var(--g-color-prim-blue-2);
+                    font-weight: 500;
+                    font-size: .875rem;
+                    transition: color var(--g-transition-base);
+                    &.email {
+                        margin-bottom: 5px;
+                    }
+                    &:hover {
+                        color: var(--g-color-prim-blue-4);
+                    }
+                    svg {
+                        flex-shrink: 0;
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
+</style>

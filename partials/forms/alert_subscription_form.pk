@@ -1,0 +1,55 @@
+<template>
+  <div class="alert-subscription-form">
+    <div class="input-container">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" placeholder="Alex Smith" required>
+    </div>
+    <div class="input-container">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="alex.smith@example.com" required>
+    </div>
+    <div class="input-container">
+      <label for="phone">Phone number</label>
+      <input type="text" id="phone" name="phone" placeholder="07700712345">
+    </div>
+    <piko:partial is="price_range_selector"></piko:partial>
+    <div class="divider"></div>
+    <piko:partial is="consent_checkboxes"></piko:partial>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+	  price_range_selector "nd-estates-website/partials/forms/price_range_selector.pk"
+    consent_checkboxes "nd-estates-website/partials/forms/consent_checkboxes.pk"
+  )
+
+  type Props struct {
+    DefaultValuationType string `prop:"default_valuation_type"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.alert-subscription-form {
+    > .input-container {
+        margin-bottom: 20px;
+    }
+    .divider {
+        margin-top: 30px;
+    }
+    button[type="submit"] {
+        margin: 40px auto 0;
+        padding: 4px 50px;
+    }
+}
+</style>

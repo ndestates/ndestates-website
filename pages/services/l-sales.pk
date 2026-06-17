@@ -1,0 +1,141 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+<!--        :server.back_link_data="BannerBackLink{Text: 'All services', Url: '/our-services'}"-->
+      <piko:partial
+        is="page_banner"
+        server.supertitle="Our services"
+        server.page_title="Sales"
+        server.img_url="@/lib/img/banners/sales.jpg"
+        server.back_link_url="/our-services"
+        server.back_link_text="All services"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section">
+        <p>We provide a full and comprehensive service of Estate Agency and Home Finding services, property sales and lettings of all properties, from the first-time buyer to private luxury properties with advertising in the local press on our website and our occasional leaflets distributed locally.</p>
+        <p>We currently have many applicants looking to purchase and to rent, and we are always seeking new Instructions for Sales and Lettings. We are happy to meet you at your property or please call in to see us at 8b Spectrum, Gloucester Street, St Helier, JE2 3DB, to discuss your requirements or register here.</p>
+
+        <h2 class="section-heading">The Sales service</h2>
+        <p>Our sales service is designed to offer you the full Estate Agency service. Nick Dodsley has over 40 years of conveyancing and agency experience dealing with all values of residential and commercial property together with leases. In addition to Nick, our sales staff have over 60 years of combined experience. So you have an agency with expertise unrivalled by any other Estate Agency.</p>
+
+        <h2 class="section-heading">Free Verbal Valuation - Pricing Your Home For Sale</h2>
+        <p>We will attend your property to provide a free verbal valuation. All of our agents have extensive property experience from the owner of the business through to all our sales staff. We will give you our assessment using comparable properties, and our historical data and we also use data from the Public Registry which is accessed on a weekly basis by us in the production of our Jersey House Prices page. Our data is extensive, and we have over ten years of Public Registry data which we have so far published back to the year 2008, and we have completed data to 2006.</p>
+        <p>Our database generally averages over 1800 active property searchers, some just starting and around 800 we describe as active. In general, over our ten years in business, we have found that there are always between 600 and 800 active searchers at any one time.</p>
+
+        <h2 class="section-heading">Sales fees</h2>
+        <p>Our sole agency sale fee is 1% plus GST. Our multi-agency fee depends upon the number of other agents already instructed. All our fees are subject to GST currently at the rate of 5% on the fee. You will receive our full advertising service for your property.</p>
+        <p>We really do not want a property to sit on our books with no one viewing it. It does us no good, and it does the Vendor no good. We always price using data and our extensive and experienced knowledge of the market.</p>
+
+        <h2 class="section-heading">Instruction</h2>
+        <p>When you instruct us to market your property, we will also, where applicable, look at your contract, where appropriate, and make you aware at an early stage of anything which may be an issue in respect of the boundaries of your property.</p>
+        <p>We visit all properties listed for sale with us and have floor plans, and where applicable we attach site location plans. We photograph the property. We do not take photos using mobile phones. We currently use Panasonic Lumix and Canon Cameras and have an in-house photographer our marketing product is also internal so we have control over our advertising.</p>
+
+        <h2 class="section-heading">Our website</h2>
+        <p>Our website receives many visits per month including unique visits. Of course, all these visitors are not necessarily looking for a property at the moment, but it also helps spread the word. We conduct our marketing through Google and Facebook and the print media to advertise your home. The analytics for our website is Google Analytics. Our advertising campaigns are created by our in-house marketing and website team.</p>
+        <p>For users with smartphones and suitable mobile phones, our website is specifically designed for mobiles and tablets</p>
+
+        <h2 class="section-heading">Portals</h2>
+        <p>We advertise on Places. The prime source for viewing however remains our website, Google and Social Media.</p>
+
+        <h2 class="section-heading">Photos</h2>
+        <p>We use lots of photographs to tell the story of your home and its unique features.</p>
+
+        <h2 class="section-heading">360 Tour</h2>
+        <p>Whether you are selling or letting, we now include a 360 tour of the property hosted on our 360 portal.</p>
+
+        <h2 class="section-heading">Floor Plans</h2>
+        <p>We include floor plans in our listings as standard and are currently adding as many as possible to our website. All new instructions will benefit from a floor plan. Floor plans are included in all our pricing plans.</p>
+
+        <h2 class="section-heading">Site Location Plans</h2>
+        <p>We also include Google Maps location plans in our listings.</p>
+
+        <h2 class="section-heading">Facebook</h2>
+        <p>Your property is automatically listed on our Facebook page unless you request in writing that it is not.</p>
+
+        <h2 class="section-heading">Our Photography</h2>
+        <p>Rob Widlinski, our Photographer and Marketer, will photograph your property and one of our team members will specifically collect information for the floor plan, all in one visit. We take on average over 100 photos and then select the best of those photos for our website and marketing. We do not use mobile phones for our photographs and have specialist equipment and software.</p>
+
+        <h2 class="section-heading">Accompanied Viewings</h2>
+        <p>We will conduct accompanied viewings around a property where the owner has granted us access to the property. The viewing will be arranged in conjunction with the owner of a property and will take place at a time which is suitable both to the owner and prospective viewer. We conduct viewings during the lunch hour and can also arrange to drive you to the viewing.</p>
+
+        <h2 class="section-heading">Open Viewings</h2>
+        <p>We find open viewings only really work in a buoyant market. To meet customer demand, we are conducting we are always prepared to conduct open viewings throughout the year. We market these through our website Social Media and our own e-mailings.</p>
+
+        <h2 class="section-heading">Saturday Booked Viewings</h2>
+        <p>Saturday Booked Viewings are not Open Viewings. We set aside a good part of Saturday for a few properties and will book viewings, so they are at a time to suit you. Our offices at 8b Spectrum are open on Saturdays on an appointment basis.</p>
+        <p>We arrange the viewings on Saturday before the weekend so give us a call if you would like to arrange a private viewing of the property on Saturday, no later than Friday morning if possible so we can give the owner as much notice as possible although we will try to accommodate your requirements.</p>
+
+        <h2 class="section-heading">Telephone</h2>
+        <p>We have introduced call answering services from 8 am to 8 pm on weekdays, 9 am to 5 pm Saturdays and 10 am to 4 pm on Sundays. </p>
+        <p>We don't just wait for the telephone to ring. We maintain a constant dialogue with all applicants to see whether the properties we are sending them are suitable and also rather than discard the e-mail because we have visited the property we can explain the property to them and often obtain a viewing.</p>
+        <h3>Agents</h3>
+        <p>We have 6 working in our Sales and Lettings Team including the Directors and also have sales support staff. All our agents work as a team. Our aim is to sell your home.</p>
+        <p>Our team is from the Property Industry or Sales related Service industries.</p>
+
+        <h2 class="section-heading">Training</h2>
+        <p>We conduct in-house and external training and the owner of the business has over 40 years of local property and conveyancing experience.</p>
+        <p>So you are dealing with Directors and Staff who are trained and experienced in Property.</p>
+      </section>
+
+      <section class="valuation-form-section">
+        <form p-on:submit="action.email.Valuation($form)" autocomplete="off" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.form_title="Sale valuation"
+            server.form_intro_text="Please fill out this form to get a free sale valuation for your property."
+          >
+            <piko:partial is="property_valuation"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    property_valuation "nd-estates-website/partials/forms/property_valuation.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Property Sales")
+    description := "Sell your Jersey property with ND Estates. Expert valuation, marketing and negotiation services to achieve the best price for your home."
+    canonicalURL := seo.BuildCanonicalURL("/services/sales")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Property Sales Service"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.valuation-form-section {
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .valuation-form-section {
+        margin-top: 30px;
+    }
+}
+</style>

@@ -1,0 +1,122 @@
+<template>
+  <!--  TODO non-urgent: navigation on keypress -->
+  <div class="modal-wrapper" p-ref="alertSubModal" id="alertSubModal">
+    <div class="overlay" p-on:click="closeModal()"></div>
+    <div class="modal-body">
+      <button class="close-btn" p-on:click="closeModal()"><piko:svg src="@/lib/icons/thick/x.svg"></piko:svg></button>
+      <header class="modal-header">
+        <h2 class="modal-title">Subscribe to email alerts</h2>
+        <p class="modal-subtitle">You will receive the latest property offers within your selected price range.</p>
+      </header>
+
+      <form autocomplete="off" method="POST" pk-no-track>
+        <piko:partial is="alert_subscription_form"></piko:partial>
+        <button type="submit" class="btn primary">Submit</button>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    alert_subscription_form "nd-estates-website/partials/forms/alert_subscription_form.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<script type="application/javascript">
+function closeModal() {
+    pk.refs.alertSubModal.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+}
+
+// Lifecycle hook: cleanup when navigating away
+pk.onDisconnected(() => {
+    document.body.classList.remove('no-scroll');
+});
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.modal-wrapper {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 20px 10px;
+    transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+    &.open {
+        visibility: visible;
+        opacity: 1;
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, .8);
+    }
+    .modal-body {
+        width: 460px;
+        max-width: 100%;
+        max-height: 100%;
+        overflow: auto;
+        background-color: white;
+        box-shadow: var(--g-shadow-sm);
+        padding: 20px;
+        border-radius: var(--g-radius-lg);
+        position: relative;
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            padding: 0;
+            background-color: transparent;
+            border: none;
+            color: var(--g-color-gray-4);
+            cursor: pointer;
+            transition: color var(--g-transition-base);
+            &:hover {
+                color: var(--g-color-gray-2);
+            }
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+        .modal-header {
+            margin-bottom: 20px;
+            .modal-title {
+                font-size: 1.5rem;
+                line-height: 1.2;
+                margin-bottom: 10px;
+            }
+            .modal-subtitle {
+                color: var(--g-color-gray-3);
+                line-height: 1.5;
+            }
+        }
+        button[type="submit"] {
+            margin: 40px auto 0;
+            padding: 4px 50px;
+        }
+    }
+}
+</style>

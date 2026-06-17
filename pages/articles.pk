@@ -1,0 +1,89 @@
+<template>
+  <piko:partial is="layout" server.page_title="Articles">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="Articles"
+        server.img_url="@/lib/img/banners/articles.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section intro">
+        <p>Welcome to our blog; here you will find various articles about the market, house prices and other processes within the Jersey property industry and about home moving in general.</p>
+      </section>
+    </div>
+
+    <div class="container-lg">
+      <section class="article-grid">
+        <piko:partial
+          is="blog_article_card"
+          p-for="article in state.Articles"
+          p-key="article.SlugString()"
+          :server.article="article"
+        ></piko:partial>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    blog_article_card "nd-estates-website/partials/blog_article_card.pk"
+  )
+
+  type Response struct {
+    Articles []dto.Article
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    title := seo.BuildTitle("Property News & Articles")
+    description := "Read the latest property news, market updates and expert advice from ND Estates, Jersey's trusted estate agents."
+    canonicalURL := seo.BuildCanonicalURL("/articles")
+
+    return Response{Articles: database.GetArticlesWithContext(ctx)}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Property News & Articles"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.intro {
+    font-size: 1.25rem;
+}
+.article-grid {
+    margin-top: 50px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        font-size: 1.125rem;
+    }
+    .article-grid {
+        margin-top: 30px;
+    }
+}
+</style>

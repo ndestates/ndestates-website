@@ -1,0 +1,103 @@
+<template>
+  <div class="layout-container">
+    <piko:partial is="site_menu" :server.has_open_viewings="state.HasOpenViewings" :server.has_articles="state.HasArticles"></piko:partial>
+
+    <main>
+      <piko:slot></piko:slot>
+    </main>
+
+    <piko:partial is="site_footer"></piko:partial>
+
+    <pp-toast-manager>
+        <pp-toast slot="none" style="display: none;"></pp-toast>
+    </pp-toast-manager>
+  </div>
+</template>
+
+<script type="application/x-go">
+package main
+
+import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/database"
+    site_menu "nd-estates-website/partials/site_menu.pk"
+    site_footer "nd-estates-website/partials/site_footer.pk"
+)
+
+type Props struct {
+    PageTitle string `prop:"page_title"`
+}
+
+type Response struct {
+    // PageTitle is used by the framework to set the <title> tag.
+    PageTitle       string
+    HasOpenViewings bool
+    HasArticles     bool
+}
+
+func Render(r *piko.RequestData, props Props) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+
+    title := "nd-estates-website"
+    if props.PageTitle != "" {
+        title = props.PageTitle + " | nd-estates-website"
+    }
+
+    // The Metadata struct is how we pass the final title to the framework's <head> renderer.
+    metadata := piko.Metadata{
+        Title: title,
+    }
+
+    return Response{
+        PageTitle:       title,
+        HasOpenViewings: database.HasOpenViewingsWithContext(ctx),
+        HasArticles:     database.HasArticlesWithContext(ctx),
+    }, metadata, nil
+}
+</script>
+
+<style global>
+@import url('@/lib/styles/helpers.css');
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--g-color-gray-1);
+    font-weight: 600;
+}
+p, ul, ol {
+    line-height: 1.6;
+    strong, b {
+        font-weight: 600;
+    }
+}
+ul, ol {
+    padding-left: 1.5em;
+}
+ul {
+    li::marker {
+        font-size: .75em;
+    }
+}
+</style>
+<style>
+
+.layout-container {
+    color: var(--g-color-gray-2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    main {
+      flex-grow: 1;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 0 80px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .layout-container {
+        main {
+            padding: 0 0 60px;
+        }
+    }
+}
+</style>

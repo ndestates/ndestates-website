@@ -1,0 +1,368 @@
+<template>
+  <nav class="pagination" p-if="props.TotalPages > 1" aria-label="Pagination navigation">
+    <div class="pagination-info">
+      <p class="results-count">
+        Showing <strong>{{ state.StartItem }}-{{ state.EndItem }}</strong> of <strong>{{ props.TotalItems }}</strong> properties
+      </p>
+    </div>
+
+    <div class="pagination-controls">
+      <!-- Previous Button -->
+      <piko:a
+        p-if="props.CurrentPage > 1"
+        :href="state.PrevPageUrl"
+        class="pagination-btn prev-btn"
+        aria-label="Previous page"
+      >
+        <piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+        <span class="btn-text">Previous</span>
+      </piko:a>
+      <span
+        p-else
+        class="pagination-btn prev-btn disabled"
+        aria-disabled="true"
+      >
+        <piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+        <span class="btn-text">Previous</span>
+      </span>
+
+      <!-- Page Numbers -->
+      <div class="page-numbers">
+        <!-- First page (always shown) -->
+        <piko:a
+          p-if="props.TotalPages > 0"
+          :href="state.FirstPageUrl"
+          class="page-number"
+          p-class="props.CurrentPage == 1 ? 'active' : ''"
+          aria-label="Page 1"
+          :aria-current="props.CurrentPage == 1 ? 'page' : ''"
+        >
+          1
+        </piko:a>
+
+        <!-- Left ellipsis -->
+        <span p-if="state.ShowLeftEllipsis" class="ellipsis" aria-hidden="true">...</span>
+
+        <!-- Middle pages -->
+        <piko:a
+          p-for="pageNum in state.MiddlePages"
+          p-key="pageNum"
+          :href="state.PageUrls[pageNum]"
+          class="page-number"
+          p-class="props.CurrentPage == pageNum ? 'active' : ''"
+          :aria-label="`Page ${pageNum}`"
+          :aria-current="props.CurrentPage == pageNum ? 'page' : ''"
+        >
+          {{ pageNum }}
+        </piko:a>
+
+        <!-- Right ellipsis -->
+        <span p-if="state.ShowRightEllipsis" class="ellipsis" aria-hidden="true">...</span>
+
+        <!-- Last page (only if more than 1 page) -->
+        <piko:a
+          p-if="state.ShowLastPage"
+          :href="state.LastPageUrl"
+          class="page-number"
+          p-class="props.CurrentPage == props.TotalPages ? 'active' : ''"
+          :aria-label="`Page ${props.TotalPages}`"
+          :aria-current="props.CurrentPage == props.TotalPages ? 'page' : ''"
+        >
+          {{ props.TotalPages }}
+        </piko:a>
+      </div>
+
+      <!-- Next Button -->
+      <piko:a
+        p-if="props.CurrentPage < props.TotalPages"
+        :href="state.NextPageUrl"
+        class="pagination-btn next-btn"
+        aria-label="Next page"
+      >
+        <span class="btn-text">Next</span>
+        <piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+      </piko:a>
+      <span
+        p-else
+        class="pagination-btn next-btn disabled"
+        aria-disabled="true"
+      >
+        <span class="btn-text">Next</span>
+        <piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+      </span>
+    </div>
+  </nav>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "net/url"
+    "slices"
+
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    CurrentPage  int    `prop:"current_page"`
+    TotalPages   int    `prop:"total_pages"`
+    TotalItems   int    `prop:"total_items"`
+    ItemsPerPage int    `prop:"items_per_page"`
+    BasePath     string `prop:"base_path"`     // e.g., "/properties/for-sale"
+    QueryParams  string `prop:"query_params"`  // Existing filter params
+  }
+
+  type Response struct {
+    StartItem         int
+    EndItem           int
+    MiddlePages       []int
+    PageUrls          map[int]string
+    FirstPageUrl      string
+    LastPageUrl       string
+    PrevPageUrl       string
+    NextPageUrl       string
+    ShowLeftEllipsis  bool
+    ShowRightEllipsis bool
+    ShowLastPage      bool
+  }
+
+  func Render(r *piko.RequestData, props Props) (Response, piko.Metadata, error) {
+    // Calculate showing range
+    startItem := (props.CurrentPage-1)*props.ItemsPerPage + 1
+    endItem := props.CurrentPage * props.ItemsPerPage
+    if endItem > props.TotalItems {
+      endItem = props.TotalItems
+    }
+
+    // Calculate middle pages to show
+    middlePages := calculateMiddlePages(props.CurrentPage, props.TotalPages)
+
+    // Build page URLs
+    pageUrls := make(map[int]string)
+    for _, pageNum := range middlePages {
+      pageUrls[pageNum] = buildPageUrl(props.BasePath, props.QueryParams, pageNum)
+    }
+
+    return Response{
+      StartItem:         startItem,
+      EndItem:           endItem,
+      MiddlePages:       middlePages,
+      PageUrls:          pageUrls,
+      FirstPageUrl:      buildPageUrl(props.BasePath, props.QueryParams, 1),
+      LastPageUrl:       buildPageUrl(props.BasePath, props.QueryParams, props.TotalPages),
+      PrevPageUrl:       buildPageUrl(props.BasePath, props.QueryParams, props.CurrentPage-1),
+      NextPageUrl:       buildPageUrl(props.BasePath, props.QueryParams, props.CurrentPage+1),
+      ShowLeftEllipsis:  props.CurrentPage > 4 && props.TotalPages > 7,
+      ShowRightEllipsis: props.CurrentPage < props.TotalPages-3 && props.TotalPages > 7,
+      ShowLastPage:      props.TotalPages > 1 && !slices.Contains(middlePages, props.TotalPages),
+    }, piko.Metadata{}, nil
+  }
+
+  // buildPageUrl constructs a URL with the page parameter.
+  func buildPageUrl(basePath, queryParams string, pageNum int) string {
+    params, _ := url.ParseQuery(queryParams)
+    params.Set("page", fmt.Sprintf("%d", pageNum))
+    return basePath + "?" + params.Encode()
+  }
+
+  // calculateMiddlePages returns the page numbers to show between first and last page.
+  // Shows current page ± 1, with ellipsis for gaps.
+  // Pattern: [1] ... [4] [5] [6] ... [10]
+  func calculateMiddlePages(current int, total int) []int {
+    // No middle pages if there are 2 or fewer total pages
+    if total <= 2 {
+      return []int{}
+    }
+    if total <= 7 {
+      // Show all pages (except first and last, which are always shown)
+      pages := make([]int, 0, total-2)
+      for i := 2; i < total; i++ {
+        pages = append(pages, i)
+      }
+      return pages
+    }
+
+    // Show current page and neighbours
+    pages := make([]int, 0, 5)
+    start := current - 1
+    end := current + 1
+
+    // Adjust if near edges
+    if current <= 3 {
+      end = 5
+      start = 2
+    } else if current >= total-2 {
+      start = total - 4
+      end = total - 1
+    }
+
+    // Clamp to valid range
+    if start < 2 {
+      start = 2
+    }
+    if end >= total {
+      end = total - 1
+    }
+
+    for i := start; i <= end; i++ {
+      pages = append(pages, i)
+    }
+
+    return pages
+  }
+</script>
+
+<style>
+.pagination {
+    margin: 40px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+
+    .pagination-info {
+        .results-count {
+            color: var(--g-color-gray-2);
+            font-size: 0.9375rem;
+            line-height: 1.5;
+            text-align: center;
+
+            strong {
+                color: var(--g-color-gray-1);
+                font-weight: 600;
+            }
+        }
+    }
+
+    .pagination-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .pagination-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--g-color-gray-4);
+            border-radius: var(--g-radius-md);
+            background-color: var(--g-color-bg);
+            color: var(--g-color-prim-blue-2);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: var(--g-transition-base);
+            cursor: pointer;
+            text-decoration: none;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            &:hover:not(.disabled) {
+                background-color: var(--g-color-prim-blue-6);
+                border-color: var(--g-color-prim-blue-4);
+                color: var(--g-color-prim-blue-2);
+            }
+
+            &.disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
+        }
+
+        .page-numbers {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+
+            .page-number {
+                min-width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px 12px;
+                border: 1px solid var(--g-color-gray-5);
+                border-radius: var(--g-radius-md);
+                background-color: var(--g-color-bg);
+                color: var(--g-color-gray-2);
+                font-weight: 500;
+                font-size: 0.9375rem;
+                transition: var(--g-transition-base);
+                cursor: pointer;
+                text-decoration: none;
+
+                &:hover:not(.active) {
+                    background-color: var(--g-color-gray-6);
+                    border-color: var(--g-color-gray-4);
+                    color: var(--g-color-gray-1);
+                }
+
+                &.active {
+                    background-color: var(--g-color-prim-blue-2);
+                    border-color: var(--g-color-prim-blue-2);
+                    color: white;
+                    cursor: default;
+                    pointer-events: none;
+                }
+            }
+
+            .ellipsis {
+                padding: 8px 12px;
+                color: var(--g-color-gray-3);
+                font-weight: 500;
+                user-select: none;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .pagination {
+        margin: 30px 0 15px;
+        gap: 15px;
+
+        .pagination-info .results-count {
+            font-size: 0.875rem;
+        }
+
+        .pagination-controls {
+            gap: 5px;
+
+            .pagination-btn {
+                padding: 6px 12px;
+                font-size: 0.875rem;
+
+                .btn-text {
+                    display: none;
+                }
+
+                svg {
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+
+            .page-numbers {
+                gap: 3px;
+
+                .page-number {
+                    min-width: 36px;
+                    height: 36px;
+                    padding: 6px 10px;
+                    font-size: 0.875rem;
+                }
+
+                .ellipsis {
+                    padding: 6px 8px;
+                    font-size: 0.875rem;
+                }
+            }
+        }
+    }
+}
+</style>

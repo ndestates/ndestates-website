@@ -1,0 +1,183 @@
+<template>
+  <piko:a :href="`/articles/${props.Article.SlugString()}`">
+    <article class="blog-article-card">
+      <img
+        p-if="props.Article.ThumbnailUrl() != ''"
+        class="article-img"
+        :src="props.Article.ThumbnailUrl()"
+        :srcset="BuildThumbnailSrcset(props.Article.Thumbnail)"
+        width="300"
+        height="130"
+        loading="lazy"
+      />
+      <piko:img
+        p-else
+        class="article-img"
+        src="@/lib/img/houses.png"
+        width="300"
+        height="130"
+      ></piko:img>
+      <div class="article-info">
+        <h2 class="article-title">{{ props.Article.TitleString() }}</h2>
+        <div class="article-intro">{{ props.Article.BodyFirst() }}</div>
+        <div class="author-and-arrow">
+          <div class="author-info">
+            <piko:img
+              p-if="props.Article.HasAuthor() && props.Article.GetAuthor().ImageUrl() != ''"
+              class="author-picture"
+              :src="props.Article.GetAuthor().ImageUrl()"
+              :srcset="BuildAvatarSrcset(props.Article.GetAuthor().Image)"
+              width="40"
+              height="40"
+              alt="Blog article author"
+            ></piko:img>
+            <piko:svg p-else class="author-picture" src="@/lib/img/default-profile-avatar.svg"></piko:svg>
+            <span class="author-name">By <strong>{{ props.Article.HasAuthor() ? props.Article.GetAuthor().FullName() : "Unknown" }}</strong></span>
+          </div>
+          <div class="arrow-container">
+            <piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+          </div>
+        </div>
+      </div>
+    </article>
+  </piko:a>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "strings"
+    "piko.sh/piko"
+    "github.com/politepixels/politepages-piko/piko_provider/pp"
+    "nd-estates-website/internal/dto"
+  )
+
+  type Props struct {
+    Article dto.Article `prop:"article"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+
+  // BuildThumbnailSrcset generates srcset for article thumbnail images.
+  func BuildThumbnailSrcset(img pp.Image) string {
+    var parts []string
+
+    if v, ok := img.Variants["w300"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 1x", v.URL))
+    }
+    if v, ok := img.Variants["w600"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 2x", v.URL))
+    }
+
+    return strings.Join(parts, ", ")
+  }
+
+  // BuildAvatarSrcset generates srcset for author avatar images.
+  func BuildAvatarSrcset(img pp.Image) string {
+    var parts []string
+
+    if v, ok := img.Variants["w100"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 1x", v.URL))
+    }
+    if v, ok := img.Variants["w200"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 2x", v.URL))
+    }
+
+    return strings.Join(parts, ", ")
+  }
+</script>
+
+<style>
+.blog-article-card {
+    border-radius: var(--g-radius-lg);
+    overflow: hidden;
+    background-color: white;
+    box-shadow: var(--g-shadow-sm);
+    .article-img {
+        display: block;
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        object-position: center;
+        background-color: var(--g-color-sec-blue-5);
+        transition: var(--g-transition-base);
+    }
+    .article-info {
+        position: relative;
+        padding: 10px;
+        background-color: white;
+        z-index: 1;
+        .article-title, .article-intro {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .article-title {
+            font-size: 1.25rem;
+            line-height: 1.3;
+            margin-bottom: 5px;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+        }
+        .article-intro {
+            color: var(--g-color-gray-3);
+            line-height: 1.4;
+            line-clamp: 3;
+            -webkit-line-clamp: 3;
+        }
+        .author-and-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            padding-right: 20px;
+            transition: var(--g-transition-base);
+            .author-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                .author-picture {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: var(--g-radius-max);
+                    border: 1px solid var(--g-color-sec-blue-3);
+                    background-color: var(--g-color-sec-blue-5);
+                }
+                .author-name {
+                    color: var(--g-color-gray-2);
+                    font-size: .875rem;
+                    strong {
+                        font-weight: 600;
+                    }
+                }
+            }
+            .arrow-container {
+                svg {
+                    width: 32px;
+                    height: 32px;
+                    color: var(--g-color-sec-blue-3);
+                    transition: var(--g-transition-base);
+                }
+            }
+        }
+    }
+    &:hover {
+        .article-img {
+            transform: scale(1.05);
+            filter: brightness(1.05);
+        }
+        .article-info .author-and-arrow {
+            padding-right: 10px;
+            .arrow-container svg {
+                color: var(--g-color-prim-blue-2);
+            }
+        }
+    }
+}
+</style>

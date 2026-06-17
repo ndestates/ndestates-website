@@ -1,0 +1,173 @@
+<template>
+  <div class="container-lg">
+    <header class="main-header">
+      <h1 class="header-title">{{ props.SectionHeading }}</h1>
+      <piko:a :href="`/properties/for-${props.TransactionType}`">
+        <button class="btn secondary">
+          View more
+          <piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+        </button>
+      </piko:a>
+    </header>
+
+    <div class="list-container" :style="`--gradient-colour: var(${props.GradientColour})`">
+      <div class="gradient-l"></div>
+      <div class="gradient-r"></div>
+      <div class="property-list">
+        <piko:partial
+          is="property_card"
+          p-for="property in state.Properties"
+          p-key="property.PropertyRefNo.String()"
+          :server.property="property"
+        ></piko:partial>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "net/url"
+
+    "piko.sh/piko"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    property_card "nd-estates-website/partials/property_card.pk"
+  )
+
+  type Props struct {
+    TransactionType    string             `prop:"transaction_type" default:"sale"` // sale | rent
+    SectionHeading     string             `prop:"section_heading" default:"Currently for sale"`
+    GradientColour     string             `prop:"gradient_colour" default:"white"` // white | gray-6
+    ExcludeRefNo       string             `prop:"exclude_ref_no"`                  // Property ref to exclude from suggestions
+    CurrentPrice       int                `prop:"current_price"`                   // Current property price for similarity matching
+    FeaturedProperties []dto.PropertyData `prop:"featured_properties"`             // CMS-curated list (optional, takes priority)
+  }
+
+  type Response struct {
+    Properties []dto.PropertyData
+  }
+
+  func Render(r *piko.RequestData, props Props) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    var properties []dto.PropertyData
+
+    if len(props.FeaturedProperties) > 0 {
+      // Use CMS-curated featured properties, filtering out unlisted ones
+      for _, p := range props.FeaturedProperties {
+        if p.IsVisibleInListings() {
+          properties = append(properties, p)
+        }
+      }
+    } else if props.ExcludeRefNo != "" {
+      // Similar properties on detail page
+      properties = database.GetSimilarPropertiesWithContext(
+        ctx,
+        props.ExcludeRefNo,
+        props.TransactionType,
+        props.CurrentPrice,
+        6,
+      )
+    } else {
+      // Fallback: newest available properties
+      params := url.Values{}
+      params.Set("availability", "available")
+      params.Set("_sort", "created_at")
+      params.Set("_order", "desc")
+      result := database.GetPropertiesPaginatedWithContext(
+        ctx,
+        props.TransactionType,
+        params,
+        1, // Page 1
+        6, // Limit to 6 properties
+      )
+      properties = result.Properties
+    }
+
+    return Response{Properties: properties}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 15px;
+    .header-title {
+        font-size: 1.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+}
+.list-container {
+    --list-offset-y: 10px;
+    --list-offset-x: 20px;
+    --gradient-colour: var(--g-color-bg);
+
+    margin: 0 calc(-1 * var(--list-offset-x));
+    position: relative;
+    .gradient-l, .gradient-r {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        width: 20px;
+    }
+    .gradient-l {
+        left: 0;
+        background-image: linear-gradient(to right, var(--gradient-colour), transparent);
+    }
+    .gradient-r {
+        right: 0;
+        background-image: linear-gradient(to left, var(--gradient-colour), transparent);
+    }
+    .property-list {
+        overflow-y: auto;
+        padding: var(--list-offset-y) var(--list-offset-x);
+        display: flex;
+        gap: 15px;
+        :deep(> *) {
+            flex-shrink: 0;
+            width: 320px;
+        }
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .list-container {
+        .gradient-l, .gradient-r {
+            display: none;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .main-header {
+        .header-title {
+            font-size: 1.5rem;
+        }
+        .btn {
+            font-size: .875rem;
+            gap: 8px;
+            padding: 5px 13px;
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+    .list-container {
+        --list-offset-x: 15px;
+
+        .property-list {
+            :deep(> *) {
+                width: 300px;
+            }
+        }
+    }
+}
+</style>

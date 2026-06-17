@@ -1,0 +1,212 @@
+<template>
+  <piko:partial is="layout" server.page_title="open viewings page">
+    <div class="container-lg">
+      <header class="page-header">
+        <h1 class="page-title">Open viewings</h1>
+        <p class="intro">The following properties are available for open viewings. You can find the date, time and address of each viewing on the corresponding property card.</p>
+      </header>
+
+      <div class="property-grid" p-if="len(state.Properties) > 0">
+        <piko:partial
+          is="property_card"
+          p-for="property in state.Properties"
+          p-key="property.PropertyRefNo.String()"
+          :server.property="property"
+        >
+          <div class="viewing-info">
+            <div class="time-location">
+              <p><strong>Date and time:</strong><span p-if="property.OpenViewing.Data.Time.String() != ''"> {{ property.OpenViewing.Data.Time.String() }} on</span> {{ domain.FormatDate(property.OpenViewing.Data.Date.Time()) }}</p>
+              <p><strong>Address:</strong> {{ property.Address.String() }}</p>
+            </div>
+            <div class="agent" p-if="property.OpenViewing.Data.ViewingAgent.HasItem() && property.OpenViewing.Data.ViewingAgent.Get().FirstName.String() != ''">
+              <piko:img class="agent-photo" :src="property.OpenViewing.Data.ViewingAgent.Get().ImageUrl()" :alt="property.OpenViewing.Data.ViewingAgent.Get().FullName()"></piko:img>
+              <div class="agent-info">
+                <p class="title">Agent</p>
+                <p class="name">{{ property.OpenViewing.Data.ViewingAgent.Get().FullName() }}</p>
+                <p class="phone">
+                  <piko:svg src="@/lib/icons/medium/phone.svg"></piko:svg>{{ property.OpenViewing.Data.ViewingAgent.Get().PhoneNumber.String() }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </piko:partial>
+      </div>
+
+      <div class="empty-state" p-if="len(state.Properties) == 0">
+        <piko:img class="placeholder-img" src="@/lib/img/houses.png" alt="Picture of 3 houses in a row" />
+        <p class="text">
+          There are currently no properties available for open viewings.<br>
+          Please check back in at a later date, or browse our properties available for sale.
+        </p>
+        <piko:a href="/properties/for-sale" class="btn secondary">
+          <piko:svg src="@/lib/icons/medium/home-search.svg"></piko:svg>
+          View properties for sale
+        </piko:a>
+      </div>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    ""
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/domain"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    property_card "nd-estates-website/partials/property_card.pk"
+  )
+
+  type Response struct {
+    Properties []dto.PropertyData
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    allProperties := database.GetPropertiesWithContext(ctx)
+    var filtered []dto.PropertyData
+    for _, p := range allProperties {
+      if !p.IsVisibleInListings() {
+        continue
+      }
+      if p.HasUpcomingOpenViewing() {
+        filtered = append(filtered, p)
+      }
+    }
+    title := seo.BuildTitle("Open Viewings")
+    description := "View upcoming open house viewings for properties in Jersey. No appointment needed - just turn up and explore."
+    canonicalURL := seo.BuildCanonicalURL("/open-viewings")
+
+    return Response{Properties: filtered}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Open Viewings"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.page-header {
+    .page-title {
+        font-size: 2.75rem;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 10px 0;
+    }
+    .intro {
+        color: var(--g-color-gray-2);
+        font-size: 1.125rem;
+        line-height: 1.6;
+        max-width: 780px;
+    }
+}
+.property-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 20px;
+    .viewing-info {
+        padding-top: 15px;
+        margin-top: 15px;
+        color: var(--g-color-gray-2);
+        border-top: 1px solid var(--g-color-gray-5);
+        .time-location {
+            font-size: .875rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 20px;
+            p {
+                line-height: 1.3;
+            }
+        }
+        .agent {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            .agent-photo {
+                width: 70px;
+                height: 70px;
+                border-radius: var(--g-radius-max);
+                border: 1px solid var(--g-color-sec-blue-3);
+            }
+            .agent-info {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+                .title {
+                    text-transform: uppercase;
+                    letter-spacing: .05rem;
+                    color: var(--g-color-gray-3);
+                    font-size: .75rem;
+                    font-weight: 500;
+                    line-height: 1.2;
+                }
+                .name {
+                    color: var(--g-color-gray-1);
+                    font-weight: 600;
+                    line-height: 1.2;
+                }
+                .phone {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    color: var(--g-color-sec-blue-2);
+                    svg {
+                        height: 18px;
+                        width: 18px;
+                    }
+                }
+            }
+        }
+    }
+}
+.empty-state {
+    margin-top: 30px;
+    padding: 30px 15px;
+    border: 1px solid var(--g-color-gray-5);
+    background-color: var(--g-color-gray-6);
+    border-radius: var(--g-radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    .placeholder-img {
+        max-width: 800px;
+        width: 100%;
+    }
+    .text {
+        text-align: center;
+        color: var(--g-color-gray-3);
+        font-size: 1.25rem;
+        line-height: 1.5 !important;
+    }
+    .btn {
+        padding: 8px 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .page-title {
+        font-size: 2.25rem;
+        margin: 20px 0;
+    }
+    .property-grid {
+        margin-top: 30px;
+    }
+}
+</style>

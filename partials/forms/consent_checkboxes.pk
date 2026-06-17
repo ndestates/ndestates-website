@@ -1,0 +1,55 @@
+<template>
+  <div class="consent-checkboxes">
+    <fieldset class="contact-boxes">
+      <label class="checkbox-container" for="consentEmails">
+        <input type="checkbox" name="consent_communications" id="consentEmails" value="consent-emails">
+        <span class="checkmark"></span>
+        I would like to receive emails from ND Estates
+      </label>
+      <label class="checkbox-container" for="consentPhoneCalls">
+        <input type="checkbox" name="consent_communications" id="consentPhoneCalls" value="consent-phone-calls">
+        <span class="checkmark"></span>
+        I would like to receive telephone calls from ND Estates
+      </label>
+      <label class="checkbox-container" for="consentSms">
+        <input type="checkbox" name="consent_communications" id="consentSms" value="consent-sms">
+        <span class="checkmark"></span>
+        I would like to receive SMS messages from ND Estates
+      </label>
+    </fieldset>
+
+    <label class="checkbox-container" for="consentPrivacyTc">
+      <input type="checkbox" id="consentPrivacyTc" name="consent_privacy_tc" required>
+      <span class="checkmark"></span>
+      <span>I agree to the <piko:a href="/terms-and-conditions">Terms & Conditions</piko:a> as well as <piko:a href="/privacy-policy">Privacy Policy</piko:a></span>
+    </label>
+
+    <piko:captcha provider="turnstile" />
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.consent-checkboxes {
+    border-top: 1px solid var(--g-color-gray-5);
+    padding-top: 20px;
+    .contact-boxes {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+}
+</style>

@@ -1,0 +1,473 @@
+<template>
+  <piko:partial is="layout">
+    <div class="container-lg">
+      <section class="showcase-section">
+        <piko:partial is="listing_photo_gallery" :server.property="state.Property"></piko:partial>
+
+        <div class="property-intro">
+<!--          Property summary -->
+          <div class="data-summary">
+            <div class="location"><piko:svg src="@/lib/icons/filled/map-pin.svg"></piko:svg>{{ domain.GetParish(state.Property.Parish.String()) }}</div>
+            <h1 class="property-title">{{ state.Property.Title.String() }}</h1>
+            <p class="price-type">{{ domain.GetPriceType(state.Property.PriceType.String()) }}</p>
+            <p class="price">£{{ domain.FormatNumber(state.Property.PropertyPrice.Int()) }}<span p-if="state.Property.ListingType.String() == `rent`" class="price-suffix"> PCM</span></p>
+            <div class="figures">
+              <div class="rooms">
+                <div class="room-item"><piko:svg src="@/lib/icons/medium/bed.svg"></piko:svg><span class="number">{{ state.Property.RoomSetup.Data.Bedrooms.Int() }}</span>bedrooms</div>
+                <div class="room-item"><piko:svg src="@/lib/icons/medium/bath.svg"></piko:svg><span class="number">{{ state.Property.RoomSetup.Data.Bathrooms.Int() }}</span>bathrooms</div>
+                <div class="room-item"><piko:svg src="@/lib/icons/medium/car.svg"></piko:svg><span class="number">{{ state.Property.RoomSetup.Data.Parking.Int() }}</span>parking{{ state.Property.RoomSetup.Data.ParkingApproximate.Bool() ? " (approx)" : "" }}</div>
+              </div>
+              <div class="extra">
+                <piko:partial
+                  is="qual_badge"
+                  size="lg"
+                  :server.badge_text="domain.GetQualifications(state.Property.Qualifications.String())"
+                  :server.badge_colour="state.Property.Qualifications.String() == `qual-only` ? 'primary' : 'secondary'"
+                  icon_url="@/lib/icons/medium/badge-check.svg"
+                ></piko:partial>
+                <span class="ref-no">Ref. {{ state.Property.PropertyRefNo.String() }}</span>
+              </div>
+            </div>
+          </div>
+<!--          Top links -->
+          <div class="top-links">
+            <button p-if="state.Property.FloorPlan != nil" class="item" p-on:click="openFloorPlanModal()">
+              <piko:svg src="@/lib/icons/medium/wallpaper.svg"></piko:svg>
+              Floor plan
+            </button>
+            <a p-if="state.Property.VirtualTourURL.String() != ''" :href="state.Property.VirtualTourURL.String()" target="_blank" class="item">
+              <piko:svg src="@/lib/icons/medium/video.svg"></piko:svg>
+              Virtual tour
+            </a>
+            <a p-if="state.Property.MapLocationURL.String() != ''" :href="state.Property.MapLocationURL.String()" target="_blank" class="item">
+              <piko:svg src="@/lib/icons/medium/map.svg"></piko:svg>
+              View on map
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-section">
+<!--        Main actions -->
+        <div class="primary-actions">
+          <a p-if="state.Property.PropertyStatus.String() == `available`" :href="`/book-a-viewing?property=${state.Property.PropertyRefNo.String()}`">
+            <button class="btn primary" style="width: 100%;">
+              <piko:svg src="@/lib/icons/medium/home-search.svg"></piko:svg>
+              Book a viewing
+            </button>
+          </a>
+          <piko:partial is="share_dropdown"></piko:partial>
+        </div>
+        <div class="secondary-actions">
+          <a p-if="len(state.Property.Brochures) == 1" :href="state.Property.Brochures[0].URL" target="_blank" download>
+            <button class="btn tertiary" style="width: 100%;">
+              <piko:svg src="@/lib/icons/medium/download.svg"></piko:svg>
+              Download brochure
+            </button>
+          </a>
+          <a p-for="brochure in state.Property.Brochures" p-if="len(state.Property.Brochures) > 1":href="brochure.URL" p-key="brochure.URL" target="_blank" download>
+            <button class="btn tertiary" style="width: 100%;">
+              <piko:svg src="@/lib/icons/medium/download.svg"></piko:svg>
+              {{ brochure.Filename }}
+            </button>
+          </a>
+          <button class="btn tertiary" p-if="false">
+            <piko:svg src="@/lib/icons/medium/pound.svg"></piko:svg>
+            Mortgage calculator
+          </button>
+        </div>
+
+<!--        Description -->
+        <div class="main-text">
+          <div p-if="state.Property.HasUpcomingOpenViewing()" class="banner info">
+            An open viewing will be conducted in this property on <strong>{{ domain.FormatDate(state.Property.OpenViewing.Data.Date.Time()) }}<span p-if="state.Property.OpenViewing.Data.Time.String() != ''"> at {{ state.Property.OpenViewing.Data.Time.String() }}</span>.</strong>
+          </div>
+          <div p-if="state.Property.PlanningPermission.Data.Description.String() != ''" class="banner info">
+            <strong>Planning permission:</strong> {{ state.Property.PlanningPermission.Data.Description.String() }}
+            <a p-if="state.Property.PlanningPermission.Data.URL.String() != ''" :href="state.Property.PlanningPermission.Data.URL.String()" target="_blank">View details</a>
+          </div>
+          <div class="text-section">
+            <div p-if="state.Property.PropertyOverview.String() != ''">
+              <h2 class="section-heading">Property overview</h2>
+              <div class="prose" p-html="domain.MarkdownToHTML(state.Property.PropertyOverview.String())"></div>
+            </div>
+            <div p-if="state.Property.Accommodation.String() != ''">
+              <h2 class="section-heading">Accommodation</h2>
+              <div class="prose" p-html="domain.MarkdownToHTML(state.Property.Accommodation.String())"></div>
+            </div>
+          </div>
+
+          <piko:partial is="listing_data_grid" :server.property="state.Property"></piko:partial>
+          <piko:partial is="listing_disclaimers" :server.site_text="state.SiteText"></piko:partial>
+        </div>
+
+<!--        Agent data -->
+        <div class="extras">
+          <piko:partial is="agent_profile" :server.agent="state.Property.ListingAgent.Get()"></piko:partial>
+          <piko:partial is="promo_card"></piko:partial>
+        </div>
+      </section>
+    </div>
+
+    <piko:partial
+      is="property_suggestions"
+      :transaction_type="state.Property.ListingType.String()"
+      :section_heading="state.Property.ListingType.String() == `rent` ? 'Other properties for rent' : 'Other properties for sale'"
+      :server.exclude_ref_no="state.Property.PropertyRefNo.String()"
+      :server.current_price="state.Property.PropertyPrice.Int()"
+    ></piko:partial>
+
+    <piko:partial is="floor_plan_modal" :server.floorplan="state.Property.FloorPlan"></piko:partial>
+
+    <script id="pk-page-data" type="application/json">
+      {
+        "property_reference": "{{ state.Property.PropertyRefNo.String() }}",
+        "property_type": "{{ state.Property.PropertyType.String() }}",
+        "property_price": {{ state.Property.PropertyPrice.Int() }},
+        "property_parish": "{{ domain.GetParish(state.Property.Parish.String()) }}",
+        "property_bedrooms": {{ state.Property.RoomSetupBedroomsInt() }},
+        "property_bathrooms": {{ state.Property.RoomSetupBathroomsInt() }},
+        "property_listing_type": "{{ state.Property.ListingType.String() }}",
+        "property_tenure": "{{ state.Property.Tenure.String() }}",
+        "property_status": "{{ state.Property.PropertyStatus.String() }}"
+      }
+    </script>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "piko.sh/piko"
+    "context"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/domain"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    qual_badge "nd-estates-website/partials/qual_badge.pk"
+    share_dropdown "nd-estates-website/partials/share_dropdown.pk"
+    promo_card "nd-estates-website/partials/promo_card.pk"
+    agent_profile "nd-estates-website/partials/agent_profile.pk"
+    floor_plan_modal "nd-estates-website/partials/modals/floor_plan_modal.pk"
+    property_suggestions "nd-estates-website/partials/sections/property_suggestions.pk"
+    listing_photo_gallery "nd-estates-website/partials/sections/listing_photo_gallery.pk"
+    listing_data_grid "nd-estates-website/partials/sections/listing_data_grid.pk"
+    listing_disclaimers "nd-estates-website/partials/sections/listing_disclaimers.pk"
+  )
+
+  type Response struct {
+    Property dto.PropertyData
+    SiteText dto.SiteText
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    slug := r.PathParam("slug")
+    ctx := r.Context()
+    property, err := findPropertyBySlug(ctx, slug)
+    if err != nil {
+      return Response{}, piko.Metadata{}, err
+    }
+
+    // Build SEO metadata from property data
+    title := seo.BuildTitle(property.Title.String())
+    parish := domain.GetParish(property.Parish.String())
+
+    // Build description from property details
+    transactionType := "for sale"
+    if property.ListingType.String() == "rent" {
+      transactionType = "for rent"
+    }
+    description := seo.TruncateDescription(fmt.Sprintf(
+      "%s %s in %s, Jersey. %d bedrooms, %d bathrooms. £%s. %s",
+      property.Title.String(),
+      transactionType,
+      parish,
+      property.RoomSetup.Data.Bedrooms.Int(),
+      property.RoomSetup.Data.Bathrooms.Int(),
+      domain.FormatNumber(property.PropertyPrice.Int()),
+      seo.ExtractFirstSentence(property.PropertyOverview.String()),
+    ), 155)
+
+    canonicalURL := seo.BuildCanonicalURL("/properties/" + slug)
+
+    // Get property image for OG
+    ogImage := seo.BuildOGImageURL("")
+    if len(property.Images) > 0 {
+      ogImage = property.Images[0].URL
+    }
+
+    siteText := database.GetSiteTextWithContext(ctx)
+
+    return Response{Property: property, SiteText: siteText}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: property.Title.String()},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: ogImage},
+        {Property: "og:type", Content: "article"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+
+  func findPropertyBySlug(ctx context.Context, slug string) (dto.PropertyData, error) {
+    for _, p := range database.GetPropertiesWithContext(ctx) {
+      if p.MatchesSlug(slug) {
+        return p, nil
+      }
+    }
+    return dto.PropertyData{}, piko.NotFound("property", slug)
+  }
+</script>
+    
+<script lang="ts">
+export function openFloorPlanModal() {
+    document.getElementById('floorPlanModal').classList.add('open');
+    document.body.classList.add('no-scroll');
+}
+</script>
+
+<style>
+.showcase-section {
+    .property-intro {
+        margin: 20px 0 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px 50px;
+        .data-summary {
+            .location {
+                --icon-dimensions: 18px;
+                display: flex;
+                gap: 5px;
+                align-items: flex-start;
+                margin-bottom: 10px;
+                color: var(--g-color-sec-blue-2);
+                text-transform: uppercase;
+                letter-spacing: .05em;
+                font-weight: 600;
+                line-height: 1.2;
+                svg {
+                    width: var(--icon-dimensions);
+                    height: var(--icon-dimensions);
+                }
+            }
+            .property-title {
+                font-size: 1.75rem;
+                line-height: 1.2;
+                margin-bottom: 10px;
+            }
+            .price-type {
+                font-size: 1.15rem;
+                line-height: 1.2;
+                padding-bottom: 2px;
+            }
+            .price {
+                font-size: 1.5rem;
+                line-height: 1.2;
+            }
+            .figures {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+                margin-top: 15px;
+                .rooms, .extra {
+                    display: flex;
+                    gap: 30px;
+                    align-items: center;
+                }
+                .rooms {
+                    .room-item {
+                        --icon-dimensions: 28px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        font-size: .875rem;
+                        color: var(--g-color-gray-1);
+                        svg {
+                            color: var(--g-color-gray-3);
+                            width: var(--icon-dimensions);
+                            height: var(--icon-dimensions);
+                        }
+                        .number {
+                            font-size: 1.125rem;
+                            font-weight: 600;
+                        }
+                    }
+                }
+                .extra {
+                    justify-content: space-between;
+                }
+            }
+        }
+        .top-links {
+            display: flex;
+            gap: 5px;
+            .item {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 6px 14px;
+                color: var(--g-color-prim-blue-2);
+                background-color: white;
+                border: 1px solid var(--g-color-sec-blue-3);
+                border-radius: var(--g-radius-sm);
+                font-size: .75rem;
+                font-weight: 500;
+                text-wrap: nowrap;
+                transition: var(--g-transition-base);
+                cursor: pointer;
+                &:hover {
+                    background-color: var(--g-color-sec-blue-6);
+                    border-color: var(--g-color-sec-blue-2);
+                }
+                svg {
+                    width: 30px;
+                    height: 30px;
+                }
+            }
+        }
+    }
+}
+.main-section {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    grid-auto-rows: max-content;
+    align-items: start;
+    margin-bottom: 60px;
+    .primary-actions, .secondary-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .primary-actions {
+        position: sticky;
+        top: calc(var(--g-menu-height-desk) + 10px);
+        grid-column: 2;
+    }
+    .secondary-actions {
+        grid-column: 2;
+    }
+    .main-text {
+        border-top: 1px solid var(--g-color-gray-5);
+        grid-column: 1;
+        grid-row: 1 / 5;
+        .banner {
+            margin-top: 20px;
+        }
+        .text-section {
+            h2.section-heading {
+                font-size: 1.25rem;
+            }
+            h3 {
+                font-size: 1rem;
+                font-weight: 500;
+            }
+        }
+    }
+    .extras {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .showcase-section {
+        .property-intro {
+            flex-direction: column-reverse;
+            margin: 15px 0 30px;
+            align-items: stretch;
+        }
+    }
+    .main-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        .main-text,
+        .primary-actions,
+        .secondary-actions,
+        .extras {
+            grid-column: 1;
+            grid-row: auto;
+            flex-direction: row;
+            :deep(> *) {
+                flex: 1 0 10%;
+                min-width: 0;
+            }
+        }
+        .primary-actions, .secondary-actions {
+            flex-direction: row;
+        }
+        .extras {
+            margin-top: 20px;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .showcase-section {
+        .property-intro {
+            .data-summary {
+                .location {
+                    --icon-dimensions: 16px;
+                    font-size: .875rem;
+                    gap: 5px;
+                }
+                .property-title {
+                    font-size: 1.25rem;
+                }
+                .price {
+                    font-size: 1.5rem;
+                }
+                .figures {
+                    .rooms {
+                        gap: 15px;
+                        .room-item {
+                            --icon-dimensions: 20px;
+                            gap: 5px;
+                            .number {
+                                font-size: 1rem;
+                            }
+                        }
+                    }
+                    .extra {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+    .main-section {
+        .primary-actions, .secondary-actions {
+            .btn {
+                font-size: .875rem;
+                gap: 8px;
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+        }
+        .primary-actions {
+            top: calc(var(--g-menu-height-mob) + 10px);
+        }
+        .secondary-actions {
+            flex-direction: column;
+        }
+        .extras {
+            flex-direction: column;
+        }
+    }
+}
+</style>

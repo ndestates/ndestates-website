@@ -1,0 +1,155 @@
+<template>
+  <div :class="props.IsBlogArticle ? 'blog-banner page-banner' : 'page-banner'">
+    <piko:img class="banner-img" :src="props.ImgUrl"></piko:img>
+
+    <div class="container-md banner-content"> 
+      <piko:a p-if="props.BackLinkUrl != ''" :href="props.BackLinkUrl">
+        <button class="btn prim-transparent">
+          <piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+          {{ props.BackLinkText }}
+        </button>
+      </piko:a>
+      <div class="banner-text">
+        <p class="banner-supertitle" p-if="props.Supertitle != ''">{{ props.Supertitle }}</p>
+        <h1 class="banner-title">{{ props.PageTitle }}</h1>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type BannerBackLink struct {
+    Url string
+    Text string
+  }
+
+  type Props struct {
+    PageTitle string `prop:"page_title"`
+    Supertitle string `prop:"supertitle"`
+    ImgUrl string `prop:"img_url" default:"@/lib/img/houses.png"`
+    IsBlogArticle bool `prop:"is_blog_article" default:"false"`
+    BackLinkUrl string `prop:"back_link_url"`
+    BackLinkText string `prop:"back_link_text"`
+    //BackLinkData BannerBackLink `prop:"back_link_data"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.page-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--g-radius-lg);
+    background-color: var(--g-color-prim-blue-2);
+    height: 250px;
+    padding: 20px 5px;
+    margin-bottom: 40px;
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(to top, rgba(1, 35, 70, .8), rgba(1, 35, 70, .5) 60%, transparent 100%);
+        z-index: 1;
+    }
+    .banner-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+    }
+    .banner-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        a {
+            align-self: flex-start;
+        }
+        .btn {
+            padding: 4px 20px;
+            color: white;
+        }
+        .banner-text {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            .banner-supertitle {
+                color: var(--g-color-gray-6);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                line-height: 1.4;
+                margin-bottom: 5px;
+            }
+            .banner-title {
+                font-size: 3.25rem;
+                color: white;
+                text-shadow: var(--g-shadow-text-on-prim);
+                line-height: 1.1;
+            }
+        }
+    }
+    &.blog-banner {
+        margin-bottom: 20px;
+        .banner-img {
+            opacity: .7;
+            filter: blur(2px);
+            transform: scale(1.03);
+        }
+        .banner-content {
+            .banner-text {
+                .banner-title {
+                    font-size: 2.75rem;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .page-banner {
+        height: 180px;
+        border-radius: 0 0 var(--g-radius-lg) var(--g-radius-lg);
+        margin: 0 -15px 30px;
+        padding: 10px 5px 20px;
+        .banner-content {
+            .banner-text {
+                .banner-supertitle {
+                    font-size: .75rem;
+                }
+                .banner-title {
+                    font-size: 2.5rem;
+                }
+            }
+        }
+        &.blog-banner {
+            margin-bottom: 15px;
+            .banner-content {
+                .banner-text {
+                    .banner-title {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+        }
+    }
+}
+</style>

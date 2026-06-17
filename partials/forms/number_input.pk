@@ -1,0 +1,138 @@
+<template>
+  <div class="number-input">
+    <button type="button" class="decrement" p-on:click="decrement($event)" :disabled="props.DefaultValue == props.MinValue">−</button>
+    <input
+      type="number"
+      :value="props.DefaultValue"
+      :min="props.MinValue"
+      :max="props.MaxValue"
+      :id="props.InputId"
+      :name="props.InputName"
+      p-on:input="syncInputValue($event)"
+      p-on:change="syncInputValue($event)"
+    >
+    <button type="button" class="increment" p-on:click="increment($event)" :disabled="props.DefaultValue == props.MaxValue">+</button>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    DefaultValue int `prop:"default_value" default:"0"`
+    MinValue int `prop:"min_value" default:"0"`
+    MaxValue int `prop:"max_value" default:"100"`
+    InputId string `prop:"input_id"`
+    InputName string `prop:"input_name"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<script lang="js">
+function getMin(input) {
+    return input.min === '' ? -Infinity : Number(input.min);
+}
+
+function getMax(input) {
+    return input.max === '' ? Infinity : Number(input.max);
+}
+
+function getValueOrMin(input) {
+    const min = getMin(input);
+    const value = Number(input.value);
+    return input.value === '' || Number.isNaN(value) ? min : value;
+}
+
+function updateButtons(wrapper) {
+    const input = wrapper.querySelector('input[type="number"]');
+    const inc = wrapper.querySelector('.increment');
+    const dec = wrapper.querySelector('.decrement');
+
+    if (!input || !inc || !dec) return;
+
+    const min = getMin(input);
+    const max = getMax(input);
+    const value = getValueOrMin(input);
+
+    dec.disabled = value <= min;
+    inc.disabled = value >= max;
+}
+
+function increment(e) {
+    const wrapper = e.target.closest('.number-input');
+    const input = wrapper.querySelector('input[type="number"]');
+
+    input.stepUp();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    updateButtons(wrapper);
+}
+
+function decrement(e) {
+    const wrapper = e.target.closest('.number-input');
+    const input = wrapper.querySelector('input[type="number"]');
+
+    input.stepDown();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    updateButtons(wrapper);
+}
+
+// Keep buttons in sync when user types/pastes/wheels/etc.
+function syncInputValue(e) {
+    const input = e.target;
+    updateButtons(input.closest('.number-input'));
+}
+</script>
+
+<style>
+.number-input {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px;
+    background-color: white;
+    border-radius: var(--g-radius-max);
+    border: 1px solid var(--g-color-gray-4);
+    button {
+        flex-shrink: 0;
+        background-color: var(--g-color-prim-blue-6);
+        color: var(--g-color-prim-blue-2);
+        border: none;
+        border-radius: var(--g-radius-max);
+        height: 32px;
+        width: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: filter var(--g-transition-base);
+        &:hover {
+            filter: brightness(.9);
+        }
+        &:disabled {
+            opacity: .4;
+            pointer-events: none;
+        }
+        &.increment {}
+        &.decrement {}
+    }
+    input {
+        flex: 1 1 40px;
+        min-width: 30px;
+        text-align: center;
+        padding: unset;
+        border: unset;
+        appearance: textfield;
+        -moz-appearance: textfield;
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+}
+</style>

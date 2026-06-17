@@ -1,0 +1,139 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="About ND Estates"
+        server.img_url="@/lib/img/banners/about.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section">
+        <div class="prose" p-html="domain.MarkdownToHTML(state.SiteText.AboutUsBody.String())"></div>
+      </section>
+
+      <section class="team text-section">
+        <h2 class="section-title">Meet the team</h2>
+        <div class="prose" p-html="domain.MarkdownToHTML(state.SiteText.AboutUsTeamIntro.String())"></div>
+
+        <div class="roster">
+          <article class="roster-card" p-for="member in state.TeamMembers" p-key="member.SlugString()">
+            <piko:img :src="member.ImageUrl()" :alt="member.FullName()"></piko:img>
+            <h3 class="name">{{ member.FullName() }}</h3>
+            <p class="title">{{ member.JobTitleString() }}</p>
+            <div class="bio">
+              <p p-if="member.Expandable.Bool()" p-html="domain.MarkdownFirstParagraphHTML(member.Bio.String())"></p>
+              <div p-else class="prose" p-html="domain.MarkdownToHTML(member.Bio.String())"></div>
+              <piko:a p-if="member.Expandable.Bool()" :href="`/team/${member.SlugString()}`">
+                <button class="btn sm prim-transparent">
+                  More about {{ member.FirstNameString() }}
+                  <piko:svg src="@/lib/icons/thin/arrow-narrow-right.svg"></piko:svg>
+                </button>
+              </piko:a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    ""
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/domain"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+  )
+
+  type Response struct {
+    TeamMembers []dto.TeamMember
+    SiteText    dto.SiteText
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    title := seo.BuildTitle("About Us")
+    description := "Learn about ND Estates, Jersey's trusted property experts since 2009. Led by Nick Dodsley with over 40 years of local conveyancing experience."
+    canonicalURL := seo.BuildCanonicalURL("/about-us")
+
+    siteText := database.GetSiteTextWithContext(ctx)
+
+    return Response{TeamMembers: database.GetTeamMembersWithContext(ctx), SiteText: siteText}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "About ND Estates"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.team {
+    .roster {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 30px;
+        .roster-card {
+            img {
+                display: block;
+                border-radius: var(--g-radius-lg);
+                border: 1px solid var(--g-color-sec-blue-3);
+                overflow: hidden;
+                width: 100%;
+                aspect-ratio: 1/1;
+                object-fit: cover;
+            }
+            .name {
+                font-size: 1.25rem;
+                line-height: 1.2;
+                font-weight: 700;
+                margin: 10px 0 5px;
+                text-align: center;
+            }
+            .title {
+                font-size: .875rem;
+                font-weight: 500;
+                color: var(--g-color-gray-3);
+                margin-bottom: 15px;
+                line-height: 1.2;
+                text-align: center;
+            }
+            .bio {
+                font-size: .875rem;
+                p {
+                  line-height: 1.5;
+                }
+                a:has(.btn) {
+                    display: inline-block;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .team {
+        .roster {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 20px;
+        }
+    }
+}
+</style>

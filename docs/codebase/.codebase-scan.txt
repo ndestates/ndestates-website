@@ -1,0 +1,7 @@
+ndestates-website codebase scan
+Last full scan: 2026-06-17
+Scanner: /read-codebase (cache-rebuild chain)
+Stack: Go 1.26 + Piko/Politepages + SQLite
+Entry: cmd/main/main.go
+Tests: internal/mailchimp/member_test.go, internal/filters/property_filters_bench_test.go
+Stale after: 14 days (per token_policy.cache_stale_days)

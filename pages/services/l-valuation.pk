@@ -1,0 +1,100 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+<!--        :server.back_link_data="BannerBackLink{Text: 'All services', Url: '/our-services'}"-->
+      <piko:partial
+        is="page_banner"
+        server.supertitle="Selling or letting"
+        server.page_title="Property valuation"
+        server.img_url="@/lib/img/banners/valuation.jpg"
+        server.back_link_url="/our-services"
+        server.back_link_text="All services"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section">
+        <p>ND Estates is a member of the Jersey Estate Estate Agents Association, NAEA Propertymark, ARLA Propertymark and The Property Ombudsman. Our owner, Nick Dodsley, is a former President of the Jersey Estate Agents' Association, a role which he held between 2021 and 2024. </p>
+        <p>We offer competitive sole-agency fees and multi-agency instructions. We require properties of all types for both sales and lettings. Please book your valuation below.</p>
+
+        <h2 class="section-heading">Why use us?</h2>
+        <ul>
+          <li>Qualified Agent business owner</li>
+          <li>We are not a one-person band and have an office in town</li>
+          <li>Competitive Fees for Sole and Multi-Agency</li>
+          <li>Professional Photography and Marketing</li>
+          <li>360 tours</li>
+          <li>15 years of practice local Estate Agency</li>
+          <li>Over 40 years of experience in local Conveyancing and Estate Agency Combined</li>
+          <li>Experienced Team of Sales and Lettings Agents each dedicated to their discipline</li>
+          <li>Associated Block Management Company</li>
+        </ul>
+        <p>With Nick, you get:</p>
+        <ul>
+          <li><strong>Direct access:</strong> Have direct contact with the principal of the firm at all times. No intermediaries, no delays.</li>
+          <li><strong>Trust & transparency:</strong> With open communication, trust, and a clear step-by-step plan tailored just for you, we ensure you're confident and well-informed throughout the process.</li>
+          <li><strong>Expertise & experience</strong> Leverage Nick's wealth of knowledge to get the most value for your property. From staging tips to understanding market trends, he's got you covered.</li>
+          <li><strong>Personal touch:</strong> Enjoy the privilege of a relationship-focused service where your needs, preferences, and goals are always the top priority.</li>
+        </ul>
+      </section>
+
+      <section class="valuation-form-section">
+        <form p-on:submit.prevent="action.email.Valuation($form)" autocomplete="off" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.form_title="What is your home worth?"
+            server.form_intro_text="Please fill out this form to get a free sale or letting valuation for your property."
+          >
+            <piko:partial is="property_valuation"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    property_valuation "nd-estates-website/partials/forms/property_valuation.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Property Valuation")
+    description := "Get a free property valuation from ND Estates. Over 40 years of local expertise to help you understand your Jersey property's worth."
+    canonicalURL := seo.BuildCanonicalURL("/services/valuation")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Property Valuation Service"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.valuation-form-section {
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .valuation-form-section {
+        margin-top: 30px;
+    }
+}
+</style>

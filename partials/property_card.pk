@@ -1,0 +1,225 @@
+<template>
+  <piko:a :href="`/properties/${props.Property.SlugString()}`">
+    <article class="property-card">
+      <div class="badges">
+        <piko:partial
+          is="status_badge"
+          :server.badge_colour="domain.GetListingStatusColour(props.Property.PropertyStatus.String())"
+          :server.badge_text="domain.GetListingStatus(props.Property.PropertyStatus.String())"
+        ></piko:partial>
+        <piko:partial
+          p-if="props.Property.HasUpcomingOpenViewing()"
+          is="status_badge"
+          badge_colour="tertiary"
+          badge_text="Open viewing"
+          icon_url="@/lib/icons/medium/home-search.svg"
+        ></piko:partial>
+      </div>
+
+      <img
+        p-if="len(props.Property.Images) > 0"
+        :alt="props.Property.Images[0].Alt"
+        class="property-thumbnail"
+        :src="props.Property.Images[0].URL"
+        :srcset="BuildCardSrcset(props.Property.Images[0])"
+        width="398"
+        height="160"
+        loading="lazy"
+      />
+      <piko:img
+        p-else
+        class="property-thumbnail"
+        src="@/lib/img/houses.png"
+        width="398"
+        height="160"
+      ></piko:img>
+
+      <div class="property-info">
+        <div class="property-figures">
+          <div class="location-and-price">
+            <p class="location">{{ domain.GetParish(props.Property.Parish.String()) }}</p>
+            <p class="price">£{{ domain.FormatNumber(props.Property.PropertyPrice.Int()) }}<span p-if="props.Property.ListingType.String() == `rent`" class="pcm"> PCM</span></p>
+          </div>
+          <div class="rooms">
+            <div class="room-item"><piko:svg src="@/lib/icons/thin/bed.svg"></piko:svg>{{ props.Property.RoomSetup.Data.Bedrooms.Int() }}</div>
+            <div class="room-item"><piko:svg src="@/lib/icons/thin/bath.svg"></piko:svg>{{ props.Property.RoomSetup.Data.Bathrooms.Int() }}</div>
+            <div class="room-item"><piko:svg src="@/lib/icons/thin/car.svg"></piko:svg>{{ props.Property.RoomSetup.Data.ParkingApproximate.Bool() ? "~" : "" }}{{ props.Property.RoomSetup.Data.Parking.Int() }}</div>
+          </div>
+        </div>
+
+        <h2 class="property-title">{{ props.Property.Title.String() }}</h2>
+
+        <piko:slot></piko:slot>
+
+        <div class="bottom-data">
+          <span class="ref-no">Ref. {{ props.Property.PropertyRefNo.String() }}</span>
+          <div class="qual-badge">
+            <piko:partial
+              is="qual_badge"
+              :server.badge_text="domain.GetQualifications(props.Property.Qualifications.String())"
+              :server.badge_colour="props.Property.Qualifications.String() == `qual-only` ? 'primary' : 'secondary'"
+              icon_url="@/lib/icons/medium/badge-check.svg"
+            ></piko:partial>
+          </div>
+        </div>
+      </div>
+    </article>
+  </piko:a>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "strings"
+    "piko.sh/piko"
+    "github.com/politepixels/politepages-piko/piko_provider/pp"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/domain"
+    status_badge "nd-estates-website/partials/status_badge.pk"
+    qual_badge "nd-estates-website/partials/qual_badge.pk"
+  )
+
+  type Props struct {
+    Property dto.PropertyData `prop:"property"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+
+  // BuildCardSrcset generates srcset for property card images.
+  // Uses simplified widths: 400 for 1x, 800 for 2x density.
+  func BuildCardSrcset(img pp.Image) string {
+    var parts []string
+
+    if v, ok := img.Variants["w400"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 1x", v.URL))
+    }
+    if v, ok := img.Variants["w800"]; ok && v.IsReady() {
+      parts = append(parts, fmt.Sprintf("%s 2x", v.URL))
+    }
+
+    return strings.Join(parts, ", ")
+  }
+</script>
+
+<style>
+.property-card {
+    position: relative;
+    height: 100%;
+    border-radius: var(--g-radius-lg);
+    overflow: hidden;
+    background-color: white;
+    box-shadow: var(--g-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    .badges {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 1;
+        display: flex;
+        gap: 10px;
+    }
+    .property-thumbnail {
+        display: block;
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        object-position: center;
+        background-color: var(--g-color-sec-blue-5);
+        transition: var(--g-transition-base);
+    }
+    .property-info {
+        flex-grow: 1;
+        position: relative;
+        padding: 10px;
+        background-color: white;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        .property-figures {
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            .location-and-price {
+                .location {
+                    margin-bottom: 5px;
+                    color: var(--g-color-sec-blue-2);
+                    text-transform: uppercase;
+                    letter-spacing: .05em;
+                    font-size: .75rem;
+                    font-weight: 600;
+                    line-height: 1.2;
+                }
+                .price {
+                    font-weight: 600;
+                    font-size: 1.25rem;
+                    line-height: 1.4;
+                    color: var(--g-color-gray-1);
+                    .pcm {
+                        font-size: .75rem;
+                    }
+                }
+            }
+            .rooms {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                .room-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 1rem;
+                    line-height: 1.4;
+                    font-weight: 500;
+                    color: var(--g-color-gray-1);
+                    svg {
+                        color: var(--g-color-gray-2);
+                        width: 18px;
+                        height: 18px;
+                    }
+                }
+            }
+        }
+        .property-title {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            line-clamp: 3;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 400;
+            color: var(--g-color-gray-1);
+            line-height: 1.4;
+        }
+        .bottom-data {
+            flex-grow: 1;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            align-items: flex-end;
+            .ref-no {
+                font-size: .875rem;
+                color: var(--g-color-gray-3);
+                line-height: 1.4;
+            }
+            .qual-badge {
+                display: flex;
+                padding-top: 10px;
+            }
+        }
+    }
+    &:hover {
+        .property-thumbnail {
+            transform: scale(1.05);
+            filter: brightness(1.05);
+        }
+    }
+}
+</style>

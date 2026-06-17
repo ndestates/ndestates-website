@@ -1,0 +1,132 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+<!--        :server.back_link_data="BannerBackLink{Text: 'All services', Url: '/our-services'}"-->
+      <piko:partial
+        is="page_banner"
+        :server.is_blog_article="true"
+        server.supertitle="Article"
+        server.page_title="Embracing the AI Revolution: Small Steps, Big Impact"
+        server.img_url="@/lib/img/banners/articles/sample-article.jpg"
+        server.back_link_url="/articles"
+        server.back_link_text="Articles"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <div class="author-data">
+        <!--            <piko:img class="author-picture" src="" alt="Article author"></piko:img>-->
+        <piko:svg class="author-picture" src="@/lib/img/default-profile-avatar.svg"></piko:svg>
+        <span class="author-name">By <strong>Nick Dodsley</strong></span>
+      </div>
+      <section class="text-section">
+        <p>We advertise your property and conduct viewings on your behalf.</p>
+        <p>We also prepare a lease and condition report but thereafter you deal with the management of your property. Details of the service are listed here</p>
+        <ul>
+          <li>Rental Appraisal Visit.</li>
+          <li>Floor Plans, Aerial Plans, Google Street View (if available).</li>
+          <li>Comprehensive Advertising Strategy - your property will be advertised on, all our Social Media sites as well as our retail outlet. All suitable applicants registered on our database will be contacted.</li>
+          <li>Full written particulars are available via our website.</li>
+        </ul>
+
+        <h2 class="section-heading">Important information for Landlords</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto consectetur delectus esse eum exercitationem odit. Enim esse necessitatibus omnis rem rerum. Accusantium aperiam commodi dignissimos dolore earum esse expedita fugit in libero nobis obcaecati officia pariatur quam rem repellat rerum saepe, soluta. Aperiam assumenda eligendi id modi praesentium quam sint.</p>
+
+        <h3>Lorem ipsum dolor</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate ipsa reprehenderit tenetur? Aperiam, architecto asperiores aspernatur atque expedita harum magni molestias odit optio praesentium repellat sit soluta temporibus unde voluptatem?</p>
+
+        <h4>Lorem ipsum dolor</h4>
+        <ol>
+          <li>Floor Plans, Aerial Plans, Google Street View (if available).</li>
+          <li>Comprehensive Advertising Strategy - your property will be advertised on, all our Social Media sites as well as our retail outlet. All suitable applicants registered on our database will be contacted.</li>
+          <li>Full written particulars are available via our website.</li>
+        </ol>
+
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium architecto error fugiat hic, ipsam nam quos repellendus sit voluptas voluptatibus! Consequatur consequuntur facere facilis officia quos repellat voluptas. Earum, sequi.</p>
+
+        <blockquote>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam dicta doloremque earum eos quaerat tempore ullam vitae. Molestiae odio, voluptates?</p>
+        </blockquote>
+      </section>
+
+      <section class="suggestions-section">
+        <h2 class="section-title">Read next</h2>
+        <div class="cards">
+          <piko:partial is="blog_article_card" :server.article="state.Articles[0]"></piko:partial>
+          <piko:partial is="blog_article_card" :server.article="state.Articles[1]"></piko:partial>
+        </div>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    blog_article_card "nd-estates-website/partials/blog_article_card.pk"
+  )
+
+  type Response struct {
+    Articles []dto.Article
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    return Response{Articles: database.GetArticlesWithContext(ctx)}, piko.Metadata{
+      Title:      seo.BuildTitle("Sample Article"),
+      RobotsRule: "noindex, nofollow",
+      Language:   "en",
+    }, nil
+  }
+</script>
+
+<style>
+.author-data {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    .author-picture {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--g-radius-max);
+        border: 1px solid var(--g-color-sec-blue-3);
+        background-color: var(--g-color-sec-blue-5);
+    }
+    .author-name {
+        color: var(--g-color-gray-2);
+        strong {
+            font-weight: 600;
+        }
+    }
+}
+.suggestions-section {
+    margin-top: 50px;
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: 500 !important;
+    }
+    .cards {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        gap: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .author-info {
+        margin-bottom: 20px;
+    }
+    .suggestions-section {
+        margin-top: 40px;
+    }
+}
+</style>

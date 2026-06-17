@@ -1,0 +1,400 @@
+<template>
+  <div class="modal-wrapper" id="listingLightboxModal" p-ref="listingLightboxModal">
+    <div class="overlay"></div>
+    <div class="indicators">
+      <span class="count" id="lightboxCounter"></span>
+      <button class="close-btn" p-on:click="closeLightbox($event)"><piko:svg src="@/lib/icons/thick/x.svg"></piko:svg>
+      </button>
+    </div>
+    <div class="mobile-controls">
+      <button class="control-btn prev" p-on:click="mobilePrev($event)"><piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+      </button>
+      <button class="control-btn next" p-on:click="mobileNext($event)"><piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <button class="controls prev" p-on:click="prev($event)"><piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+      </button>
+      <div class="lightbox-items">
+        <div class="img-wrapper" p-for="img in props.Images" p-key="img.URL">
+          <img
+            :alt="img.Alt"
+            :src="img.URL"
+            :srcset="BuildLightboxSrcset(img)"
+            class="lightbox-img"
+            loading="lazy"
+            sizes="100vw"
+           />
+        </div>
+      </div>
+      <button class="controls next" p-on:click="next($event)"><piko:svg src="@/lib/icons/medium/arrow-narrow-right.svg"></piko:svg>
+      </button>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+package main
+
+import (
+	"fmt"
+	"github.com/politepixels/politepages-piko/piko_provider/pp"
+	"piko.sh/piko"
+	"strings"
+)
+
+type Props struct {
+	Images []pp.Image `prop:"images"`
+}
+
+func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+	return piko.NoResponse{}, piko.Metadata{}, nil
+}
+
+// BuildLightboxSrcset generates srcset for full-screen lightbox images.
+// Uses 1200w for medium screens, 1920w for large/retina screens.
+func BuildLightboxSrcset(img pp.Image) string {
+	var parts []string
+
+	if v, ok := img.Variants["w1200"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 1200w", v.URL))
+	}
+	if v, ok := img.Variants["w1920"]; ok && v.IsReady() {
+		parts = append(parts, fmt.Sprintf("%s 1920w", v.URL))
+	}
+
+	return strings.Join(parts, ", ")
+}
+</script>
+
+<script lang="ts">
+let slides: NodeListOf<Element>;
+let lightboxItems: HTMLElement | null;
+let countEl: HTMLElement | null;
+
+// Match the CSS breakpoint for mobile lightbox (1180px)
+function isMobileLightbox(): boolean {
+    return window.matchMedia('(max-width: 1180px)').matches;
+}
+
+function isLightboxOpen(): boolean {
+    return pk.refs.listingLightboxModal?.classList.contains('open') ?? false;
+}
+
+function updateCounter(index: number): void {
+    if (countEl && slides.length > 0) {
+        countEl.textContent = `${index + 1}/${slides.length}`;
+    }
+}
+
+function scrollToSlide(index: number): void {
+    if (!isMobileLightbox() || !lightboxItems || index < 0 || index >= slides.length) return;
+
+    const scrollPosition = index * lightboxItems.clientWidth;
+    lightboxItems.scrollTo({ left: scrollPosition, behavior: 'instant' });
+    updateCounter(index);
+}
+
+function scrollToActiveSlide(): void {
+    if (!isMobileLightbox() || !lightboxItems) return;
+
+    const activeSlide = document.querySelector('.img-wrapper.active');
+    if (activeSlide) {
+        const activeIndex = Array.from(slides).indexOf(activeSlide);
+        scrollToSlide(activeIndex);
+    }
+}
+
+export function prev(e?: Event): void {
+    const activeSlide = document.querySelector('.img-wrapper.active');
+    if (!activeSlide) return;
+    const activeSlideIndex = Array.from(slides).indexOf(activeSlide);
+    slides[activeSlideIndex].classList.remove("active");
+    const newIndex = activeSlideIndex - 1 < 0 ? slides.length - 1 : activeSlideIndex - 1;
+    slides[newIndex].classList.add("active");
+    updateCounter(newIndex);
+}
+
+export function next(e?: Event): void {
+    const activeSlide = document.querySelector('.img-wrapper.active');
+    if (!activeSlide) return;
+    const activeSlideIndex = Array.from(slides).indexOf(activeSlide);
+    slides[activeSlideIndex].classList.remove("active");
+    const newIndex = activeSlideIndex + 1 > slides.length - 1 ? 0 : activeSlideIndex + 1;
+    slides[newIndex].classList.add("active");
+    updateCounter(newIndex);
+}
+
+function getCurrentMobileIndex(): number {
+    if (!lightboxItems) return 0;
+    const scrollLeft = lightboxItems.scrollLeft;
+    const slideWidth = lightboxItems.clientWidth;
+    return Math.round(scrollLeft / slideWidth);
+}
+
+export function mobilePrev(e?: Event): void {
+    if (!lightboxItems || slides.length === 0) return;
+    const currentIndex = getCurrentMobileIndex();
+    const newIndex = currentIndex - 1 < 0 ? slides.length - 1 : currentIndex - 1;
+    scrollToSlide(newIndex);
+}
+
+export function mobileNext(e?: Event): void {
+    if (!lightboxItems || slides.length === 0) return;
+    const currentIndex = getCurrentMobileIndex();
+    const newIndex = currentIndex + 1 > slides.length - 1 ? 0 : currentIndex + 1;
+    scrollToSlide(newIndex);
+}
+
+export function closeLightbox(e?: Event): void {
+    pk.refs.listingLightboxModal.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+
+    // Clear active state from all slides
+    slides.forEach(slide => slide.classList.remove('active'));
+
+    // Reset scroll position for next open
+    if (lightboxItems) {
+        lightboxItems.scrollTo({ left: 0, behavior: 'instant' });
+    }
+}
+
+function handleKeydown(e: KeyboardEvent): void {
+    if (!isLightboxOpen()) return;
+
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prev();
+    } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        next();
+    } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+    }
+}
+
+pk.onConnected(() => {
+    slides = document.querySelectorAll(".img-wrapper");
+    lightboxItems = document.querySelector('.lightbox-items') as HTMLElement | null;
+    countEl = document.getElementById('lightboxCounter');
+
+    // Watch for lightbox opening to scroll to active slide
+    const modalObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'class') {
+                if (pk.refs.listingLightboxModal.classList.contains('open')) {
+                    // Small delay to ensure layout is complete before scrolling
+                    requestAnimationFrame(() => {
+                        scrollToActiveSlide();
+                    });
+                }
+            }
+        });
+    });
+    modalObserver.observe(pk.refs.listingLightboxModal, { attributes: true });
+
+    // Watch for scroll changes on mobile to update counter
+    if (lightboxItems) {
+        let scrollTimeout: number | null = null;
+        lightboxItems.addEventListener('scroll', () => {
+            if (!isMobileLightbox() || !lightboxItems) return;
+
+            // Debounce scroll events
+            if (scrollTimeout) cancelAnimationFrame(scrollTimeout);
+            scrollTimeout = requestAnimationFrame(() => {
+                const scrollLeft = lightboxItems!.scrollLeft;
+                const slideWidth = lightboxItems!.clientWidth;
+                const currentIndex = Math.round(scrollLeft / slideWidth);
+                updateCounter(currentIndex);
+            });
+        }, { passive: true });
+    }
+
+    document.addEventListener('keydown', handleKeydown);
+
+    pk.onCleanup(() => {
+        document.removeEventListener('keydown', handleKeydown);
+        modalObserver.disconnect();
+    });
+});
+</script>
+
+<style>
+button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+}
+.modal-wrapper {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+  z-index: 10;
+  transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+  &.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: all;
+  }
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .9);
+  }
+  .mobile-controls {
+    display: none;
+  }
+  .indicators {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    .count {
+      color: white;
+      background-color: #0008;
+      border-radius: var(--g-radius-sm);
+      padding: 5px;
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+    }
+    .close-btn {
+      color: white;
+      background-color: #0008;
+      border-radius: var(--g-radius-sm);
+      padding: 5px;
+      transition: background-color var(--g-transition-base);
+      &:hover {
+        background-color: rgba(255, 255, 255, .2);
+      }
+      svg {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+  .lightbox-body {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    padding: 0 5px;
+    gap: 5px;
+    z-index: 1;
+    .controls {
+      align-self: center;
+      color: white;
+      padding: 5px;
+      border-radius: var(--g-radius-sm);
+      transition: background-color var(--g-transition-base);
+      &:hover {
+        background-color: rgba(255, 255, 255, .2);
+      }
+      svg {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    .lightbox-items {
+      position: relative;
+      flex-grow: 1;
+      .img-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+        &.active {
+          opacity: 1;
+          visibility: visible;
+        }
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 1180px) {
+  .modal-wrapper {
+    padding: 0;
+    .overlay {
+      background-color: black;
+    }
+    .mobile-controls {
+      display: flex;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      .control-btn {
+        color: white;
+        background-color: #0008;
+        border-radius: var(--g-radius-sm);
+        padding: 5px;
+        transition: background-color var(--g-transition-base);
+        &:hover {
+          background-color: rgba(255, 255, 255, .2);
+        }
+        svg {
+          width: 40px;
+          height: 40px;
+        }
+      }
+    }
+    .lightbox-body {
+      padding: 0;
+      .controls {
+        display: none;
+      }
+      .lightbox-items {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        .img-wrapper {
+          scroll-snap-align: start;
+          position: unset;
+          opacity: 1;
+          visibility: visible;
+          flex: 1 0 100%;
+        }
+      }
+    }
+  }
+}
+</style>

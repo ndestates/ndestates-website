@@ -1,0 +1,121 @@
+<template>
+  <piko:partial is="layout" server.page_title="book a viewing page">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="Book a viewing"
+        server.img_url="@/lib/img/banners/contact.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section intro">
+        <p p-if="state.PropertyRef != ''">
+          Request a viewing for <strong>{{ state.PropertyTitle }}</strong> (Ref. {{ state.PropertyRef }}). Fill out the form below with your preferred viewing times and we'll be in touch to confirm.
+        </p>
+        <p p-if="state.PropertyRef == ''">
+          Interested in viewing a property? Fill out the form below with your details and preferred viewing times, and we'll be in touch to arrange a convenient time.
+        </p>
+        <p>If you have any urgent questions, please call us directly on <strong>01534 629009</strong>.</p>
+      </section>
+
+      <section class="form-section">
+        <form p-on:submit.prevent="action.email.Booking($form)" autocomplete="off" pk-no-track>
+          <piko:partial is="boxed_form">
+            <piko:partial
+              is="book_viewing_form"
+              :server.property_ref="state.PropertyRef"
+              :server.property_title="state.PropertyTitle"
+              :server.property_price="state.PropertyPrice"
+            ></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "context"
+    "fmt"
+    "piko.sh/piko"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    book_viewing_form "nd-estates-website/partials/forms/book_viewing_form.pk"
+  )
+
+  type Response struct {
+    PropertyRef   string
+    PropertyTitle string
+    PropertyPrice string
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    propertyRef := r.QueryParam("property")
+
+    var propertyRefNo, propertyTitle, propertyPrice string
+    if propertyRef != "" {
+      p, err := findPropertyByRefNo(r.Context(), propertyRef)
+      if err == nil {
+        propertyRefNo = p.PropertyRefNo.String()
+        propertyTitle = p.Title.String()
+        if price := p.PropertyPrice.Int(); price > 0 {
+          propertyPrice = fmt.Sprintf("%d", price)
+        }
+      }
+      // If property not found, we still show the form without prefill
+    }
+
+    title := seo.BuildTitle("Book a Viewing")
+    description := "Request a property viewing with ND Estates. Our team will contact you to arrange a convenient time to view your chosen property in Jersey."
+    canonicalURL := seo.BuildCanonicalURL("/book-a-viewing")
+
+    return Response{PropertyRef: propertyRefNo, PropertyTitle: propertyTitle, PropertyPrice: propertyPrice}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Book a Viewing - ND Estates"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+
+  func findPropertyByRefNo(ctx context.Context, refNo string) (dto.PropertyData, error) {
+    for _, p := range database.GetPropertiesWithContext(ctx) {
+      if p.MatchesPropertyRefNo(refNo) {
+        return p, nil
+      }
+    }
+    return dto.PropertyData{}, nil
+  }
+</script>
+
+<style>
+.intro {
+    font-size: 1.125rem;
+    margin-bottom: 50px;
+}
+.form-section {
+    margin-bottom: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+}
+</style>

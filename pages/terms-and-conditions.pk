@@ -1,0 +1,73 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="legal-page">
+      <section class="container-md">
+        <h1 class="page-title">Terms and Conditions</h1>
+        
+        <h2 class="page-heading">The use of this website is subject to the following terms of use:</h2>
+        <p>ND Holdings Limited t/a ND Estates, Nick Dodsley Estates and ND Luxury Living is based in St Helier, Jersey and deals on the Sales and Lettings of Real Estate in the Island of Jersey. ND Holdings Limited registered office is situated at First Floor, Tower House, Bellozanne Road, St Helier, and operates its head office from 8b Spectrum, Gloucester Street, St Helier, Jersey, JE2 3DB.</p>
+
+        <h2 class="page-heading">Links</h2>
+        <p>ND Holdings Limited is not responsible for the content of any other website, including any website through which you may have gained access to this website or to which you may gain access from this website. Links from this site to any other website are provided for your convenience only. You should always review the privacy statement applicable to the linked website in question. ND Holdings Limited does not accept any responsibility or liability in connection with any such websites or links whatsoever.</p>
+
+        <h2 class="page-heading">Virus Protection and Security</h2>
+        <p>You must take your own precautions regarding virus protection and security.</p>
+
+        <h2 class="page-heading">Copyright</h2>
+        <p>The copyright in the content, design, graphics, layout, visual images and downloadable material on this website is owned by ND Holdings Limited. No copying, distribution, modification, website scraping or other use of the content or materials on this website is permitted without the express written permission of ND Holdings Limited.</p>
+        <p>This website also contains material and code which is owned by or licensed to us. This material includes, but is not limited to, the design, layout, look, appearance and graphics. Reproduction is prohibited other than in accordance with the copyright notice, which forms part of these terms and conditions. All trademarks reproduced in this website that is not the property of, or licensed to, ND Holdings Limited are acknowledged on the website.</p>
+
+        <h2 class="page-heading">Jurisdiction</h2>
+        <p>All or any communications with this website shall be deemed to have taken place in Jersey, Channel Islands, irrespective of where the remote user may physically be located. This website is subject to the laws of Jersey, Channel Islands and the exclusive jurisdiction of the Jersey Courts</p>
+
+        <h2 class="page-heading">Website Content</h2>
+        <p>The content of the pages of this website is for your general information and use only. It is subject to change without notice and may not be relied upon as a statement of fact nor constituting any contract between the user and ND Holdings Limited.</p>
+        <p>This website uses cookies to monitor browsing preferences and details of this use are in our privacy policy.</p>
+        <p>Neither we nor any third parties provide any warranty or guarantee as to the accuracy, timeliness, performance, completeness or suitability of the information and materials found or offered on this website for any particular purpose. You acknowledge that such information and materials may contain inaccuracies or errors and we expressly exclude liability for any such inaccuracies or errors to the fullest extent permitted by law.</p>
+        <p>Your use of any information or materials on this website is entirely at your own risk, for which we shall not be liable. It shall be your own responsibility to ensure that any products, services or information available through this website meet your specific requirements.</p>
+        
+        <h2 class="page-heading">User Accounts</h2>
+        <p>Unauthorised use of this website may give rise to a claim for damages and/or be a criminal offence.</p>
+        <p>User accounts are monitored and unauthorised access attempts will be regarded as criminal activity and will be reported.</p>
+
+        <h2 class="page-heading">Business Terms and Conditions</h2>
+        <p>These terms and conditions relate solely to your use of this website. Our business terms and conditions are private and confidential to customers of our Company, namely Vendors and Landlords and these are supplied upon instruction in a property sale or letting.</p>
+
+        <h2 class="page-heading">Updates to these website terms</h2>
+        <ul>
+          <li>15th February 2020 - updated</li>
+          <li>04 July 2021 - updated</li>
+          <li>08 December 2021 - updated</li>
+          <li>16 March 2022</li>
+        </ul>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Terms and Conditions")
+    description := "ND Estates website terms and conditions. Read our terms of use for this website."
+    canonicalURL := seo.BuildCanonicalURL("/terms-and-conditions")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      Language:     "en",
+    }, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/legal-pages.css');
+</style>

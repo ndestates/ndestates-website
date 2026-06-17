@@ -1,0 +1,153 @@
+<template>
+  <div class="data-grid">
+    <div class="item">
+      <p class="item-title">Location</p>
+      <p>{{ domain.GetParish(props.Property.Parish.String()) }}</p>
+    </div>
+    <div class="item">
+      <p class="item-title">Qualification status</p>
+      <piko:partial
+        is="qual_badge"
+        :badge_text="domain.GetQualifications(props.Property.Qualifications.String())"
+        :server.badge_colour="props.Property.Qualifications.String() == `qual-only` ? 'primary' : 'secondary'"
+        icon_url="@/lib/icons/medium/badge-check.svg"
+      ></piko:partial>
+    </div>
+    <div class="item" p-if="props.Property.ListingType.String() == `sale`">
+      <p class="item-title">Chain free</p>
+      <p>{{ props.Property.ChainFree.Bool() ? 'Yes' : 'No' }}</p>
+    </div>
+    <div class="item">
+      <p class="item-title">Status</p>
+      <piko:partial
+        is="status_badge"
+        :server.badge_colour="domain.GetListingStatusColour(props.Property.PropertyStatus.String())"
+        :badge_text="domain.GetListingStatus(props.Property.PropertyStatus.String())"
+      ></piko:partial>
+    </div>
+    <div class="item">
+      <p class="item-title"><piko:svg src="@/lib/icons/medium/sofa.svg"></piko:svg>Receptions</p>
+      <p>{{ props.Property.RoomSetup.Data.Receptions.Int() }}</p>
+    </div>
+    <div class="item">
+      <p class="item-title"><piko:svg src="@/lib/icons/medium/bed.svg"></piko:svg>Bedrooms</p>
+      <p>{{ props.Property.RoomSetup.Data.Bedrooms.Int() }}</p>
+    </div>
+    <div class="item">
+      <p class="item-title"><piko:svg src="@/lib/icons/medium/bath.svg"></piko:svg>Bathrooms</p>
+      <p>{{ props.Property.RoomSetup.Data.Bathrooms.Int() }}</p>
+    </div>
+    <div class="item">
+      <p class="item-title"><piko:svg src="@/lib/icons/medium/car.svg"></piko:svg>Parking</p>
+      <p>{{ props.Property.RoomSetup.Data.Parking.Int() }}{{ props.Property.RoomSetup.Data.ParkingApproximate.Bool() ? " (approx)" : "" }}</p>
+    </div>
+    <div class="item" p-if="props.Property.ServiceCharge.Int() > 0">
+      <p class="item-title">Service charge</p>
+      <p>£{{ props.Property.ServiceCharge.Int() }} pcm</p>
+    </div>
+    <div class="item" p-if="props.Property.ParishRates.Int() > 0">
+      <p class="item-title">Parish rates</p>
+      <p>£{{ props.Property.ParishRates.Int() }} per annum</p>
+    </div>
+    <div class="item" p-if="props.Property.Deposit.Int() > 0">
+      <p class="item-title">Deposit <a class="deposit-link" href="https://www.mydepositsjersey.je/" target="_blank" rel="noopener">(MyDeposit)</a></p>
+      <p>£{{ props.Property.Deposit.Int() }}</p>
+    </div>
+    <div class="item" p-if="props.Property.LeaseTerm.String() != '' && props.Property.LeaseTerm.String() != `not-applicable`">
+      <p class="item-title">Lease term</p>
+      <p>{{ domain.GetLeaseTerm(props.Property.LeaseTerm.String()) }}</p>
+    </div>
+    <div class="item" p-if="props.Property.ListingType.String() == `rent` && props.Property.PetPolicy.String() != `` && props.Property.PetPolicy.String() != `not-applicable`">
+      <p class="item-title">Pet policy</p>
+      <p>{{ domain.GetPetPolicy(props.Property.PetPolicy.String()) }}</p>
+    </div>
+    <div class="item" p-if="props.Property.ListingType.String() == `sale` && props.Property.Tenure.String() != `` && props.Property.Tenure.String() != `not-applicable`">
+      <p class="item-title">Tenure</p>
+      <p>{{ domain.GetTenure(props.Property.Tenure.String()) }}</p>
+    </div>
+    <div class="item" p-if="props.Property.HasPrimarySchoolCatchment()">
+      <p class="item-title">Primary school</p>
+      <p>{{ props.Property.GetPrimarySchoolCatchment().NameString() }}</p>
+    </div>
+    <div class="item" p-if="props.Property.HasSecondarySchoolCatchment()">
+      <p class="item-title">Secondary school</p>
+      <p>{{ props.Property.GetSecondarySchoolCatchment().NameString() }}</p>
+    </div>
+    <div class="item" p-if="props.Property.WhatThreeWords.String() != ''">
+      <p class="item-title">what3words</p>
+      <p>
+        <a :href="'https://what3words.com/' + domain.ExtractWhat3Words(props.Property.WhatThreeWords.String())" target="_blank" rel="noopener">
+          {{ domain.ExtractWhat3Words(props.Property.WhatThreeWords.String()) }}
+        </a>
+      </p>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/domain"
+    qual_badge "nd-estates-website/partials/qual_badge.pk"
+    status_badge "nd-estates-website/partials/status_badge.pk"
+  )
+
+  type Props struct {
+    Property dto.PropertyData `prop:"property"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--g-color-gray-4);
+    margin-top: 40px;
+    .item {
+        padding: 15px 5px 15px 0;
+        border-bottom: 1px solid var(--g-color-gray-4);
+        &.span-2 {
+            grid-column: span 2;
+        }
+        .item-title {
+            color: var(--g-color-gray-1);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            svg {
+                width: 20px;
+                height: 20px;
+                color: var(--g-color-gray-3);
+            }
+        }
+        .deposit-link {
+            font-size: 0.65em;
+            font-weight: 400;
+            margin-top: 6px;
+            color: var(--g-color-gray-3);
+            text-decoration: none;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+        p {
+            line-height: 1.3;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .data-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>

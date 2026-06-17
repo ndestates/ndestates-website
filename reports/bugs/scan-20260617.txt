@@ -1,0 +1,26 @@
+bug-hunter-scan root=/home/nickd/projects/ndestates-website
+timestamp=2026-06-17T160224Z
+
+=== Markers ===
+TODO/FIXME/HACK: 0
+dd/dump die: 0
+console debug: 0
+
+=== Security signals (triage only — use security-audit-agent for full review) ===
+raw SQL concat: 0
+eval/exec: 0
+hardcoded secret pattern: 0
+
+=== Error handling ===
+empty catch: 0
+suppress errors @: 0
+
+=== Laravel hints (if present) ===
+
+=== Tests ===
+test_files: 0 (no tests/ directory)
+
+=== Config ===
+.env.example: MISSING
+
+Scan complete. Deep review required — static grep produces false positives.

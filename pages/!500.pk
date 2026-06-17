@@ -1,0 +1,35 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="container-md">
+      <piko:partial is="not_found_view"></piko:partial>
+    <div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    not_found_view "nd-estates-website/partials/not_found_view.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Page not found")
+    description := "The page you are looking for has been deleted or removed."
+    canonicalURL := seo.BuildCanonicalURL("/not-found")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      Language:     "en",
+    }, nil
+  }
+</script>
+
+<style>
+
+</style>

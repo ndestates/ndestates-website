@@ -1,0 +1,101 @@
+{
+  "session_id": "019ed647-8494-70a2-961f-35ff315a70a6",
+  "project_path": "/home/nickd/projects/ndestates-website",
+  "model_id": "grok-composer-2.5-fast",
+  "model_label": "Grok Composer 2.5 Fast (Grok Build IDE)",
+  "turn_count": 3,
+  "context_tokens": 74872,
+  "turn_delta": 24261,
+  "session_total_growth": 74872,
+  "status": "warning",
+  "warnings": [
+    "Last turn added +24,261 tokens (\u226515,000). Review large reads or verbose output."
+  ],
+  "last_user_preview": "",
+  "synced_at": "2026-06-17T16:02:57.615596+00:00",
+  "session_cost_usd": 0.689,
+  "last_turn_cost_usd": 0.2484,
+  "cost_per_turn_avg_usd": 0.2297,
+  "cache_savings_usd": 0.1639,
+  "cost_is_estimate": true,
+  "pricing_note": "Estimate for Grok Build interactive agent tier. Use grok-build-0.1 for official xAI-only API billing.",
+  "turns": [
+    {
+      "turn_index": 1,
+      "turn_start_ms": 1781711502501,
+      "context_tokens": 46534,
+      "turn_delta": 46534,
+      "user_preview": "/chain /read-codebase for ndestates-website and /cache-efficient"
+    },
+    {
+      "turn_index": 2,
+      "turn_start_ms": 1781712061510,
+      "context_tokens": 50611,
+      "turn_delta": 4077,
+      "user_preview": ""
+    },
+    {
+      "turn_index": 3,
+      "turn_start_ms": 1781712138653,
+      "context_tokens": 74872,
+      "turn_delta": 24261,
+      "user_preview": ""
+    }
+  ],
+  "cost": {
+    "model_id": "grok-composer-2.5-fast",
+    "label": "Grok Composer 2.5 Fast (Grok Build IDE)",
+    "currency": "USD",
+    "turn_count": 3,
+    "session_cost_usd": 0.689,
+    "last_turn_cost_usd": 0.2484,
+    "cache_savings_usd": 0.1639,
+    "cost_per_turn_avg_usd": 0.2297,
+    "is_estimate": true,
+    "pricing_note": "Estimate for Grok Build interactive agent tier. Use grok-build-0.1 for official xAI-only API billing.",
+    "turn_costs": [
+      {
+        "turn_index": 1,
+        "model_id": "grok-composer-2.5-fast",
+        "context_tokens": 46534,
+        "turn_delta": 46534,
+        "estimated_input_tokens": 46534,
+        "estimated_cached_input": 0,
+        "estimated_output_tokens": 13960,
+        "input_cost_usd": 0.139602,
+        "output_cost_usd": 0.2094,
+        "turn_cost_usd": 0.349002,
+        "cache_savings_usd": 0.0,
+        "is_estimate": true
+      },
+      {
+        "turn_index": 2,
+        "model_id": "grok-composer-2.5-fast",
+        "context_tokens": 50611,
+        "turn_delta": 4077,
+        "estimated_input_tokens": 50611,
+        "estimated_cached_input": 34900,
+        "estimated_output_tokens": 1223,
+        "input_cost_usd": 0.073308,
+        "output_cost_usd": 0.018345,
+        "turn_cost_usd": 0.091653,
+        "cache_savings_usd": 0.078525,
+        "is_estimate": true
+      },
+      {
+        "turn_index": 3,
+        "model_id": "grok-composer-2.5-fast",
+        "context_tokens": 74872,
+        "turn_delta": 24261,
+        "estimated_input_tokens": 74872,
+        "estimated_cached_input": 37958,
+        "estimated_output_tokens": 7278,
+        "input_cost_usd": 0.139211,
+        "output_cost_usd": 0.10917,
+        "turn_cost_usd": 0.248381,
+        "cache_savings_usd": 0.085405,
+        "is_estimate": true
+      }
+    ]
+  }
+}

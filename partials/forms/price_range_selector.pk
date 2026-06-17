@@ -1,0 +1,77 @@
+<template>
+  <div class="input-group persistent price-range">
+    <div class="input-container">
+      <label p-if="!props.ExcludeTitle" for="price_min">Price range</label>
+      <select name="price_min" id="price_min" p-if="props.TransactionType == 'rent'">
+        <option value="">Min</option>
+        <option value="750" :selected="props.SelectedMin == '750'">£750</option>
+        <option value="1000" :selected="props.SelectedMin == '1000'">£1,000</option>
+        <option value="1500" :selected="props.SelectedMin == '1500'">£1,500</option>
+        <option value="2000" :selected="props.SelectedMin == '2000'">£2,000</option>
+        <option value="2500" :selected="props.SelectedMin == '2500'">£2,500</option>
+        <option value="3000" :selected="props.SelectedMin == '3000'">£3,000</option>
+      </select>
+      <select name="price_min" id="price_min" p-else>
+        <option value="">Min</option>
+        <option value="200k" :selected="props.SelectedMin == '200k'">£200k</option>
+        <option value="400k" :selected="props.SelectedMin == '400k'">£400k</option>
+        <option value="600k" :selected="props.SelectedMin == '600k'">£600k</option>
+        <option value="800k" :selected="props.SelectedMin == '800k'">£800k</option>
+        <option value="1m" :selected="props.SelectedMin == '1m'">£1M</option>
+        <option value="2m" :selected="props.SelectedMin == '2m'">£2M+</option>
+      </select>
+    </div>
+    <span class="to">to</span>
+    <div class="input-container">
+      <select name="price_max" id="price_max" p-if="props.TransactionType == 'rent'">
+        <option value="">Max</option>
+        <option value="750" :selected="props.SelectedMax == '750'">£750</option>
+        <option value="1000" :selected="props.SelectedMax == '1000'">£1,000</option>
+        <option value="1500" :selected="props.SelectedMax == '1500'">£1,500</option>
+        <option value="2000" :selected="props.SelectedMax == '2000'">£2,000</option>
+        <option value="2500" :selected="props.SelectedMax == '2500'">£2,500</option>
+        <option value="3000" :selected="props.SelectedMax == '3000'">£3,000</option>
+      </select>
+      <select name="price_max" id="price_max" p-else>
+        <option value="">Max</option>
+        <option value="200k" :selected="props.SelectedMax == '200k'">£200k</option>
+        <option value="400k" :selected="props.SelectedMax == '400k'">£400k</option>
+        <option value="600k" :selected="props.SelectedMax == '600k'">£600k</option>
+        <option value="800k" :selected="props.SelectedMax == '800k'">£800k</option>
+        <option value="1m" :selected="props.SelectedMax == '1m'">£1M</option>
+        <option value="2m" :selected="props.SelectedMax == '2m'">£2M+</option>
+      </select>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    ExcludeTitle    bool   `prop:"exclude_title"`
+    SelectedMin     string `prop:"selected_min"`
+    SelectedMax     string `prop:"selected_max"`
+    TransactionType string `prop:"transaction_type"` // "sale" or "rent"
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.price-range {
+    .to {
+        flex: unset;
+        margin-bottom: 10px;
+    }
+}
+</style>

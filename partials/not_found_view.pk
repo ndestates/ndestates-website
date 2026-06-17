@@ -1,0 +1,32 @@
+<template>
+  <section class="not-found">
+    <h1 class="title">Page not found</h1>
+    <p class="desc">The page you are looking for has been deleted or moved.</p>
+    <p><piko:a href="/">Back to the homepage</piko:a></p>
+  </section>
+</template>
+
+<style>
+.not-found {
+  height: 100%;
+  margin: 20px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--g-color-gray-4);
+  border-bottom: 1px solid var(--g-color-gray-4);
+  .title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 1.25rem;
+    margin-bottom: 1em;
+  }
+  a {
+    color: var(--g-color-prim-blue-3);
+    transition: .2s;
+    &:hover {
+      color: var(--g-color-prim-blue-4);
+    }
+  }
+}
+</style>

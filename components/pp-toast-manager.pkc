@@ -1,0 +1,45 @@
+<template name="pp-toast-manager">
+  <slot></slot>
+</template>
+
+<script lang="ts">
+    const handleShowToast = (event) => {
+        console.log('Hello Toast!', event)
+        const { message, variant, duration, dismissible } = event.detail || {};
+
+        const toastElement = document.createElement('pp-toast');
+
+        if (message) toastElement.setAttribute('message', message);
+        if (variant) toastElement.setAttribute('variant', variant);
+        if (duration != null) toastElement.setAttribute('duration', String(duration));
+        if (dismissible != null) toastElement.setAttribute('dismissible', String(dismissible));
+
+        this.appendChild(toastElement);
+    };
+
+    pkc.onConnected(() => {
+        document.addEventListener('pk-show-toast', handleShowToast);
+    });
+
+    pkc.onDisconnected(() => {
+        document.removeEventListener('pk-show-toast', handleShowToast);
+    });
+</script>
+
+<style>
+    :host {
+        position: fixed;
+        bottom: var(--g-spacing-md, 1rem);
+        right: var(--g-spacing-md, 1rem);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--g-spacing-sm, 0.75rem);
+        pointer-events: none;
+    }
+
+    ::slotted(pp-toast), * {
+        pointer-events: auto;
+    }
+</style>

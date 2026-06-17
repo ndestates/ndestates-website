@@ -1,0 +1,227 @@
+<template>
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="main">
+<!--        Socials -->
+        <div class="credentials">
+          <piko:svg src="@/lib/img/logos/stacked-white.svg" alt="ND Estates logo" title="ND Estates" class="nde-logo"></piko:svg>
+          <p class="tagline">The bigger picture on Jersey&nbsp;property</p>
+          <div class="socials">
+            <a href="https://www.facebook.com/NDEstates" target="_blank">
+              <piko:svg src="@/lib/icons/socials/facebook.svg" alt="Facebook icon" title="Facebook" class="social-icon"></piko:svg>
+            </a>
+            <a href="https://www.youtube.com/c/Ndestates" target="_blank">
+              <piko:svg src="@/lib/icons/socials/youtube.svg" alt="YouTube icon" title="YouTube" class="social-icon"></piko:svg>
+            </a>
+            <a href="https://instagram.com/ndestatesjersey" target="_blank">
+              <piko:svg src="@/lib/icons/socials/instagram.svg" alt="Instagram icon" title="Instagram" class="social-icon"></piko:svg>
+            </a>
+            <a href="https://twitter.com/ndestates" target="_blank">
+              <piko:svg src="@/lib/icons/socials/twitter.svg" alt="Twitter icon" title="Twitter" class="social-icon"></piko:svg>
+            </a>
+          </div>
+        </div>
+<!--        Website links -->
+        <div class="col">
+          <p class="col-title">Properties</p>
+          <ul class="links">
+            <li><piko:a href="/properties/for-sale">For sale</piko:a></li>
+            <li><piko:a href="/properties/for-rent">For rent</piko:a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="col-title">Services</p>
+          <ul class="links">
+            <li><piko:a href="/services/sales">Sales</piko:a></li>
+            <li><piko:a href="/services/lettings-management">Lettings & management</piko:a></li>
+            <li><piko:a href="/services/valuation">Valuation</piko:a></li>
+            <li><piko:a href="/services/letting-only">Letting only</piko:a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="col-title">Legal</p>
+          <ul class="links">
+            <li><piko:a href="/privacy-policy">Privacy policy</piko:a></li>
+            <li><piko:a href="/terms-and-conditions">Terms & conditions</piko:a></li>
+            <li><piko:a href="/complaints">Complaints</piko:a></li>
+            <li><piko:a href="/unacceptable-actions-policy">Unacceptable Actions policy</piko:a></li>
+          </ul>
+        </div>
+<!--        Quality marks -->
+        <div class="qual-marks">
+          <a href="https://www.jeaa.je/" target="_blank">
+            <piko:img src="@/lib/img/quality-marks/jeaa.png" alt="JEAA logo" />
+          </a>
+          <a href="https://www.propertymark.co.uk/" target="_blank">
+            <piko:img src="@/lib/img/quality-marks/arla.png" alt="ARLA logo" />
+          </a>
+          <a href="https://www.propertymark.co.uk/" target="_blank">
+            <piko:img src="@/lib/img/quality-marks/naea.png" alt="NAEA logo" />
+          </a>
+          <a href="https://www.tpos.co.uk/" target="_blank">
+            <piko:img src="@/lib/img/quality-marks/property-ombudsman.png" alt="The Property Ombudsman logo" />
+          </a>
+        </div>
+      </div>
+
+      <div class="credits">
+        <p>© {{ state.CurrentYear }} ND Estates. All Rights Reserved.</p>
+        <div class="pp-cred">
+          Designed & powered by
+          <a href="https://politepixels.io" target="_blank">
+            <piko:svg src="@/lib/img/pp-logo.svg" alt="PolitePixels logo" title="PolitePixels" class="logo"></piko:svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style>
+.site-footer {
+    background-color: var(--g-color-prim-blue-1);
+    color: white;
+    padding: 30px 20px;
+    a {
+        display: contents;
+        transition: .2s;
+        color: white;
+    }
+    .footer-container {
+        max-width: 1180px;
+        margin: 0 auto;
+        .main {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px 20px;
+            .credentials {
+                .nde-logo {
+                    height: 60px;
+                    display: block;
+                }
+                .tagline {
+                    font-size: .875rem;
+                    color: var(--g-color-prim-blue-5);
+                    line-height: 1.4;
+                    max-width: 170px;
+                    margin: 15px 0 30px;
+                }
+                .socials {
+                    display: flex;
+                    gap: 20px;
+                    a:hover {
+                        color: var(--g-color-sec-blue-4);
+                    }
+                }
+            }
+            .col {
+                .col-title {
+                    color: var(--g-color-sec-blue-3);
+                    font-size: .875rem;
+                    line-height: 1.4;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 15px;
+                }
+                .links {
+                    list-style: none;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    a {
+                        color: inherit;
+                        transition: .2s;
+                        &:hover {
+                            color: var(--g-color-sec-blue-4);
+                        }
+                    }
+                }
+            }
+            .qual-marks {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                img {
+                    width: 110px;
+                }
+            }
+        }
+        .credits {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            color: var(--g-color-prim-blue-5);
+            border-top: 1px solid var(--g-color-prim-blue-2);
+            padding-top: 30px;
+            margin-top: 30px;
+            font-size: .875rem;
+            line-height: 1.6;
+            .pp-cred {
+                display: flex;
+                align-items: flex-end;
+                gap: 10px;
+                a {
+                    display: contents;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .site-footer {
+        .footer-container {
+            .main {
+                .qual-marks {
+                    flex-direction: row;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .site-footer {
+        padding: 40px 15px;
+        .footer-container {
+            .main {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                .credentials {
+                    grid-column: 1 / span 2;
+                }
+                .qual-marks {
+                    flex-direction: column;
+                }
+            }
+            .credits {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    }
+}
+</style>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "time"
+  )
+
+  type Response struct {
+    CurrentYear int
+  }
+
+  func Render(r *piko.RequestData, props piko.NoProps) (Response, piko.Metadata, error) {
+    return Response{
+      CurrentYear: time.Now().Year(),
+    }, piko.Metadata{}, nil
+  }
+</script>

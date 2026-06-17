@@ -1,0 +1,63 @@
+<template>
+  <div class="promo-card">
+    <piko:img class="promo-card-img" src="@/lib/img/promo-card.jpg"></piko:img>
+    <div class="promo-card-content">
+      <p class="title">Looking to sell or let?</p>
+      <p class="body-text">Get in touch with us and we would be happy to assist you.</p>
+      <div class="actions">
+        <piko:a href="/services/valuation">
+          <button class="btn primary">Get a valuation</button>
+        </piko:a>
+        <piko:a href="/contact">
+          <button class="btn secondary">Contact us</button>
+        </piko:a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+.promo-card {
+    background-color: white;
+    box-shadow: var(--g-shadow-sm);
+    border-radius: var(--g-radius-lg);
+    overflow: hidden;
+    img.promo-card-img {
+        background-color: var(--g-color-sec-blue-6);
+        display: block;
+        height: 100px;
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    .promo-card-content {
+        padding: 10px;
+        .title {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .body-text {
+            font-size: .875rem;
+            color: var(--g-color-gray-3);
+            line-height: 1.4;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            a {
+                flex: 1;
+                .btn {
+                    width: 100%;
+                    padding: 5px 14px;
+                    border-width: 1px;
+                    font-weight: 400;
+                    font-size: .875rem;
+                }
+            }
+        }
+    }
+}
+</style>

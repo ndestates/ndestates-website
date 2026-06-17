@@ -1,0 +1,162 @@
+<template>
+  <section class="hero-section">
+    <div class="hero-banner">
+      <piko:img class="hero-banner-img" src="@/lib/img/banners/homepage-hero.jpg"></piko:img>
+      <div class="container-lg hero-banner-text">
+        <h1 class="headline">The <strong>bigger picture</strong><br />on Jersey property</h1>
+        <p class="intro">We specialise in sales, lettings and management of residential properties.</p>
+      </div>
+    </div>
+    <div class="container-lg">
+      <div class="quick-search">
+        <form p-on:submit="handleQuickSearchSubmit($event)" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.submit_button_text="Search properties"
+            server.submit_button_icon_url="@/lib/icons/medium/search.svg"
+          >
+            <piko:partial is="quick_search"></piko:partial>
+          </piko:partial>
+        </form>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script type="application/javascript">
+function handleQuickSearchSubmit(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    // Determine transaction type from the text-toggle (check which button has 'active' class)
+    const activeToggle = form.querySelector('.text-toggle .option.active');
+    const transactionType = activeToggle?.textContent?.toLowerCase().trim() || 'sale';
+
+    // Build query params
+    const params = {};
+
+    // Parish
+    const parish = formData.get('parish');
+    if (parish) params.parish = parish;
+
+    // Price range
+    const priceMin = formData.get('price_min');
+    if (priceMin) params.price_min = priceMin;
+
+    const priceMax = formData.get('price_max');
+    if (priceMax) params.price_max = priceMax;
+
+    // Rooms
+    const bedrooms = formData.get('bedrooms');
+    if (bedrooms && bedrooms !== '0') params.bedrooms = bedrooms;
+
+    const bathrooms = formData.get('bathrooms');
+    if (bathrooms && bathrooms !== '0') params.bathrooms = bathrooms;
+
+    const parking = formData.get('parking');
+    if (parking && parking !== '0') params.parking = parking;
+
+    // Build URL
+    const targetPath = transactionType === 'rent' ? '/properties/for-rent' : '/properties/for-sale';
+    const queryString = new URLSearchParams(params).toString();
+    const url = queryString ? `${targetPath}?${queryString}` : targetPath;
+
+    // Navigate using soft navigation
+    piko.nav.navigateTo(url);
+}
+</script>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+	  boxed_form "nd-estates-website/partials/boxed_form.pk"
+	  quick_search "nd-estates-website/partials/forms/quick_search.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.hero-section {
+    --form-offset: 90px;
+    margin-top: -20px;
+    padding-bottom: 30px;
+    .hero-banner {
+        position: relative;
+        padding: 80px 0 calc(var(--form-offset) + 50px);
+        background-color: var(--g-color-prim-blue-2);
+        text-align: center;
+        border-radius: 0 0 var(--g-radius-lg) var(--g-radius-lg);
+        overflow: hidden;
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(to bottom, rgba(1, 35, 70, .7), rgba(1, 35, 70, .5) 60%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-banner-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            opacity: .5;
+            filter: blur(1px);
+        }
+        .hero-banner-text {
+            position: relative;
+            z-index: 1;
+            .headline {
+                color: white;
+                font-size: 3.75rem;
+                font-weight: 400;
+                line-height: 1.2;
+                margin-bottom: 20px;
+                text-shadow: var(--g-shadow-text-on-prim);
+                strong {
+                    font-weight: 700;
+                }
+            }
+            .intro {
+                color: var(--g-color-gray-6);
+                font-size: 1.25rem;
+                text-shadow: var(--g-shadow-text-on-prim);
+            }
+        }
+    }
+    .quick-search {
+        position: relative;
+        z-index: 1;
+        margin-top: calc(var(--form-offset) * -1);
+        border-radius: var(--g-radius-lg);
+        box-shadow: var(--g-shadow-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        margin-top: 0;
+        padding-bottom: 20px;
+        .hero-banner {
+            padding-top: 40px;
+            .hero-banner-text {
+                .headline {
+                    font-size: 2.5rem;
+                }
+            }
+        }
+    }
+}
+</style>

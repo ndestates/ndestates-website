@@ -1,0 +1,174 @@
+/* Body scroll lock */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Containers */
+[class*="container-"] {
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.container-lg {
+    max-width: 1220px;
+}
+.container-md {
+    max-width: 820px;
+}
+
+@media screen and (max-width: 768px) {
+    [class*="container-"] {
+        padding: 0 15px;
+    }
+}
+
+/* Banners */
+.banner {
+    border: 1px solid;
+    padding: 10px 15px;
+    border-radius: var(--g-radius-sm);
+    line-height: 1.5;
+    &.info {
+        color: var(--g-color-sec-blue-1);
+        border-color: var(--g-color-sec-blue-3);
+        background-color: var(--g-color-sec-blue-6);
+        a {
+            color: var(--g-color-sec-blue-2);
+        }
+    }
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        transition: color var(--g-transition-base);
+        &:hover {
+            color: inherit;
+        }
+    }
+    strong {
+        font-weight: 600;
+    }
+}
+
+/* Page layouts */
+.text-section {
+    h1, h2, h3, h4, h5, h6 {
+        margin: 1.25em 0 .5em;
+    }
+    h3 {
+        font-size: 1.125rem;
+    }
+    h4 {
+        font-weight: 500 !important;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .section-heading {
+        font-size: 1.5rem;
+    }
+    p:not(:last-child), ul:not(:last-child), ol:not(:last-child) {
+        margin-bottom: 1em;
+    }
+    a:not(:has(.btn)) {
+        color: var(--g-color-prim-blue-3);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 500;
+        &:hover {
+            color: var(--g-color-prim-blue-2);
+        }
+    }
+    blockquote {
+        padding-left: 1em;
+        border-left: 2px solid var(--g-color-gray-4);
+        font-style: italic;
+    }
+}
+
+/* Buttons */
+.btn {
+    --icon-size: 24px;
+    --padding-x: 18px;
+    --padding-y: 6px;
+    --gap: 10px;
+
+    border-radius: var(--g-radius-max);
+    padding: var(--padding-y) var(--padding-x);
+    transition: background-color var(--g-transition-base), color var(--g-transition-base), border-color var(--g-transition-base), transform var(--g-transition-base);
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap);
+    line-height: 1.5;
+    text-wrap: nowrap;
+    cursor: pointer;
+    svg {
+        width: var(--icon-size);
+        height: var(--icon-size);
+    }
+    &:active {
+        transform: translateY(2px);
+    }
+    &.sm {
+        --icon-size: 20px;
+        --padding-x: 16px;
+        --padding-y: 4px;
+        --gap: 5px;
+    }
+    &.primary {
+        background-color: var(--g-color-prim-blue-2);
+        color: white;
+        border: 2px solid var(--g-color-prim-blue-2);
+        &:hover {
+            background-color: var(--g-color-prim-blue-3);
+            border-color: var(--g-color-prim-blue-3);
+        }
+    }
+    &.secondary {
+        background-color: var(--g-color-bg);
+        color: var(--g-color-prim-blue-2);
+        border: 2px solid var(--g-color-sec-blue-3);
+        &:hover {
+            background-color: var(--g-color-sec-blue-6);
+            border-color: var(--g-color-sec-blue-2);
+        }
+    }
+    &.tertiary {
+        background-color: var(--g-color-bg);
+        color: var(--g-color-prim-blue-2);
+        border: 1px solid var(--g-color-prim-blue-6);
+        padding: calc(var(--padding-y) + 1px) calc(var(--padding-x) + 1px);
+        box-shadow: var(--g-shadow-sm);
+        &:hover {
+            background-color: var(--g-color-prim-blue-6);
+        }
+    }
+    &.quaternary {
+        background-color: var(--g-color-bg);
+        color: var(--g-color-prim-blue-2);
+        border: 1px solid var(--g-color-prim-blue-2);
+        padding: calc(var(--padding-y) + 1px) calc(var(--padding-x) + 1px);
+        &:hover {
+            background-color: var(--g-color-prim-blue-6);
+        }
+    }
+    &.prim-transparent {
+        background-color: rgba(1, 35, 70, .1);
+        color: var(--g-color-prim-blue-2);
+        border: 1px solid var(--g-color-prim-blue-2);
+        &:hover {
+            background-color: var(--g-color-prim-blue-2);
+            color: white;
+        }
+    }
+    &.sec-transparent {
+        background-color: rgba(78, 179, 209, .1);
+        color: white;
+        border: 1px solid var(--g-color-sec-blue-3);
+        &:hover {
+            background-color: rgba(78, 179, 209, .2);
+        }
+    }
+}

@@ -1,0 +1,96 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+<!--        :server.back_link_data="BannerBackLink{Text: 'All services', Url: '/our-services'}"-->
+      <piko:partial
+        is="page_banner"
+        server.supertitle="Our services"
+        server.page_title="Letting only"
+        server.img_url="@/lib/img/banners/letting-only.jpg"
+        server.back_link_url="/our-services"
+        server.back_link_text="All services"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section">
+        <p>We advertise your property and conduct viewings on your behalf.</p>
+        <p>We also prepare a lease and condition report but thereafter you deal with the management of your property. Details of the service are listed here</p>
+        <ul>
+          <li>Rental Appraisal Visit.</li>
+          <li>Floor Plans, Aerial Plans, Google Street View (if available).</li>
+          <li>Comprehensive Advertising Strategy - your property will be advertised on, all our Social Media sites as well as our retail outlet. All suitable applicants registered on our database will be contacted.</li>
+          <li>Full written particulars are available via our website.</li>
+          <li>Suitable applicants wishing to view your property can do so 6 days a week.</li>
+          <li>**Credit reference checks together with personal and work references will be obtained for tenants.</li>
+          <li>Preparation of the lease (in duplicate) for signature by the landlord and tenant, upon successful letting of the property. </li>
+          <li>Preparation of Inventory and Condition Report* (including Photographic Schedule) *(if required by Landlord) an additional fee will be required for us to conduct this.</li>
+          <li>Assisting the Landlord where requested with registration for the tenant’s deposit to be transferred via the Landlord’s nominated bank account to the Jersey MyDeposit scheme. Landlords are legally responsible for ensuring the deposit is paid into the scheme. Fees are payable to the MyDeposit scheme.</li>
+          <li>Assisting the tenant with details to enable initial rental payment to be transferred to the Landlord’s nominated bank account.</li>
+          <li>Checking tenants into the Property at the commencement of the lease or licence.</li>
+          <li>All viewings and the handover of the property are conducted by employees of ND Estates unless specifically requested otherwise by the Landlord.</li>
+          <li>Letting fees are negotiable. The letting fee is payable in one sum at the beginning of the term of the lease.</li>
+          <li>An annual lease renewal fee will become payable on any renewal of the lease.</li>
+        </ul>
+      </section>
+
+      <section class="valuation-form-section">
+        <form p-on:submit.prevent="action.email.Valuation($form)" autocomplete="off" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.form_title="Letting only valuation"
+            server.form_intro_text="Please fill out this form to get a free letting valuation for your property."
+          >
+            <piko:partial is="property_valuation" server.default_valuation_type="letting-only"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    property_valuation "nd-estates-website/partials/forms/property_valuation.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Letting Only Service")
+    description := "Letting only service from ND Estates. We advertise your property and conduct viewings, while you manage the tenancy yourself."
+    canonicalURL := seo.BuildCanonicalURL("/services/letting-only")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Letting Only Service"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.valuation-form-section {
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .valuation-form-section {
+        margin-top: 30px;
+    }
+}
+</style>

@@ -1,0 +1,77 @@
+<template>
+  <piko:partial is="layout" server.page_title="register">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="Register for new listing updates"
+        server.img_url="@/lib/img/banners/contact.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section intro">
+        <p>Be the first to see new properties on the market, and get listing updates straight to your inbox, by filling out the form below.</p>
+      </section>
+
+      <section class="form-section">
+        <form p-on:submit.prevent="" autocomplete="off" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.form_title="Subscribe to email alerts"
+            server.form_intro_text="You will receive the latest property offers within your selected price range."
+          >
+            <piko:partial is="alert_subscription_form"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    alert_subscription_form "nd-estates-website/partials/forms/alert_subscription_form.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Register for listing updates")
+    description := "Be the first to see new properties on the market, and get listing updates straight to your inbox, by filling out the form below."
+    canonicalURL := seo.BuildCanonicalURL("/register")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Register for ND Estates listing updates"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.intro {
+    font-size: 1.125rem;
+    margin-bottom: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+}
+</style>

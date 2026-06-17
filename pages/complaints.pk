@@ -1,0 +1,74 @@
+<template>
+  <piko:partial is="layout" server.page_title="services index page">
+    <div class="legal-page">
+      <section class="container-md">
+        <h1 class="page-title">Complaints</h1>
+
+        <h2 class="page-heading">Complaints procedure</h2>
+        <p>If you’re not completely happy with our service please do not hesitate to contact us. In this way, we can endeavour to resolve the issue.</p>
+        <p>We do everything to make sure all our clients receive the best possible service. However, on some occasions, we do not always get this right.</p>
+        <p>Most complaints in our line of business are fairly immediate due to the wish to proceed with the sale or marketing of your property.</p>
+
+        <h2 class="page-heading">Contact us</h2>
+        <p>If you have a complaint about any aspect of our service then please contact us <strong>in writing (by letter or email)</strong> outlining the nature of your complaint as follows:</p>
+        <p>ND Estates<br>8b Spectrum<br>Gloucester Street<br>St Helier<br>Jersey<br>JE2 3DB.</p>
+
+        <h2 class="page-heading">Handling your complaint</h2>
+        <p>We will acknowledge receipt of your complaint within 3 working days of receipt of your original complaint.</p>
+        <p>In the first instance, you should contact your lead negotiator by <strong>email</strong> or <strong>in writing</strong> detailing your problem. In the event that you do not wish to contact the lead negotiator please write to a Director at the address below.</p>
+        <p>Once the negotiator or Director has looked into your complaint, we will write to you with our findings within 15 working days of your complaint. If we have not yet resolved your complaint we will write to tell you:</p>
+        <ol>
+          <li>Why we have not yet resolved your complaint.</li>
+          <li>Who is dealing with your complaint.</li>
+          <li>When we will be in contact with you again.</li>
+        </ol>
+
+
+        <h2 class="page-heading">If you are not satisfied</h2>
+        <p>If you are dissatisfied with our handling of your complaint and would like us to review the way we have dealt with it, we offer you the right to request that a Director be asked to carry out a review of the response to your complaint. If you wish us to do so, please ask us in writing. We will then advise you by <strong>email</strong> of the outcome of that review within 14 days.</p>
+
+        <h2 class="page-heading">MAEA Propertymark</h2>
+        <p>ND Estates is a member of the NAEA Propertymark scheme and became a member on the 29th of June 2018. To access the NAEA Propertymark complaints procedure please click <a title="Propertymark Complaints" href="http://www.propertymark.co.uk/complaints/">here</a> and note the procedures that you are required to follow.</p>
+
+        <h2 class="page-heading">ARLA Propertymark</h2>
+        <p>ND Estates is a member of the ARLA Propertymark scheme and became a member on the 29th of June 2018. To access the NAEA Propertymark complaints procedure please click <a title="Propertymark Complaints" href="http://www.propertymark.co.uk/complaints/">here</a> and note the procedures that you are required to follow.</p>
+
+        <h2 class="page-heading">The Property Ombudsman</h2>
+        <p>ND Estates is a member of the Jersey Estate Agents Association. As such we are a member of the Property Ombudsman Scheme.</p>
+        <p>You have the right to contact The Property Ombudsman to request that they consider the complaint further where you remain dissatisfied with any aspect of our handling of your complaint:-</p>
+        <p>Telephone: 01722 333306</p>
+        <p>Email: admin@tpos.co.uk</p>
+        <p>Website: www.tpos.co.uk</p>
+        <p>Address: The Property Ombudsman, Milford House, 43-55 Milford Street, Salisbury, Wiltshire SP1 2BP </p>
+        <p>Unless it agrees there are good reasons not to do so, The Property Ombudsman will expect you in the first instance to allow us to consider and respond to your complaint in accordance with the procedure set out above. You can refer your complaint to The Property Ombudsman up to 12 months after you have received our final written response to your complaint.</p>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Complaints Procedure")
+    description := "ND Estates complaints procedure. Learn how to raise a complaint and how we handle it."
+    canonicalURL := seo.BuildCanonicalURL("/complaints")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      Language:     "en",
+    }, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/legal-pages.css');
+</style>

@@ -1,0 +1,131 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-md">
+      <header class="team-member-header">
+        <piko:a href="/about-us">
+          <button class="btn prim-transparent">
+            <piko:svg src="@/lib/icons/medium/arrow-narrow-left.svg"></piko:svg>
+            Our team
+          </button>
+        </piko:a>
+
+        <div class="team-member-info">
+          <piko:img src="@/lib/img/team/nick.jpg" alt="Nick Dodsley"></piko:img>
+          <div class="credentials">
+            <h1 class="name">Nick Dodsley, MNAEA, MARLA</h1>
+            <p class="title">Director</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="bio-text text-section">
+        <p>Nick is the owner and founder of ND Estates, which he founded in 2009. He plays an active role in the business, attending valuations, viewings and dealing with the admin side of the company and has extensive knowledge of the local residential property market.</p>
+        <p>Nick was formerly a conveyancer working in the local legal industry. He worked actively in conveyancing, starting his career as a very young junior in 1981, dealing with residential, commercial and contract leases of commercial property, and finishing full-time in conveyancing in 2009 before actively freelancing until 2017.</p>
+        <p>Nick was president of the Jersey Estate Agents Association from 2021 to 2024. He remains keen to see more professionalism among Estate Agents and that agents in Jersey have a good working knowledge of all the processes involved in a property transaction.</p>
+        <p>On the technology side, Nick has a hands-on approach to the company website and the processes behind our automated systems. He has worked in all sections of the business, sales, lettings and management, so he understands all roles from the ground up.</p>
+        <p>Nick is also a Director of our associated business, <a href="https://ndpropertymanagement.com" target="_blank">ND Property Management</a>, which specialises in Block Management of Residential Property.</p>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    ""
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Nick Dodsley - Director")
+    description := "Meet Nick Dodsley, founder and Director of ND Estates. With over 40 years of Jersey property and conveyancing experience."
+    canonicalURL := seo.BuildCanonicalURL("/team/nick-dodsley")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Nick Dodsley"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("/lib/img/team/nick.jpg")},
+        {Property: "og:type", Content: "profile"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.team-member-header {
+    margin-bottom: 30px;
+    a {
+        display: inline-block;
+    }
+    .team-member-info {
+        margin-top: 20px;
+        display: flex;
+        align-items: flex-end;
+        gap: 30px;
+        img {
+            display: block;
+            border-radius: var(--g-radius-lg);
+            border: 1px solid var(--g-color-sec-blue-3);
+            overflow: hidden;
+            flex-basis: 250px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+        .credentials {
+            padding: 10px 0;
+            .name {
+                font-size: 2rem;
+                font-weight: 600;
+                line-height: 1.2;
+                margin-bottom: 10px;
+            }
+            .title {
+                font-size: 1.25rem;
+                font-weight: 500;
+                color: var(--g-color-gray-3);
+                line-height: 1.2;
+            }
+        }
+    }
+}
+.bio-text {
+    font-size: 1.125rem;
+}
+
+@media screen and (max-width: 768px) {
+    .team-member-header {
+        margin-top: 20px;
+        .team-member-info {
+            gap: 15px;
+            img {
+                flex-basis: 150px;
+                flex-shrink: 0;
+            }
+            .credentials {
+                padding: 0;
+                .name {
+                    font-size: 1.5rem;
+                    margin-bottom: 5px;
+                }
+                .title {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+    .bio-text {
+        font-size: 1rem;
+    }
+}
+</style>

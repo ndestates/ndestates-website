@@ -1,0 +1,116 @@
+<template>
+  <div class="share-container">
+    <button class="btn secondary" p-on:click="toggleSharingOptions()">
+      <piko:svg src="@/lib/icons/medium/share.svg"></piko:svg>
+      Share listing
+    </button>
+    <div class="share-options" p-ref="shareListingOptions">
+      <button p-on:click="copyToClipboard()" class="share-item">
+        <piko:svg src="@/lib/icons/medium/link.svg"></piko:svg>
+      </button>
+      <a class="share-item email">
+        <piko:svg src="@/lib/icons/medium/mail.svg"></piko:svg>
+      </a>
+      <a data-action="share/whatsapp/share" target="_blank" class="share-item whatsapp">
+        <piko:svg src="@/lib/icons/medium/brand-whatsapp.svg"></piko:svg>
+      </a>
+      <a target="_blank" class="share-item facebook">
+        <piko:svg src="@/lib/icons/medium/brand-facebook.svg"></piko:svg>
+      </a>
+    </div>
+  </div>
+</template>
+
+<script lang="js">
+const whatsappLink = document.querySelector('a.whatsapp');
+const facebookLink = document.querySelector('a.facebook');
+const emailLink = document.querySelector('a.email');
+
+const introText = "Check out this property sold by ND Estates";
+
+whatsappLink.href = `whatsapp://send?text=${introText}: ${window.location.href}`;
+facebookLink.href = `https://www.facebook.com/sharer/sharer.php?u=${window.location.href}`;
+emailLink.href = `mailto:?subject=${encodeURIComponent(introText)}&body=${encodeURIComponent(window.location.href)}`;
+
+function toggleSharingOptions() {
+    pk.refs.shareListingOptions.classList.toggle('open');
+}
+
+async function copyToClipboard() {
+    try {
+        const url = window.location.href;
+        await navigator.clipboard.writeText(url);
+        alert('Link copied to clipboard!');
+    } catch (err) {
+        console.error('Failed to copy: ', err);
+    }
+}
+</script>
+
+<style>
+.share-container {
+    flex: 1;
+    flex-basis: 10%;
+    position: relative;
+    .btn {
+        width: 100%;
+    }
+    .share-options {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        top: calc(100% + 5px);
+        right: 0;
+        min-width: 100%;
+        border-radius: var(--g-radius-lg);
+        background-color: white;
+        padding: 10px;
+        box-shadow: var(--g-shadow-sm);
+        display: flex;
+        gap: 10px;
+        transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+        &.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .share-item {
+            flex: 1;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--g-radius-max);
+            background-color: var(--g-color-gray-5);
+            color: var(--g-color-gray-2);
+            transition: filter var(--g-transition-base);
+            &:hover {
+                filter: brightness(.9);
+            }
+            &.whatsapp {
+                color: white;
+                background-color: #25D366;
+            }
+            &.facebook {
+                color: white;
+                background-color: #1778F2;
+            }
+            svg {
+                margin: 0 auto;
+                display: flex;
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}
+@media screen and (max-width: 768px) {
+    .share-container {
+        .btn {
+            font-size: .875rem;
+            gap: 8px;
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+}
+</style>

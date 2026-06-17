@@ -1,0 +1,110 @@
+<template>
+  <div class="quick-search-form">
+    <div class="input-group persistent">
+      <div class="input-container toggle">
+        <piko:partial is="text_toggle"></piko:partial>
+      </div>
+      <div class="input-container parish">
+        <label for="parish">Parish</label>
+        <select name="parish" id="parish">
+          <option value="">All Parishes</option>
+          <option value="st-helier">St Helier</option>
+          <option value="st-saviour">St Saviour</option>
+          <option value="st-brelade">St Brelade</option>
+          <option value="st-clement">St Clement</option>
+          <option value="st-peter">St Peter</option>
+          <option value="st-mary">St Mary</option>
+          <option value="st-john">St John</option>
+          <option value="st-ouen">St Ouen</option>
+          <option value="st-lawrence">St Lawrence</option>
+          <option value="st-martin">St Martin</option>
+          <option value="trinity">Trinity</option>
+          <option value="grouville">Grouville</option>
+        </select>
+      </div>
+    </div>
+
+    <piko:partial is="price_range_selector"></piko:partial>
+
+    <div class="input-group persistent rooms">
+      <div class="input-container">
+        <label for="bedrooms"><piko:svg src="@/lib/icons/medium/bed.svg"></piko:svg>Bed</label>
+        <piko:partial is="number_input" :min_value="0" :max_value="100" :default_value="1" input_id="bedrooms" input_name="bedrooms"></piko:partial>
+      </div>
+      <div class="input-container">
+        <label for="bathrooms"><piko:svg src="@/lib/icons/medium/bath.svg"></piko:svg>Bath</label>
+        <piko:partial is="number_input" :min_value="0" :max_value="100" :default_value="1" input_id="bathrooms" input_name="bathrooms"></piko:partial>
+      </div>
+      <div class="input-container">
+        <label for="parking"><piko:svg src="@/lib/icons/medium/car.svg"></piko:svg>Parking</label>
+        <piko:partial is="number_input" :min_value="0" :max_value="100" input_id="parking" input_name="parking"></piko:partial>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    text_toggle "nd-estates-website/partials/text_toggle.pk"
+    number_input "nd-estates-website/partials/forms/number_input.pk"
+    price_range_selector "nd-estates-website/partials/forms/price_range_selector.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style global>
+@import url('@/lib/styles/form-elements.css');
+</style>
+<style>
+.quick-search-form {
+    padding-top: 10px;
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    .input-group {
+        flex: 1;
+        &:has(.parish) {
+            min-width: min-content;
+        }
+        .toggle {
+            flex: unset;
+        }
+        .parish {
+            min-width: 150px;
+        }
+        &.rooms {
+            align-self: center;
+            max-width: 450px;
+        }
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .quick-search-form {
+        gap: 30px;
+        .input-group.rooms {
+            margin: auto;
+            width: 450px;
+            max-width: 100%;
+        }
+    }
+}
+
+@media screen and (max-width: 1080px) {
+    .quick-search-form {
+        gap: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .quick-search-form {
+        flex-direction: column;
+    }
+}
+</style>

@@ -1,0 +1,84 @@
+.legal-page {
+    .page-title {
+        font-size: 2rem;
+        margin: 10px 0 20px;
+        line-height: 1.2;
+    }
+    h2, h3, h4, h5, h6 {
+        margin: 1.5em 0 .75em;
+    }
+    .page-heading {
+        font-size: 1.125rem;
+    }
+    p, ul, ol {
+        &:not(:last-child) {
+            margin-bottom: 1em;
+        }
+    }
+    .table-container {
+        overflow: hidden;
+        overflow-x: auto;
+        border-radius: var(--g-radius-lg);
+        border: 1px solid var(--g-color-gray-4);
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--g-color-gray-2);
+            tr:not(:last-child) {
+                border-bottom: 1px solid var(--g-color-gray-4);
+            }
+            th, td {
+                line-height: 1.4;
+                font-size: .875rem;
+                &:not(:last-child) {
+                    border-right: 1px solid var(--g-color-gray-4);
+                }
+            }
+            thead {
+                background-color: var(--g-color-gray-6);
+                border-bottom: 1px solid var(--g-color-gray-4);
+                th {
+                    font-weight: 600;
+                    padding: 10px 20px;
+                    text-align: left;
+                    &:first-child {
+                        width: 25%;
+                        min-width: 250px;
+                    }
+                    &:nth-child(2) {
+                        min-width: 400px;
+                    }
+                    &:last-child {
+                        width: 17%;
+                        min-width: 200px;
+                    }
+                }
+            }
+            tbody {
+                td {
+                    padding: 15px 20px;
+                }
+            }
+            ul, p {
+                line-height: 1.4 !important;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .legal-page {
+        .page-title {
+            margin-top: 20px;
+            font-size: 2rem;
+        }
+        .table-container {
+            border-radius: var(--g-radius-md);
+            table {
+                thead th, tbody td {
+                    padding: 10px;
+                }
+            }
+        }
+    }
+}

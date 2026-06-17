@@ -1,0 +1,498 @@
+<template>
+  <div class="container-lg">
+    <div class="flex-wrapper">
+      <aside class="filter-container" id="filterContainer" p-ref="filterSidebar">
+        <div class="form-wrapper">
+          <piko:partial
+            is="property_filters"
+            :server.parish="state.Filters.Parish"
+            :server.price_min="FormatPrice(state.Filters.PriceMin, props.TransactionType)"
+            :server.price_max="FormatPrice(state.Filters.PriceMax, props.TransactionType)"
+            :server.bedrooms="state.Filters.Bedrooms"
+            :server.bathrooms="state.Filters.Bathrooms"
+            :server.parking="state.Filters.Parking"
+            :server.availability="state.Filters.Availability"
+            :server.features="state.Filters.Features"
+            :server.transaction_type="props.TransactionType"
+          ></piko:partial>
+        </div>
+      </aside>
+      <div class="filters-overlay" p-on:click="toggleFilters()"></div>
+
+      <div class="main-container">
+        <!-- Loading overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+          <div class="spinner"></div>
+          <p>Loading properties...</p>
+        </div>
+
+        <header class="main-header">
+          <h1 class="header-title">Properties for {{ props.TransactionType }}</h1>
+          <div class="header-actions">
+            <button class="btn secondary" p-on:click="openModal()">
+              <piko:svg src="@/lib/icons/medium/bell.svg"></piko:svg>
+              Subscribe to alerts
+            </button>
+            <button class="filters-trigger" p-on:click="toggleFilters()">
+              <piko:svg src="@/lib/icons/thin/filters.svg"></piko:svg>
+              <span class="label">Filters</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- No results message -->
+        <div p-if="len(state.Properties) == 0" class="no-results">
+          <piko:svg src="@/lib/icons/medium/search.svg" class="no-results-icon"></piko:svg>
+          <h2 class="no-results-title">No properties found</h2>
+          <p class="no-results-text">Try adjusting your filters to see more results.</p>
+        </div>
+
+        <!-- Property grid -->
+        <div p-else class="property-grid">
+          <piko:partial
+            is="property_card"
+            p-for="property in state.Properties"
+            p-key="property.PropertyRefNo.String()"
+            :server.property="property"
+          ></piko:partial>
+        </div>
+
+        <!-- Pagination -->
+        <piko:partial
+          p-if="len(state.Properties) > 0"
+          is="pagination"
+          :server.current_page="state.Pagination.CurrentPage"
+          :server.total_pages="state.Pagination.TotalPages"
+          :server.total_items="state.Pagination.TotalItems"
+          :server.items_per_page="state.Pagination.ItemsPerPage"
+          :server.base_path="props.TransactionType == 'sale' ? '/properties/for-sale' : '/properties/for-rent'"
+          :server.query_params="state.Pagination.QueryParams"
+        ></piko:partial>
+      </div>
+
+      <piko:partial is="alert_subscription_modal"></piko:partial>
+    </div>
+  </div>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "fmt"
+    "net/url"
+    "strconv"
+    "piko.sh/piko"
+    "nd-estates-website/internal/database"
+    "nd-estates-website/internal/dto"
+    "nd-estates-website/internal/filters"
+    "nd-estates-website/internal/seo"
+    property_card "nd-estates-website/partials/property_card.pk"
+    property_filters "nd-estates-website/partials/forms/property_filters.pk"
+    alert_subscription_modal "nd-estates-website/partials/modals/alert_subscription_modal.pk"
+    pagination "nd-estates-website/partials/pagination.pk"
+  )
+
+  type Props struct {
+    TransactionType string `prop:"transaction_type"` // sale | rent
+  }
+
+  type PaginationData struct {
+    CurrentPage  int
+    TotalPages   int
+    TotalItems   int
+    ItemsPerPage int
+    HasNextPage  bool
+    HasPrevPage  bool
+    ShowingStart int
+    ShowingEnd   int
+    QueryParams  string
+  }
+
+  type Response struct {
+    Properties []dto.PropertyData
+    Pagination PaginationData
+    Filters    filters.PropertyFilters
+  }
+
+  // FormatPrice converts an integer price to the shorthand format used in the
+  // select option values ("200k", "1m" for sale; raw numbers for rent).
+  func FormatPrice(price int, transactionType string) string {
+    if price == 0 {
+      return ""
+    }
+    // Rental options use raw numbers (750, 1000, 1500, …)
+    if transactionType == "rent" {
+      return strconv.Itoa(price)
+    }
+    // Sale options use shorthand (200k, 400k, 1m, …)
+    if price >= 1000000 && price%1000000 == 0 {
+      return strconv.Itoa(price / 1000000) + "m"
+    }
+    if price >= 1000 && price%1000 == 0 {
+      return strconv.Itoa(price / 1000) + "k"
+    }
+    return strconv.Itoa(price)
+  }
+
+  func Render(r *piko.RequestData, props Props) (Response, piko.Metadata, error) {
+    ctx := r.Context()
+    // 1. Get query params
+    queryParams := r.URL().Query()
+
+    // 2. Parse page number (default to 1)
+    pageNum := getIntQueryParam(queryParams, "page", 1)
+    pageSize := 10 // Properties per page
+
+    // 3. Fetch properties with CMS-side filtering and pagination
+    // This pushes filtering and pagination to the backend for optimal performance
+    result := database.GetPropertiesPaginatedWithContext(
+      ctx,
+      props.TransactionType,
+      queryParams,
+      pageNum,
+      pageSize,
+    )
+
+    // 4. Build query params string (excluding page and _f) for pagination links
+    queryParamsStr := buildQueryParamsString(queryParams)
+
+    // 5. Parse filters for form state (for displaying selected values)
+    propertyFilters := filters.ParsePropertyFilters(queryParams)
+
+    // 6. Calculate showing range
+    showingStart := 0
+    showingEnd := 0
+    if result.TotalItems > 0 {
+      showingStart = (result.CurrentPage-1)*result.PageSize + 1
+      showingEnd = showingStart + len(result.Properties) - 1
+      if showingEnd > result.TotalItems {
+        showingEnd = result.TotalItems
+      }
+    }
+
+    // 7. Build SEO metadata
+    var title, description, canonicalPath string
+    if props.TransactionType == "sale" {
+      title = seo.BuildTitle("Properties for Sale in Jersey")
+      description = "Browse properties for sale in Jersey. Find your perfect home with ND Estates - sales, lettings and property management specialists."
+      canonicalPath = "/properties/for-sale"
+    } else {
+      title = seo.BuildTitle("Properties for Rent in Jersey")
+      description = "Browse properties for rent in Jersey. Find your perfect rental with ND Estates - sales, lettings and property management specialists."
+      canonicalPath = "/properties/for-rent"
+    }
+
+    // Add page number to title if not page 1
+    if result.CurrentPage > 1 {
+      title = fmt.Sprintf("%s - Page %d", title, result.CurrentPage)
+    }
+
+    // Build canonical URL (include page param for pages > 1)
+    canonicalURL := seo.BuildCanonicalURL(canonicalPath)
+    if result.CurrentPage > 1 {
+      canonicalURL = fmt.Sprintf("%s?page=%d", canonicalURL, result.CurrentPage)
+    }
+
+    return Response{
+      Properties: result.Properties,
+      Pagination: PaginationData{
+        CurrentPage:  result.CurrentPage,
+        TotalPages:   result.TotalPages,
+        TotalItems:   result.TotalItems,
+        ItemsPerPage: result.PageSize,
+        HasNextPage:  result.HasNextPage,
+        HasPrevPage:  result.HasPrevPage,
+        ShowingStart: showingStart,
+        ShowingEnd:   showingEnd,
+        QueryParams:  queryParamsStr,
+      },
+      Filters: propertyFilters,
+    }, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: title},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+
+  // getIntQueryParam extracts an integer query parameter with a default value.
+  func getIntQueryParam(query url.Values, key string, defaultVal int) int {
+    if val := query.Get(key); val != "" {
+      if intVal, err := strconv.Atoi(val); err == nil {
+        return intVal
+      }
+    }
+    return defaultVal
+  }
+
+  // buildQueryParamsString builds a query string excluding the 'page' and '_f' parameters.
+  // Used for pagination links to preserve filters.
+  func buildQueryParamsString(query url.Values) string {
+    params := url.Values{}
+    for key, values := range query {
+      if key != "page" && key != "_f" {
+        params[key] = values
+      }
+    }
+    return params.Encode()
+  }
+</script>
+
+<script type="application/javascript">
+function openModal() {
+    document.getElementById('alertSubModal').classList.add('open');
+    document.body.classList.add('no-scroll');
+}
+
+function toggleFilters() {
+    pk.refs.filterSidebar.classList.toggle('open');
+    document.body.classList.toggle('no-scroll');
+}
+
+// Lifecycle hook: cleanup when navigating away
+pk.onDisconnected(() => {
+    document.body.classList.remove('no-scroll');
+});
+</script>
+
+<style>
+.flex-wrapper {
+    display: flex;
+    gap: 0 20px;
+    .filter-container {
+        --filter-padding: 20px;
+        --menu-height: var(--g-menu-height-desk);
+        --top-offset: calc(var(--filter-padding) + var(--menu-height));
+
+        z-index: 9;
+        position: sticky;
+        top: var(--top-offset);
+        max-height: calc(100vh - var(--top-offset) - var(--filter-padding));
+        width: 330px;
+        min-width: 300px;
+        .form-wrapper {
+            height: 100%;
+            overflow-y: auto;
+            background-color: var(--g-color-gray-6);
+            border: 1px solid var(--g-color-gray-5);
+            border-radius: var(--g-radius-lg);
+        }
+    }
+    .main-container {
+        flex-grow: 1;
+        position: relative;
+        .filters-overlay {
+          display: none;
+        }
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+            .spinner {
+                width: 40px;
+                height: 40px;
+                border: 3px solid var(--g-color-gray-5);
+                border-top-color: var(--g-color-prim-blue-2);
+                border-radius: 50%;
+                animation: spin 0.8s linear infinite;
+            }
+            p {
+                color: var(--g-color-gray-2);
+                font-weight: 500;
+            }
+        }
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            .header-title {
+                font-size: 2.25rem;
+                font-weight: 500;
+                line-height: 1.4;
+            }
+            .header-actions {
+                .filters-trigger {
+                    display: none;
+                }
+            }
+        }
+        .property-grid {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 15px;
+        }
+        .no-results {
+            margin-top: 60px;
+            padding: 60px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            .no-results-icon {
+                width: 80px;
+                height: 80px;
+                color: var(--g-color-gray-4);
+            }
+            .no-results-title {
+                font-size: 1.5rem;
+                font-weight: 500;
+                color: var(--g-color-gray-2);
+            }
+            .no-results-text {
+                font-size: 1rem;
+                color: var(--g-color-gray-3);
+                max-width: 400px;
+            }
+        }
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media screen and (max-width: 1180px) {
+    .flex-wrapper {
+        flex-direction: column;
+        align-items: flex-end;
+        .filter-container {
+            --filter-padding: 10px;
+            position: fixed;
+            top: var(--top-offset);
+            bottom: var(--filter-padding);
+            right: 0;
+            transform: translateX(100%);
+            &.open {
+                .form-wrapper {
+                    transform: translateX(-100%);
+                }
+                ~ .filters-overlay {
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+            ~ .filters-overlay {
+                display: unset;
+                opacity: 0;
+                visibility: hidden;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 8;
+                background-color: rgba(0, 0, 0, .7);
+                transition: opacity var(--g-transition-base), visibility var(--g-transition-base);
+            }
+            .form-wrapper {
+                position: relative;
+                border-radius: var(--g-radius-lg) 0 0 var(--g-radius-lg);
+                border-right: none;
+                transition: var(--g-transition-base);
+            }
+        }
+        .main-container {
+            width: 100%;
+            .main-header {
+                flex-direction: column;
+                align-items: flex-start;
+                position: sticky;
+                top: -10px; /* offset the section heading */
+                z-index: 2;
+                .header-title {
+                    margin: 20px 0 15px;
+                }
+                .header-actions {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 20px;
+                    .filters-trigger {
+                        display: flex;
+                        align-items: center;
+                        gap: 15px;
+                        margin-right: -15px;
+                        border-radius: var(--g-radius-lg) 0 0 var(--g-radius-lg);
+                        border: 1px solid var(--g-color-gray-5);
+                        border-right: none;
+                        color: var(--g-color-gray-2);
+                        background-color: var(--g-color-gray-6);
+                        box-shadow: var(--g-shadow-sm);
+                        padding: 8px 30px 8px 15px;
+                        .label {
+                            font-size: .875rem;
+                            line-height: 1.4;
+                            text-transform: uppercase;
+                            letter-spacing: .05rem;
+                            font-weight: 500;
+                        }
+                    }
+                }
+            }
+            .property-grid {
+                margin-top: 20px;
+            }
+            .no-results {
+                margin-top: 40px;
+                padding: 40px 20px;
+                .no-results-icon {
+                    width: 60px;
+                    height: 60px;
+                }
+                .no-results-title {
+                    font-size: 1.25rem;
+                }
+                .no-results-text {
+                    font-size: 0.9375rem;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .flex-wrapper {
+        .filter-container {
+            --menu-height: var(--g-menu-height-mob);
+        }
+        .main-container {
+            .main-header {
+                .header-title {
+                    font-size: 1.75rem;
+                }
+                .btn {
+                    font-size: .875rem;
+                    gap: 8px;
+                    padding: 8px 18px;
+                    svg {
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
+</style>

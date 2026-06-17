@@ -1,0 +1,121 @@
+<template>
+  <piko:partial is="layout" server.page_title="contact page">
+    <div class="container-lg">
+      <piko:partial
+        is="page_banner"
+        server.page_title="Get in touch with us"
+        server.img_url="@/lib/img/banners/contact.jpg"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section intro">
+        <p>Please fill out the form below, and we will get back to you as soon as we can.</p>
+        <p>Please note that if you cannot book a viewing on a property, it is because it is already under offer and in sales or letting progression. Therefore while we will note your enquiry, it would not move forward unless the situation changes relating to the property you are enquiring about.</p>
+        <p>Please also note that this form only relates to sales and lettings through ND Estates. For block management matters, you need to visit the <a href="https://ndpropertymanagement.com" target="_blank">ND Property Management</a> website.</p>
+      </section>
+
+      <section class="form-section">
+        <form p-on:submit.prevent="action.email.Contact($form)" autocomplete="off" pk-no-track>
+          <piko:partial is="boxed_form">
+            <piko:partial is="contact_form"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+
+      <section class="map-section">
+        <h2 class="section-title">Find us on the map</h2>
+        <p class="section-subtitle">We are happy to welcome you in our office at 8b Spectrum, Gloucester Street, St Helier, JE2&nbsp;3DB</p>
+        <div class="map-container">
+          <a class="map-item" href="https://maps.app.goo.gl/wuPn6gmixsebQk6JA" target="_blank">
+            <piko:img src="@/lib/img/office-location.jpg" alt="Map screenshot of the ND Estates office location"></piko:img>
+          </a>
+        </div>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    contact_form "nd-estates-website/partials/forms/contact_form.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Contact Us")
+    description := "Get in touch with ND Estates. Visit our office at Gloucester Street, St Helier, Jersey or call us on 01534 629009."
+    canonicalURL := seo.BuildCanonicalURL("/contact")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Contact ND Estates"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.intro {
+    font-size: 1.125rem;
+    margin-bottom: 50px;
+}
+.form-section {
+    margin-bottom: 50px;
+}
+.map-section {
+    text-align: center;
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    .section-subtitle {
+        color: var(--g-color-gray-3);
+        margin-bottom: 20px;
+    }
+    .map-container {
+        height: 360px;
+        border-radius: var(--g-radius-lg);
+        border: 1px solid var(--g-color-sec-blue-4);
+        padding: 5px;
+        .map-item {
+            display: block;
+            border-radius: var(--g-radius-md);
+            overflow: hidden;
+            background-color: var(--g-color-sec-blue-6);
+            height: 100%;
+            img {
+                width: 100%;
+                object-fit: cover;
+                object-position: center;
+                transition: var(--g-transition-base);
+            }
+            &:hover img {
+                filter: brightness(80%);
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .intro {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+}
+</style>

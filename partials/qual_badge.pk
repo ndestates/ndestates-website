@@ -1,0 +1,58 @@
+<template>
+  <span :class="`badge ${props.BadgeSize} ${props.BadgeColour}`">
+    <piko:svg p-if="props.IconUrl != ''" :src="props.IconUrl"></piko:svg>
+    {{ props.BadgeText }}
+  </span>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+  )
+
+  type Props struct {
+    BadgeSize string `prop:"size" default:"sm"` // sm, lg
+    BadgeColour string `prop:"badge_colour" default:"primary"` // primary, secondary
+    BadgeText string `prop:"badge_text"`
+    IconUrl string `prop:"icon_url"`
+  }
+
+  func Render(r *piko.RequestData, props Props) (piko.NoResponse, piko.Metadata, error) {
+    return piko.NoResponse{}, piko.Metadata{}, nil
+  }
+</script>
+
+<style>
+.badge {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    line-height: 1.4;
+    border-radius: var(--g-radius-max);
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+    /* Sizes */
+    &.sm {
+        padding: 2px 10px;
+        font-size: .875rem;
+    }
+    &.lg {
+        padding: 5px 20px;
+        font-size: .875rem;
+        font-weight: 500;
+    }
+    /* Colours */
+    &.primary {
+        color: var(--g-color-prim-blue-2);
+        background-color: var(--g-color-prim-blue-6);
+    }
+    &.secondary {
+        color: var(--g-color-sec-blue-2);
+        background-color: var(--g-color-sec-blue-6);
+    }
+}
+</style>

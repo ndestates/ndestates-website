@@ -1,0 +1,122 @@
+<template>
+  <piko:partial is="layout" server.page_title="about page">
+    <div class="container-lg">
+<!--        :server.back_link_data="BannerBackLink{Text: 'All services', Url: '/our-services'}"-->
+      <piko:partial
+        is="page_banner"
+        server.supertitle="Our services"
+        server.page_title="Lettings & management"
+        server.img_url="@/lib/img/banners/lettings-management.jpg"
+        server.back_link_url="/our-services"
+        server.back_link_text="All services"
+      ></piko:partial>
+    </div>
+
+    <div class="container-md">
+      <section class="text-section">
+        <p>ND Estates offer full Letting and Management Services in Jersey for both houses and apartments. We work to the highest standards to guarantee that the letting of your property runs as smoothly as possible. We provide a proactive management approach to give you complete peace of mind.</p>
+        <p>Our Letting and Management fees are payable in advance in one sum upon signing of the lease or we can arrange alternatives to suit you.</p>
+        <ul>
+          <li>Rental Valuation and Lettings Advice.</li>
+          <li>Comprehensive Advertising Strategy – Professional Photography, 360 tours, Floor Plans, and Digital mapping.</li>
+          <li>Your property will be advertised via our website, Places, Social Media</li>
+          <li>All prospective applicants registered on our database will be matched and contacted.</li>
+          <li>Applicants wishing to view your property can do so 5 days a week.</li>
+          <li>Credit reference checks together with employment and previous Landlord references will be obtained for tenants*.</li>
+          <li>Preparation of the lease and negotiating tenancy terms for signature by the landlord and tenant, upon successful letting of the property.</li>
+          <li>Assisting the Landlord whererequested with registration for the tenant’s deposit to be transferred via the Landlord’s nominated bank account to the Jersey MyDeposit scheme. Landlords are legally responsible for ensuring the deposit is paid into the scheme. Fees are payable to the MyDeposit scheme.</li>
+          <li>Assisting the tenant with details to enable rental payments to be transferred to the Landlord’s nominated bank account. </li>
+          <li>Preparation of the Inventory and Schedule of Condition Report (including Photographic Schedule) to comply with RESIDENTIAL TENANCY (CONDITION REPORTS) (JERSEY) ORDER2014.</li>
+          <li>Arranging Electrical and Gas Safety Checks to comply with RENTED DWELLINGS –MINIMUM STANDARDS AND PRESCRIBED HAZARDS) (JERSEY) ORDER 2018</li>
+          <li>The tenant will be checked in to the Property at the commencement of the lease or licence by an employee of ND Estates unless specifically requested otherwise by the Landlord.</li>
+          <li>Liaising with maintenance contractors and obtaining quotes for any maintenance.</li>
+          <li>Six monthly property inspections.</li>
+          <li>Arranging an annual boiler service if required.</li>
+          <li>The tenant is checked out of the Property at end of the tenancy by an employee of ND Estates unless specifically requested otherwise by the Landlord.* Please note that references are provided on an "as is" basis and provide no guarantee of rental payment or the suitability of the prospective tenants.</li>
+        </ul>
+
+        <h2 class="section-heading">Important Information for Landlords</h2>
+        <p>If you require financial and taxation advice for letting a property you must speak with a suitably qualified accountant. </p>
+        <p>December 2018 saw the introduction of legal minimum standards for Jersey rental accommodation. </p>
+        <p>The Public Health and Safety (Rented Dwellings – Minimum Standards and Prescribed Hazards) (Jersey) Order 2018, specifies certain minimum requirements to ensure properties do not pose a risk to the health and safety of tenants. </p>
+        <p>Under the Order, Landlords must:</p>
+        <ul>
+          <li>install and keep in good working order, a smoke alarm on each storey of rented accommodation (whether or not that storey has a habitable room)</li>
+          <li>install and keep in good working order, a carbon monoxide alarm in any habitable room of a rented dwelling with an oil, gas, wood, coal, or similar burner/heater</li>
+          <li>have an annual "Gas Safe" inspection of any rented dwelling with a gas supply (including bottled gas) and provide a copy to the tenant and retain the inspection record for, generally, at least 2 years</li>
+          <li>commission a professional electrical inspection before any new / renewed tenancy or within 5 years of the last inspection and again provide a copy to the tenant and retain the inspection record for, generally, at least 5 years also, from 31 October 2014, all rented properties need to have a condition report.</li>
+          <li>A condition report is a way for a landlord to record the physical condition and state of repair of a property when a tenant moves in and when they move out.</li>
+        </ul>
+        <p>A condition report includes:</p>
+        <ul>
+          <li>all the fixed parts of a property.</li>
+          <li>the condition of walls, ceilings and floors in each room.</li>
+          <li>any fixtures, fittings and furniture which belong to the landlord and come as part of the tenancy.</li>
+        </ul>
+        <p>It is compulsory for the landlord to complete a condition report within seven days of the tenant agreeing to live in the property.</p>
+        <p>The tenant has seven days following the commencement of the lease to accept or comment on the condition report and if the tenant has not signed by the seventh day the Condition report is taken as accepted by the Tenant to the extent that it's completed.</p>
+        <p>If a condition report isn't completed at all, the Landlord could be subject to legal action and potentially fined up to £10,000. </p>
+        <p>We have an experienced team in both Residential and Block Management both through ND Estates and through our affiliated Company, ND Property ManagementLimited. </p>
+        <p>For a free rental valuation, please contact our highly experienced Lettings Team on 01534 629009</p>
+      </section>
+
+      <section class="valuation-form-section">
+        <form p-on:submit.prevent="action.email.Valuation($form)" autocomplete="off" pk-no-track>
+          <piko:partial
+            is="boxed_form"
+            server.form_title="Letting & management valuation"
+            server.form_intro_text="Please fill out this form to get a free letting & management valuation for your property."
+          >
+            <piko:partial is="property_valuation" server.default_valuation_type="lettings-management"></piko:partial>
+          </piko:partial>
+        </form>
+      </section>
+    </div>
+  </piko:partial>
+</template>
+
+<script type="application/x-go">
+  package main
+
+  import (
+    "piko.sh/piko"
+    "nd-estates-website/internal/seo"
+    layout "nd-estates-website/partials/layout.pk"
+    page_banner "nd-estates-website/partials/page_banner.pk"
+    boxed_form "nd-estates-website/partials/boxed_form.pk"
+    property_valuation "nd-estates-website/partials/forms/property_valuation.pk"
+  )
+
+  func Render(r *piko.RequestData, props piko.NoProps) (piko.NoResponse, piko.Metadata, error) {
+    title := seo.BuildTitle("Lettings & Management")
+    description := "Full letting and management service from ND Estates. We handle everything from tenant finding to property maintenance in Jersey."
+    canonicalURL := seo.BuildCanonicalURL("/services/lettings-management")
+
+    return piko.NoResponse{}, piko.Metadata{
+      Title:        title,
+      Description:  description,
+      CanonicalURL: canonicalURL,
+      OGTags: []piko.OGTag{
+        {Property: "og:title", Content: "Lettings & Management Service"},
+        {Property: "og:description", Content: description},
+        {Property: "og:url", Content: canonicalURL},
+        {Property: "og:image", Content: seo.BuildOGImageURL("")},
+        {Property: "og:type", Content: "website"},
+        {Property: "og:site_name", Content: seo.SiteName},
+      },
+      Language: "en",
+    }, nil
+  }
+</script>
+
+<style>
+.valuation-form-section {
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+    .valuation-form-section {
+        margin-top: 30px;
+    }
+}
+</style>
