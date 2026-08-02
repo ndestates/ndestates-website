@@ -15,3 +15,7 @@ bin/
 
 # OS-specific
 .DS_Store
+# Local-only orchestrator helpers (never deploy)
+/orch-install
+/orch-upgrade
+
